@@ -1,0 +1,62 @@
+.navbar-dark {
+  background-color: transparent !important;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-dark.sticky {
+  background-color: #000 !important; /* Цвет фона, когда навигационная панель становится липкой */
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar-title {
+  font-size: 1.75rem; /* Увеличенный шрифт для заголовка */
+  margin-right: auto; /* Отодвинуть Erox влево */
+}
+
+.navbar-links-icons {
+  display: flex;
+  gap: 1rem; /* Промежуток между ссылками и иконками */
+  align-items: center; /* Центрирование элементов по вертикали */
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  padding: 0.5rem;
+  max-width: 600px; /* Увеличенная ширина для поиска */
+}
+
+.search-icon {
+  margin-right: 0.5rem;
+  font-size: 1.25rem; /* Уменьшенный размер иконки поиска */
+}
+
+.styled-input-base {
+  color: white;
+  input {
+    color: white;
+  }
+}
+
+.MuiInputBase-root {
+  color: white; /* Белый цвет текста в поиске */
+}
+
+.MuiSvgIcon-root {
+  color: white; /* Белый цвет иконок */
+  font-size: 1.5rem; /* Увеличенный размер иконок */
+}
