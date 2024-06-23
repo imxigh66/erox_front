@@ -7,9 +7,9 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import PersonIcon from '@mui/icons-material/Person';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Link, useNavigate } from 'react-router-dom';
+import WomenCategories from './Category/WomenCategories';
+import MenCategories from './Category/MenCategories';
 import './Navbar.css';
-
-
 
 const Search = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -71,30 +71,17 @@ const NavbarDark = () => {
           <MuiLink component={Link} to="/" color="inherit" underline="none">Erox</MuiLink>
         </Typography>
         <div className="navbar-links-icons">
-        <div className="dropdown">
+          <div className="dropdown">
             <MuiLink component={Link} to="/shopping-listing?category=women" color="inherit" underline="none">Women</MuiLink>
-            <div className="dropdown-content">
-              {["Top Rated Shoes", "Bestsellers", "View all", "New in", "Sandals", "Heels", "Ballet Pumps", "Flat Sandals", "Sliders & Flip flops", "Boots", "Loafers"].map((item) => (
-                <MuiLink component={Link} to={`/shopping-listing?category=${item.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}`} color="inherit" key={item}>
-                  {item}
-                </MuiLink>
-              ))}
-            </div>
+            <WomenCategories />
           </div>
           <div className="dropdown">
             <MuiLink component={Link} to="/shopping-listing?category=men" color="inherit" underline="none">Men</MuiLink>
-            <div className="dropdown-content">
-              {["Formal Shoes", "Casual Shoes", "Sports Shoes", "Sandals", "Boots", "Slippers"].map((item) => (
-                <MuiLink component={Link} to={`/shopping-listing?category=${item.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}`} color="inherit" key={item}>
-                {item}
-              </MuiLink>
-              
-              ))}
-            </div>
+            <MenCategories />
           </div>
-          <MuiLink component={Link} to="/" color="inherit" underline="none">About us</MuiLink>
-          <MuiLink component={Link} to="/" color="inherit" underline="none">Sale</MuiLink>
-          <MuiLink component={Link} to="/" color="inherit" underline="none">New & Trending</MuiLink>
+          <MuiLink component={Link} to="/about-us" color="inherit" underline="none">About us</MuiLink>
+          <MuiLink component={Link} to="/sale" color="inherit" underline="none">Sale</MuiLink>
+          <MuiLink component={Link} to="/new-trending" color="inherit" underline="none">New & Trending</MuiLink>
           <Search className="search">
             <SearchIconWrapper className="search-icon">
               <SearchIcon />

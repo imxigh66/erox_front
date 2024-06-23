@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import './ShopListing.css';
+import flower from '../../assets/flower.jpg';
 
 const initialProducts = [
-    { id: 1, name: "New Balance 530 trainers in white and grey", price: "£87.00", image: "/path/to/new-balance-530.jpg", category: "Boots" },
-    { id: 2, name: "Some Heels", price: "£100.00", image: "/path/to/heels.jpg", category: "heels" },
+    { id: 1, name: "New Balance 530 trainers in white and grey", price: "£87.00", image: "/path/to/new-balance-530.jpg", category: "sports-shoes" },
+    { id: 2, name: "Some Heels", price: "£100.00", image: flower, category: "heels" },
+    { id: 3, name: "Some Heels", price: "£100.00", image: './assets/flover.jpg', category: "heels" },
+    { id: 4, name: "Some Heels", price: "£100.00", image: './assets/flover.jpg', category: "heels" },
+    { id: 5, name: "Some Heels", price: "£100.00", image: './assets/flover.jpg', category: "heels" },
+    { id: 6, name: "Some Heels", price: "£100.00", image: './assets/flover.jpg', category: "heels" },
     // Add more products
 ];
 
