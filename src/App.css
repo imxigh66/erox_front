@@ -1,7 +1,15 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background-color: transparent;
+}
+
 .app {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100vh; /* Ensures full viewport height */
   width: 100%;
 }
 
@@ -16,9 +24,28 @@
   z-index: -1;
 }
 
-.content-and-footer { /* New class for content and footer */
+.navbar {
+  height: 50px; /* Adjust based on your navbar's actual height */
+}
+
+.content-and-footer {
+  flex: 1; /* Fill the remaining space */
   display: flex;
   flex-direction: column;
-  flex: 1; /* Allow them to grow to fill remaining space */
   width: 100%;
+  background-color: transparent;
+}
+
+.content {
+  flex: 1; /* Allow content to grow */
+  padding: 10px;
+  margin-top: 50px; /* Space for the navbar, adjust as needed */
+  font-size: 0.9rem;
+  
+}
+
+footer {
+  background-color: transparent;
+  padding: 10px;
+  text-align: center;
 }

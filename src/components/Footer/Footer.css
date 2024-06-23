@@ -1,7 +1,6 @@
 /* Footer.css */
 .footer {
-  background-color: #090909; /* Цвет фона */
-  color: white; /* Цвет текста */
+ 
   width: 100%;
   left: 1px;
   position: relative;
@@ -14,7 +13,7 @@
   justify-content: space-between; /* Равномерное распределение элементов */
   align-items: center;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto; /* Центрировать контент */
 }
 
