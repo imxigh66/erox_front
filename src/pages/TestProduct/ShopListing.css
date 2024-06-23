@@ -1,3 +1,10 @@
+.shopping-listing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 20px;
+}
+
 .product-card {
     width: 592px;
     display: flex;

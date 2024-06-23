@@ -1,25 +1,24 @@
 import React from 'react';
-import { Box, Container, Typography } from '@mui/material';
 import './Footer.css';
 
 const Footer = () => {
   return (
-    <Box component="footer" className="footer">
-      <Container className="footer-content">
-        <Box className="footer-section">
-          <Typography variant="h6">About Us</Typography>
-          <Typography variant="body2">We are dedicated to providing the best quality footwear.</Typography>
-        </Box>
-        <Box className="footer-section">
-          <Typography variant="h6">Contact</Typography>
-          <Typography variant="body2">Email: info@erox.com</Typography>
-        </Box>
-        <Box className="footer-section">
-          <Typography variant="h6">Follow Us</Typography>
-          <Typography variant="body2">Facebook | Twitter | Instagram</Typography>
-        </Box>
-      </Container>
-    </Box>
+    <footer className="footer">
+      <div className="footer-content">
+        <div className="footer-section">
+          <h6>About Us</h6>
+          <p>We are dedicated to providing the best quality footwear.</p>
+        </div>
+        <div className="footer-section">
+          <h6>Contact</h6>
+          <p>Email: info@erox.com</p>
+        </div>
+        <div className="footer-section">
+          <h6>Follow Us</h6>
+          <p>Facebook | Twitter | Instagram</p>
+        </div>
+      </div>
+    </footer>
   );
 };
 

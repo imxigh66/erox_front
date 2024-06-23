@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import ProductCard from './ProductForm.jsx';
-import './Shop.css'
+import './ShopListing.css';
+
 const initialProducts = [
-    { id: 1, name: "New Balance 530 trainers in white and grey", price: "£87.00", image: "/path/to/new-balance-530.jpg", category: "trainers" },
+    { id: 1, name: "New Balance 530 trainers in white and grey", price: "£87.00", image: "/path/to/new-balance-530.jpg", category: "Boots" },
     { id: 2, name: "Some Heels", price: "£100.00", image: "/path/to/heels.jpg", category: "heels" },
     // Add more products
 ];
@@ -25,6 +25,23 @@ const ShoppingListing = () => {
             {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
             ))}
+        </div>
+    );
+};
+
+const ProductCard = ({ product }) => {
+    return (
+        <div className="product-card">
+            <img src={product.image} alt={product.name} className="product-image" />
+            <div className="product-details">
+                <p className="product-name">{product.name}</p>
+                <p className="product-price">{product.price}</p>
+                <div className="product-actions">
+                    <button className="more-colors">MORE COLOURS</button>
+                    <span className="selling-fast">SELLING FAST</span>
+                </div>
+                <button className="love-button">❤</button>
+            </div>
         </div>
     );
 };
