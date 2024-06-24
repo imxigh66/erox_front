@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container, Box, Avatar, Typography, TextField, FormControlLabel, Checkbox, Button, Link, Grid } from '@mui/material';
 import { LockOutlined as LockOutlinedIcon, Facebook as FacebookIcon, GitHub as GitHubIcon, Google as GoogleIcon } from '@mui/icons-material';
+import { Link as RouterLink } from 'react-router-dom'; // Импортируем Link из react-router-dom
 import './SignIn.css';
 
 function SignIn() {
@@ -65,7 +66,7 @@ function SignIn() {
               </Link>
             </Grid>
             <Grid item>
-              <Link href="#" variant="body2">
+              <Link component={RouterLink} to="/signup" variant="body2">
                 {"Don't have an account? Sign Up"}
               </Link>
             </Grid>

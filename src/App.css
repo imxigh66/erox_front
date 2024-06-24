@@ -9,12 +9,12 @@ body, html {
 .app {
   display: flex;
   flex-direction: column;
-  min-height: 200vh; /* Ensures full viewport height */
+  min-height: 300vh; /* Ensures full viewport height */
   width: 100%;
 }
 
 .app-background {
-  background: url('/src/assets/shose3.jpg') no-repeat center center fixed;
+  background: url('/src/assets/baner1.jpg') no-repeat center center fixed;
   background-size: cover;
   position: fixed;
   top: 0;
@@ -34,7 +34,7 @@ body, html {
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 100px; /* Adjust based on your navbar's actual height */
+  margin-top: 600px; /* Adjust based on your navbar's actual height */
 }
 
 .content {

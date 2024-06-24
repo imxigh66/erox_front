@@ -1,17 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import './ShopListing.css';
-import flower from '../../assets/flower.jpg';
-
-const initialProducts = [
-    { id: 1, name: "New Balance 530 trainers in white and grey", price: "£87.00", image: "/path/to/new-balance-530.jpg", category: "sports-shoes" },
-    { id: 2, name: "Some Heels", price: "£100.00", image: flower, category: "heels" },
-    { id: 3, name: "Some Heels", price: "£100.00", image: './assets/flover.jpg', category: "heels" },
-    { id: 4, name: "Some Heels", price: "£100.00", image: './assets/flover.jpg', category: "heels" },
-    { id: 5, name: "Some Heels", price: "£100.00", image: './assets/flover.jpg', category: "heels" },
-    { id: 6, name: "Some Heels", price: "£100.00", image: './assets/flover.jpg', category: "heels" },
-    // Add more products
-];
+import ProductFilter from './productFilter'; // Убедитесь, что путь корректен
+import initialProducts from './Data/productData/productData.jsx'; // Импорт общего массива продуктов
 
 const ShoppingListing = () => {
     const [products, setProducts] = useState([]);
@@ -26,10 +17,13 @@ const ShoppingListing = () => {
     }, [location]);
 
     return (
-        <div className="shopping-listing">
-            {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-            ))}
+        <div className="shopping-listing-container">
+            <ProductFilter />
+            <div className="shopping-listing">
+                {products.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                ))}
+            </div>
         </div>
     );
 };
@@ -43,7 +37,9 @@ const ProductCard = ({ product }) => {
                 <p className="product-price">{product.price}</p>
                 <div className="product-actions">
                     <button className="more-colors">MORE COLOURS</button>
-                    <span className="selling-fast">SELLING FAST</span>
+                    <Link to={`/product/${product.id}`} className="detail-link">
+                        <button className="more-colors">Detail</button>
+                    </Link>
                 </div>
                 <button className="love-button">❤</button>
             </div>

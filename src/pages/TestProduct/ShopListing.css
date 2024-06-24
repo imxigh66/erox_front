@@ -1,19 +1,20 @@
+.shopping-listing-container {
+    padding: 20px;
+    max-width: 1200px; /* Set a maximum width for the container */
+    margin: 0 auto; /* Center the container */
+}
+
 .shopping-listing {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start; /* Выровнять продукты по началу контейнера */
-    margin-top: 150px; /* Отступ сверху для размещения под навбаром */
-    padding: 400px;
-    width: 100%;
-    box-sizing: border-box; /* Включает padding в общую ширину */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    justify-items: center;
 }
 
 .product-card {
-    width: 150px;
-    margin: 10px; /* Уменьшить отступы, чтобы было больше места для продуктов в ряду */
+    width: 200px; /* Maintain the width of the product cards */
     padding: 10px;
-    border: 1px solid #ccc;
+    border: transparent;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     transition: transform 0.3s;
@@ -70,4 +71,69 @@
     color: #000;
     background: none;
     border: none;
+}
+
+.product-filter-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.product-filter {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: #ca1414;
+    padding: 20px;
+    gap: 20px;
+    border-radius: 5px;
+    width: 80%; /* Adjust width as needed */
+    justify-content: center;
+}
+
+.filter-button {
+    padding: 15px 30px; /* Increase padding for larger buttons */
+    border: none;
+    border-radius: 3px;
+    background-color: #000;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    font-size: 16px; /* Increase font size for better visibility */
+    flex: 1;
+    min-width: 150px; /* Adjust as needed for larger buttons */
+}
+
+.filter-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 8px 12px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+.filter-group:hover .dropdown-content {
+    display: block;
 }

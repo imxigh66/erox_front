@@ -9,7 +9,7 @@ const App = () => {
 
   return (
     <div className="app">
-      {(location.pathname === '/' || location.pathname === '/signin') && (
+      {(location.pathname === '/' || location.pathname === '/signin' || location.pathname === '/signup') && (
         <div className="app-background"></div>
       )}
       <NavbarDark />
