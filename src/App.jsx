@@ -1,12 +1,17 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import NavbarDark from './components/Navbar';
 import RoutesConfig from './Routes';
 import './App.css';
 
 const App = () => {
+  const location = useLocation();
+
   return (
     <div className="app">
-      <div className="app-background"></div>
+      {(location.pathname === '/' || location.pathname === '/signin') && (
+        <div className="app-background"></div>
+      )}
       <NavbarDark />
       <div className="content-and-footer">
         <RoutesConfig />

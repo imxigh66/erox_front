@@ -13,6 +13,10 @@
   background-color: #000 !important; /* Цвет фона, когда навигационная панель становится липкой */
 }
 
+.navbar-black {
+  background-color: #000 !important; /* Always black background for other pages */
+}
+
 .navbar-container {
   display: flex;
   justify-content: space-between;
@@ -60,7 +64,7 @@
   color: white; /* Белый цвет иконок */
   font-size: 1.5rem; /* Увеличенный размер иконок */
 }
-/* Navbar.css */
+
 .dropdown-content {
   display: none;
   position: absolute;
@@ -87,5 +91,3 @@
   font-family: 'Roboto', sans-serif; /* Ensure consistency */
   font-weight: 600; /* Assuming from your image */
 }
-
-

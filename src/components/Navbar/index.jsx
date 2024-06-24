@@ -6,7 +6,7 @@ import { styled, alpha } from '@mui/material/styles';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import PersonIcon from '@mui/icons-material/Person';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import WomenCategories from './Category/WomenCategories';
 import MenCategories from './Category/MenCategories';
 import './Navbar.css';
@@ -47,6 +47,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 const NavbarDark = () => {
   const [sticky, setSticky] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,8 +65,14 @@ const NavbarDark = () => {
     navigate('/signin');
   };
 
+  const isHomeOrSignIn = location.pathname === '/' || location.pathname === '/signin';
+
   return (
-    <AppBar position="fixed" className={sticky ? 'navbar-dark sticky' : 'navbar-dark'} elevation={0}>
+    <AppBar
+      position="fixed"
+      className={`${sticky ? 'navbar-dark sticky' : 'navbar-dark'} ${!isHomeOrSignIn ? 'navbar-black' : ''}`}
+      elevation={0}
+    >
       <Toolbar className="navbar-container">
         <Typography variant="h6" className="navbar-title">
           <MuiLink component={Link} to="/" color="inherit" underline="none">Erox</MuiLink>
