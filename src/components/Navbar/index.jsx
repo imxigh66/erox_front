@@ -98,10 +98,10 @@ const NavbarDark = () => {
           <MuiLink href="#" color="inherit" underline="none" onClick={handleSignInClick}>
             <PersonIcon />
           </MuiLink>
-          <MuiLink component={Link} to="/" color="inherit" underline="none">
+          <MuiLink component={Link} to="/saved-items" color="inherit" underline="none">
             <FavoriteIcon />
           </MuiLink>
-          <MuiLink component={Link} to="/" color="inherit" underline="none">
+          <MuiLink component={Link} to="/cart" color="inherit" underline="none">
             <ShoppingCartIcon />
           </MuiLink>
         </div>
