@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './header.css'; // Добавьте соответствующий CSS
 
 const Header = ({ toggleSidebar }) => {
@@ -16,24 +17,9 @@ const Header = ({ toggleSidebar }) => {
         </button>
       </div>
       <div className="icons">
-        <button className="icon-button">
-          <i className="icon-live"></i>
-        </button>
-        <button className="icon-button">
-          <i className="icon-translate"></i>
-        </button>
-        <button className="icon-button">
-          <i className="icon-notification"></i>
-        </button>
-        <button className="icon-button">
-          <i className="icon-fullscreen"></i>
-        </button>
-        <div className="profile">
-          <img src="path_to_profile_image.jpg" alt="Profile" />
-        </div>
-        <button className="icon-button">
-          <i className="icon-settings"></i>
-        </button>
+        <Link to="/" className="icon-button">
+          <i className="icon-logout"></i> {/* Иконка выхода */}
+        </Link>
       </div>
     </header>
   );

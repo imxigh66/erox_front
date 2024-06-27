@@ -8,8 +8,9 @@ import ProductDetails from './pages/TestProduct/ProductDetail';
 import SignUp from './pages/SignUp/signUp.jsx';
 import SavedItems from './pages/Wishlist/wishlist.jsx'; // Убедитесь, что путь правильный
 import Cart from './pages/Cart/cart.jsx';
-import UserAccount from './user/userPage/userAccount.jsx';
+import UserAccount from './User/userProfile.jsx';
 import DashboardPage from './admin/pages/Dashboard/dashboard.jsx';
+import manageUPage from './admin/pages/Managment/manageUser/manageUPage.jsx';
 
 const MainContent = () => (
   <div >
@@ -27,7 +28,7 @@ const RoutesConfig = () => (
     <Route path="/saved-items" element={<SavedItems />} />
     <Route path="/cart" element={<Cart />} />
     <Route path="/account" element={<UserAccount />} />
-    <Route path="/admin" element={<DashboardPage />} /> 
+    <Route path="/admin/*" element={<DashboardPage />} />
     <Route path="/" element={<MainContent />} />
   </Routes>
 );

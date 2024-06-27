@@ -1,10 +1,13 @@
 .admin-sidebar {
   width: 200px;
-  background-color:transparent;
+  background-color: transparent; /* New background color */
+  color: #ffffff; /* Text color */
   height: 100vh;
-  transition: transform 0.3s ease;
+  transition: width 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
 }
 
 .admin-sidebar.closed {
+  width: 0;
   transform: translateX(-100%);
 }
