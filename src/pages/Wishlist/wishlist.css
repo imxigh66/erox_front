@@ -1,0 +1,26 @@
+.saved-items-container {
+    background-color: #f9f9f9; /* Замените на нужный цвет фона */
+    padding: 20px;
+    border-radius: 8px;
+  }
+  
+  .saved-items-icon {
+    font-size: 48px; /* Замените на нужный размер иконки */
+    color: #000; /* Замените на нужный цвет иконки */
+    margin-bottom: 20px;
+  }
+  
+  .saved-items-text {
+    font-weight: bold;
+    color: #000; /* Замените на нужный цвет текста */
+    margin-bottom: 10px;
+  }
+  
+  .saved-items-button {
+    background-color: #000; /* Замените на нужный цвет кнопки */
+    color: #fff;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 4px;
+  }
+  

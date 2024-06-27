@@ -52,12 +52,23 @@ function SignIn() {
             label="Remember me"
           />
           <Button
+            component={RouterLink} // Используем Link из react-router-dom
+            to="/account" // Ссылка на страницу аккаунта
             type="submit"
             fullWidth
             variant="contained"
             sx={{ mt: 3, mb: 2 }}
           >
             Sign In
+          </Button>
+          <Button
+            component={RouterLink} // Используем Link из react-router-dom
+            to="/admin" // Ссылка на страницу админ панели
+            color="inherit"
+            fullWidth
+            sx={{ mt: 1, mb: 2 }}
+          >
+            Admin
           </Button>
           <Grid container>
             <Grid item xs>

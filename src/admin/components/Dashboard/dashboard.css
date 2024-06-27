@@ -1,0 +1,25 @@
+.content {
+  background-color: rgba(251, 251, 251, 0.9); /* Белый фон с прозрачностью */
+  border-radius: 1rem;
+  padding: 1rem;
+  width: 100%;
+  max-width: 100px;
+  text-align: center;
+  margin-bottom: 2rem;
+  margin-top: 80px; /* Adjust this value to move the content lower */
+}
+
+.full-width {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+}
+
+.grid-item {
+  background-color: #b32222;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  position: relative;
+}

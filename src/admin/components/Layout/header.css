@@ -1,0 +1,77 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #f7f7f7;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  transform: scale(1.21);
+  transform-origin: top left;
+  top: 330px; /* Перемещение вниз */
+  top: 0; /* Перемещение вверх */
+  left: 0;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 60px;
+  margin-right: 10px; /* уменьшение расстояния */
+}
+
+.menu-button {
+  background: none;
+  border: none;
+  margin-left: 130px; /* уменьшение расстояния */
+  padding: 0;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  max-width: 300px;
+  margin: 0 5px; /* уменьшение расстояния */
+}
+
+.search-bar input {
+  flex-grow: 1;
+  padding: 5px 10px;
+  border: 2px solid #ccc;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  margin-left: 5px; /* уменьшение расстояния */
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  margin: 0 5px;
+  padding: 5px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+}
+
+.profile img {
+  width: 40px;
+  border-radius: 50%;
+  margin: 0 5px; /* уменьшение расстояния */
+}

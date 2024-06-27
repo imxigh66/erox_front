@@ -1,3 +1,4 @@
+// src/App.jsx
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import NavbarDark from './components/Navbar';
@@ -12,7 +13,8 @@ const App = () => {
       {(location.pathname === '/' || location.pathname === '/signin' || location.pathname === '/signup') && (
         <div className="app-background"></div>
       )}
-      <NavbarDark />
+      {/* Условие для отображения Navbar на всех страницах, кроме админки */}
+      {!location.pathname.startsWith('/admin') && <NavbarDark />}
       <div className="content-and-footer">
         <RoutesConfig />
       </div>

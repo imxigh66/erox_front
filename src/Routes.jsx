@@ -5,7 +5,12 @@ import Footer from './components/Footer';
 import SignIn from './pages/SignIn/SignIn';
 import ShoppingListing from './pages/TestProduct/ShopListing';
 import ProductDetails from './pages/TestProduct/ProductDetail';
-import SignUp from './pages/SignUp/signUp.jsx'
+import SignUp from './pages/SignUp/signUp.jsx';
+import SavedItems from './pages/Wishlist/wishlist.jsx'; // Убедитесь, что путь правильный
+import Cart from './pages/Cart/cart.jsx';
+import UserAccount from './user/userPage/userAccount.jsx';
+import DashboardPage from './admin/pages/Dashboard/dashboard.jsx';
+
 const MainContent = () => (
   <div >
     <Content />
@@ -19,6 +24,10 @@ const RoutesConfig = () => (
     <Route path="/signup" element={<SignUp />} />
     <Route path="/shopping-listing" element={<ShoppingListing />} />
     <Route path="/product/:id" element={<ProductDetails />} />
+    <Route path="/saved-items" element={<SavedItems />} />
+    <Route path="/cart" element={<Cart />} />
+    <Route path="/account" element={<UserAccount />} />
+    <Route path="/admin" element={<DashboardPage />} /> 
     <Route path="/" element={<MainContent />} />
   </Routes>
 );

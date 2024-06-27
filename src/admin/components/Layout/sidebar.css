@@ -1,0 +1,10 @@
+.admin-sidebar {
+  width: 200px;
+  background-color:transparent;
+  height: 100vh;
+  transition: transform 0.3s ease;
+}
+
+.admin-sidebar.closed {
+  transform: translateX(-100%);
+}
