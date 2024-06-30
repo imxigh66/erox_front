@@ -1,48 +1,92 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import './ShopListing.css';
-import ProductFilter from './productFilter'; // Убедитесь, что путь корректен
-import initialProducts from './Data/productData/productData.jsx'; // Импорт общего массива продуктов
+import ProductFilter from './productFilter';
+import initialProducts from './Data/productData/productData.jsx';
+import ProductCard from './ProductCard';
 
 const ShoppingListing = () => {
     const [products, setProducts] = useState([]);
+    const [displayedProducts, setDisplayedProducts] = useState([]);
+    const [filters, setFilters] = useState({});
+    const [currentPage, setCurrentPage] = useState(1);
+    const productsPerPage = 20;
     const location = useLocation();
 
     useEffect(() => {
         const params = new URLSearchParams(location.search);
         const category = params.get('category');
-
         const filteredProducts = initialProducts.filter(product => product.category === category || !category);
+        console.log('Filtered Products (Category):', filteredProducts); // Debugging
         setProducts(filteredProducts);
+        setDisplayedProducts(filteredProducts.slice(0, productsPerPage));
+        setCurrentPage(1);
     }, [location]);
+
+    useEffect(() => {
+        let filteredProducts = initialProducts;
+
+        if (filters.size) {
+            filteredProducts = filteredProducts.filter(product => product.size === filters.size);
+        }
+
+        if (filters.leather) {
+            filteredProducts = filteredProducts.filter(product => product.material === filters.leather);
+        }
+
+        if (filters.colour) {
+            filteredProducts = filteredProducts.filter(product => product.color === filters.colour);
+        }
+
+        if (filters.priceRange) {
+            const [min, max] = filters.priceRange.split('-').map(Number);
+            filteredProducts = filteredProducts.filter(product => {
+                const price = parseFloat(product.price.replace('£', ''));
+                return price >= min && price <= max;
+            });
+        }
+
+        if (filters.sort) {
+            if (filters.sort === 'low-to-high') {
+                filteredProducts = filteredProducts.sort((a, b) => parseFloat(a.price.replace('£', '')) - parseFloat(b.price.replace('£', '')));
+            } else if (filters.sort === 'high-to-low') {
+                filteredProducts = filteredProducts.sort((a, b) => parseFloat(b.price.replace('£', '')) - parseFloat(a.price.replace('£', '')));
+            } else if (filters.sort === 'newest') {
+                filteredProducts = filteredProducts.sort((a, b) => b.id - a.id);
+            }
+        }
+
+        console.log('Filtered Products (Filters):', filteredProducts); // Debugging
+        setProducts(filteredProducts);
+        setDisplayedProducts(filteredProducts.slice(0, currentPage * productsPerPage));
+    }, [filters, currentPage]);
+
+    const handleFilterChange = (filterType, value) => {
+        setFilters({
+            ...filters,
+            [filterType]: value,
+        });
+        setCurrentPage(1);
+    };
+
+    const loadMoreProducts = () => {
+        setCurrentPage(currentPage + 1);
+    };
+
+    console.log('Products:', products); // Debugging
+    console.log('Displayed Products:', displayedProducts); // Debugging
 
     return (
         <div className="shopping-listing-container">
-            <ProductFilter />
+            <ProductFilter onFilterChange={handleFilterChange} />
             <div className="shopping-listing">
-                {products.map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                {displayedProducts.map((product, index) => (
+                    <ProductCard key={index} product={product} />
                 ))}
             </div>
-        </div>
-    );
-};
-
-const ProductCard = ({ product }) => {
-    return (
-        <div className="product-card">
-            <img src={product.image} alt={product.name} className="product-image" />
-            <div className="product-details">
-                <p className="product-name">{product.name}</p>
-                <p className="product-price">{product.price}</p>
-                <div className="product-actions">
-                    <button className="more-colors">MORE COLOURS</button>
-                    <Link to={`/product/${product.id}`} className="detail-link">
-                        <button className="more-colors">Detail</button>
-                    </Link>
-                </div>
-                <button className="love-button">❤</button>
-            </div>
+            {displayedProducts.length < products.length && (
+                <button className="load-more-button" onClick={loadMoreProducts}>Смотреть еще</button>
+            )}
         </div>
     );
 };

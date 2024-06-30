@@ -1,15 +1,14 @@
 import React from 'react';
 import { Container, Box, Avatar, Typography, TextField, FormControlLabel, Checkbox, Button, Link, Grid } from '@mui/material';
 import { LockOutlined as LockOutlinedIcon, Facebook as FacebookIcon, GitHub as GitHubIcon, Google as GoogleIcon } from '@mui/icons-material';
-import { Link as RouterLink } from 'react-router-dom'; // Импортируем Link из react-router-dom
+import { Link as RouterLink } from 'react-router-dom';
 import './SignIn.css';
 
 function SignIn() {
   return (
-    <Container component="main" maxWidth="xs">
+    <Container component="main" maxWidth="xs" className="MuiContainer-root">
       <Box
         sx={{
-          marginTop: 8,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -52,8 +51,8 @@ function SignIn() {
             label="Remember me"
           />
           <Button
-            component={RouterLink} // Используем Link из react-router-dom
-            to="/account" // Ссылка на страницу аккаунта
+            component={RouterLink}
+            to="/account"
             type="submit"
             fullWidth
             variant="contained"
@@ -62,8 +61,8 @@ function SignIn() {
             Sign In
           </Button>
           <Button
-            component={RouterLink} // Используем Link из react-router-dom
-            to="/admin" // Ссылка на страницу админ панели
+            component={RouterLink}
+            to="/admin"
             color="inherit"
             fullWidth
             sx={{ mt: 1, mb: 2 }}

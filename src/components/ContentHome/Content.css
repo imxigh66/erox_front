@@ -1,4 +1,3 @@
-/* Content.css */
 html, body {
   height: 100%;
   margin: 0;
@@ -16,13 +15,14 @@ html, body {
   flex-direction: column;
   align-items: center;
   padding: 2rem;
-  padding-top: 50rem;
+  padding-top: 90rem; /* Adjusted to move content higher */
   width: 100%;
   margin-top: auto;
+
 }
 
 .content {
-  background-color: rgba(255, 255, 255, 0.9); /* Белый фон с прозрачностью */
+  background-color: rgba(255, 255, 255, 0.9); /* White background with transparency */
   border-radius: 1rem;
   padding: 2rem;
   width: 100%;
@@ -40,12 +40,69 @@ html, body {
 .products {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap; /* Располагаем продукты горизонтально и переносим их на следующую строку при необходимости */
-  gap: 2rem; /* Расстояние между карточками продуктов */
+  flex-wrap: wrap; /* Arrange products horizontally and wrap to the next line if needed */
+  gap: 1rem; /* Space between product cards */
 }
 
 .shop-now-button {
   margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.25rem;
+  color: #fff;
+  background-color: #000; /* Black background */
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.shop-now-button:hover {
+  background-color: #333; /* Dark gray background on hover */
+}
+
+
+
+.clickable-image {
+  margin-top: 50px;
+  margin-bottom: 50px;
+  width: 100%; /* Make the images larger */
+  cursor: pointer;
+  position: relative;
+}
+
+.image-link {
+  
+  position: relative;
+  display: inline-block;
+  width: 48%;
+}
+
+.overlay {
+  margin-top: 50px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90%;
+  background-color: rgba(0, 0, 0, 0.5); /* Black semi-transparent background */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay-text {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.image-link:hover .overlay {
+  opacity: 1;
+}
+.load-more-button {
+  margin-top: 20px;
   padding: 0.75rem 1.5rem;
   font-size: 1.25rem;
   color: #fff;
@@ -56,6 +113,6 @@ html, body {
   transition: background-color 0.3s ease;
 }
 
-.shop-now-button:hover {
+.load-more-button:hover {
   background-color: #333; /* Темно-серый фон при наведении */
 }

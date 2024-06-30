@@ -1,0 +1,67 @@
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 16px;
+    box-shadow: 0 2px 4px rgba(255, 247, 247, 0.53);
+    transition: box-shadow 0.3s ease;
+    width: 200px; /* Уменьшите ширину карточки */
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 150px; /* Уменьшите высоту изображения */
+    object-fit: cover; /* Сохраните пропорции изображения */
+}
+
+.product-details {
+    padding: 8px; /* Уменьшите внутренний отступ */
+    text-align: center;
+}
+
+.product-name {
+    font-size: 1rem; /* Уменьшите размер текста */
+    margin: 0 0 8px;
+}
+
+.product-price {
+    font-size: 0.875rem; /* Уменьшите размер текста */
+    color: #888;
+    margin: 0 0 8px;
+}
+
+.product-actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px; /* Уменьшите нижний отступ */
+}
+
+.detail-link {
+    text-decoration: none;
+}
+
+.more-colors {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 6px 12px; /* Уменьшите размер кнопки */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 0.875rem; /* Уменьшите размер текста кнопки */
+}
+
+.more-colors:hover {
+    background-color: #444;
+}
+
+.love-button {
+    background: none;
+    border: none;
+    color: rgb(4, 4, 4);
+    font-size: 1.25rem; /* Уменьшите размер иконки */
+    cursor: pointer;
+}

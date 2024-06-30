@@ -5,16 +5,18 @@
   top: 0;
   left: 0;
   z-index: 1000;
-  padding: 1rem 2rem;
+  padding: 1.5rem 3rem; /* Увеличенный padding для навбара */
   transition: background-color 0.3s ease;
 }
 
 .navbar-dark.sticky {
   background-color: #000 !important; /* Цвет фона, когда навигационная панель становится липкой */
+  padding: 1rem 2rem; /* Возвращаем стандартный padding для липкого состояния */
 }
 
 .navbar-black {
   background-color: #000 !important; /* Always black background for other pages */
+  padding: 1rem 2rem; /* Стандартный padding для черного фона */
 }
 
 .navbar-container {
@@ -65,29 +67,48 @@
   font-size: 1.5rem; /* Увеличенный размер иконок */
 }
 
-.dropdown-content {
-  display: none;
+.dropdown-box {
+  display: flex;
+  justify-content: space-around;
+  background-color: #f9f9f9; /* Серый фон */
+  padding: 1rem;
   position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
+  top: 74px; /* Позиционирование ниже навбара */
+  left: 0; /* Позиционирование слева */
+  width: 100%;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  z-index: 1;
-  font-family: 'Roboto', sans-serif; /* Example: Change as needed */
-  font-size: 16px; /* Matched to your image */
+  z-index: 999; /* Поверх всех элементов */
+  margin-top: 10px; /* Отступ сверху */
 }
 
-.dropdown-content a {
+.dropdown-box a {
   color: black;
-  padding: 8px 12px;
   text-decoration: none;
-  display: block; /* Ensure links are block level for easier clicking */
-}
-
-.dropdown:hover .dropdown-content {
-  display: block;
+  font-size: 16px; /* Матч размеру текста */
 }
 
 .navbar-title {
   font-family: 'Roboto', sans-serif; /* Ensure consistency */
   font-weight: 600; /* Assuming from your image */
+}
+
+.dropdown-button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 16px; /* Матч размеру текста */
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.dropdown-link {
+  display: block; /* Ссылка занимает всю ширину блока */
+  padding: 0.5rem 1rem; /* Padding для каждой ссылки */
+  width: auto;
+}
+
+.dropdown-link:hover {
+  background-color: rgba(0,0,0,0.1); /* Подсветка при наведении */
 }

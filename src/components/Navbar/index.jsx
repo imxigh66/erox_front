@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AppBar, Toolbar, Typography, Link as MuiLink } from '@mui/material';
+import { AppBar, Toolbar, Typography, Link as MuiLink, Box } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import InputBase from '@mui/material/InputBase';
 import { styled, alpha } from '@mui/material/styles';
@@ -7,9 +7,8 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import PersonIcon from '@mui/icons-material/Person';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import WomenCategories from './Category/WomenCategories';
-import MenCategories from './Category/MenCategories';
 import './Navbar.css';
+
 
 const Search = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -46,8 +45,17 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 
 const NavbarDark = () => {
   const [sticky, setSticky] = useState(false);
+  const [womenOpen, setWomenOpen] = useState(false);
+  const [menOpen, setMenOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const womenCategories = [
+    "New In", "Sneakers", "Slides&Sandals", "Ballerinas","Loafers&Flat shose", "Pumps", "Boots"
+  ];
+
+  const menCategories = [
+    "New In", "Sneakers", "Sandals & Slippers", "Loafers", "Lace-up Shoes", "Boots"
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -65,48 +73,86 @@ const NavbarDark = () => {
     navigate('/signin');
   };
 
+  const toggleWomenCategories = () => {
+    setWomenOpen(!womenOpen);
+    if (menOpen) setMenOpen(false);
+  };
+
+  const toggleMenCategories = () => {
+    setMenOpen(!menOpen);
+    if (womenOpen) setWomenOpen(false);
+  };
+
   const isHomeOrSignIn = location.pathname === '/' || location.pathname === '/signin';
 
   return (
-    <AppBar
-      position="fixed"
-      className={`${sticky ? 'navbar-dark sticky' : 'navbar-dark'} ${!isHomeOrSignIn ? 'navbar-black' : ''}`}
-      elevation={0}
-    >
-      <Toolbar className="navbar-container">
-        <Typography variant="h6" className="navbar-title">
-          <MuiLink component={Link} to="/" color="inherit" underline="none">Erox</MuiLink>
-        </Typography>
-        <div className="navbar-links-icons">
-          <div className="dropdown">
-            <MuiLink component={Link} to="/shopping-listing?category=women" color="inherit" underline="none">Women</MuiLink>
-            <WomenCategories />
+    <div>
+      <AppBar
+        position="fixed"
+        className={`${sticky ? 'navbar-dark sticky' : 'navbar-dark'} ${!isHomeOrSignIn ? 'navbar-black' : ''}`}
+        elevation={0}
+      >
+        <Toolbar className="navbar-container">
+          <Typography variant="h6" className="navbar-title">
+            <MuiLink component={Link} to="/" color="inherit" underline="none">Erox</MuiLink>
+          </Typography>
+          <div className="navbar-links-icons">
+            <div className="dropdown">
+              <button className="dropdown-button" onClick={toggleWomenCategories}>Women</button>
+            </div>
+            <div className="dropdown">
+              <button className="dropdown-button" onClick={toggleMenCategories}>Men</button>
+            </div>
+            <MuiLink component={Link} to="/about-us" color="inherit" underline="none">About us</MuiLink>
+            <Search className="search">
+              <SearchIconWrapper className="search-icon">
+                <SearchIcon />
+              </SearchIconWrapper>
+              <StyledInputBase className="styled-input-base" placeholder="Search…" inputProps={{ 'aria-label': 'search' }} />
+            </Search>
+            <MuiLink href="#" color="inherit" underline="none" onClick={handleSignInClick}>
+              <PersonIcon />
+            </MuiLink>
+            <MuiLink component={Link} to="/saved-items" color="inherit" underline="none">
+              <FavoriteIcon />
+            </MuiLink>
+            <MuiLink component={Link} to="/cart" color="inherit" underline="none">
+              <ShoppingCartIcon />
+            </MuiLink>
           </div>
-          <div className="dropdown">
-            <MuiLink component={Link} to="/shopping-listing?category=men" color="inherit" underline="none">Men</MuiLink>
-            <MenCategories />
-          </div>
-          <MuiLink component={Link} to="/about-us" color="inherit" underline="none">About us</MuiLink>
-          <MuiLink component={Link} to="/sale" color="inherit" underline="none">Sale</MuiLink>
-          <MuiLink component={Link} to="/new-trending" color="inherit" underline="none">New & Trending</MuiLink>
-          <Search className="search">
-            <SearchIconWrapper className="search-icon">
-              <SearchIcon />
-            </SearchIconWrapper>
-            <StyledInputBase className="styled-input-base" placeholder="Search…" inputProps={{ 'aria-label': 'search' }} />
-          </Search>
-          <MuiLink href="#" color="inherit" underline="none" onClick={handleSignInClick}>
-            <PersonIcon />
-          </MuiLink>
-          <MuiLink component={Link} to="/saved-items" color="inherit" underline="none">
-            <FavoriteIcon />
-          </MuiLink>
-          <MuiLink component={Link} to="/cart" color="inherit" underline="none">
-            <ShoppingCartIcon />
-          </MuiLink>
-        </div>
-      </Toolbar>
-    </AppBar>
+        </Toolbar>
+      </AppBar>
+      {womenOpen && (
+        <Box className="dropdown-box" sx={{ marginTop: '10px' }}>
+          {womenCategories.map((item) => (
+            <MuiLink
+              component={Link}
+              to={`/shopping-listing?category=${item.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}`}
+              color="inherit"
+              key={item}
+              className="dropdown-link"
+            >
+              {item}
+            </MuiLink>
+          ))}
+        </Box>
+      )}
+      {menOpen && (
+        <Box className="dropdown-box" sx={{ marginTop: '10px' }}>
+          {menCategories.map((item) => (
+            <MuiLink
+              component={Link}
+              to={`/shopping-listing?category=${item.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}`}
+              color="inherit"
+              key={item}
+              className="dropdown-link"
+            >
+              {item}
+            </MuiLink>
+          ))}
+        </Box>
+      )}
+    </div>
   );
 }
 

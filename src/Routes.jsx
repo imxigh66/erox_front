@@ -11,6 +11,7 @@ import Cart from './pages/Cart/cart.jsx';
 import UserAccount from './User/userProfile.jsx';
 import DashboardPage from './admin/pages/Dashboard/dashboard.jsx';
 import manageUPage from './admin/pages/Managment/manageUser/manageUPage.jsx';
+import AboutUsPage from './pages/AboutUs/aboutUs.jsx';
 
 const MainContent = () => (
   <div >
@@ -27,6 +28,7 @@ const RoutesConfig = () => (
     <Route path="/product/:id" element={<ProductDetails />} />
     <Route path="/saved-items" element={<SavedItems />} />
     <Route path="/cart" element={<Cart />} />
+    <Route path="/about-us" element={<AboutUsPage />} />
     <Route path="/account" element={<UserAccount />} />
     <Route path="/admin/*" element={<DashboardPage />} />
     <Route path="/" element={<MainContent />} />

@@ -1,65 +1,70 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import './ProductDetail.css';
+import { Container, Grid, Typography, Select, MenuItem, Button, IconButton, Box } from '@mui/material';
+import FavoriteIcon from '@mui/icons-material/Favorite';
 import initialProducts from './Data/productData/productData.jsx'; 
+import './ProductDetail.css';
+
 const ProductDetails = () => {
     const { id } = useParams();
     const productId = parseInt(id);
     const product = initialProducts.find(p => p.id === productId);
-
-    console.log("Product ID from params:", productId); // Логирование ID продукта из параметров
-    console.log("Product found:", product); // Логирование данных продукта
 
     if (!product) {
         return <div>Product not found</div>;
     }
 
     return (
-        <div className="product-details-container">
-            <div className="product-main">
-                <div className="product-image">
-                    <img src={product.image} alt={product.name} />
-                </div>
-                <div className="product-info">
-                    <h1>{product.name}</h1>
-                    <p className="product-price">{product.price}</p>
-                    <div className="product-rating">
-                        <span>Rating: </span>
-                        <span className="rating-value">4.7</span>
-                        <span> (952 reviews)</span>
+        <Container className="product-details-container">
+            <Grid container spacing={2}>
+                <Grid item xs={12} md={6}>
+                    <div className="product-images">
+                        <img src={product.image} alt={product.name} className="main-image" />
                     </div>
-                    <div className="product-color">
-                        <span>Colour: </span>
-                        <span className="color-value">WHITE</span>
+                </Grid>
+                <Grid item xs={12} md={6}>
+                    <div className="product-info">
+                        <Typography variant="h4" component="h1">{product.name}</Typography>
+                        <Typography variant="h6" component="p" className="product-price">{product.price}</Typography>
+                        <div className="product-rating">
+                            <Typography variant="body1">Rating: 4.7 (952 reviews)</Typography>
+                        </div>
+                        <div className="product-color">
+                            <Typography variant="body1">Colour: WHITE</Typography>
+                        </div>
+                        <div className="product-size">
+                            <Typography variant="body1" component="label" htmlFor="size-select">Size: </Typography>
+                            <Select id="size-select" defaultValue="">
+                                <MenuItem value=""><em>Please select</em></MenuItem>
+                                <MenuItem value="6">6</MenuItem>
+                                <MenuItem value="7">7</MenuItem>
+                                <MenuItem value="8">8</MenuItem>
+                                <MenuItem value="9">9</MenuItem>
+                                <MenuItem value="10">10</MenuItem>
+                            </Select>
+                        </div>
+                        <Box mt={2}>
+                            <Button variant="contained" color="primary" className="add-to-cart">Add to Bag</Button>
+                            <IconButton className="wishlist-button" aria-label="add to favorites">
+                                <FavoriteIcon fontSize="large" />
+                            </IconButton>
+                        </Box>
+                        <div className="product-details">
+                            <Typography variant="h6" component="h2">Product Details</Typography>
+                            <Typography variant="body1">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</Typography>
+                        </div>
+                        <div className="product-care">
+                            <Typography variant="h6" component="h2">Look After Me</Typography>
+                            <Typography variant="body1">Machine wash according to instructions on care label.</Typography>
+                        </div>
+                        <div className="product-about">
+                            <Typography variant="h6" component="h2">About Me</Typography>
+                            <Typography variant="body1">Main: 100% Real Leather.</Typography>
+                        </div>
                     </div>
-                    <div className="product-size">
-                        <label htmlFor="size-select">Size: </label>
-                        <select id="size-select">
-                            <option value="">Please select</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                        </select>
-                    </div>
-                    <button className="add-to-cart">Add to Cart</button>
-                    <button className="wishlist-button">❤</button>
-                    <div className="product-details">
-                        <h2>Product Details</h2>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
-                    </div>
-                    <div className="product-care">
-                        <h2>Look After Me</h2>
-                        <p>Machine wash according to instructions on care label.</p>
-                    </div>
-                    <div className="product-about">
-                        <h2>About Me</h2>
-                        <p>Main: 100% Real Leather.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+                </Grid>
+            </Grid>
+        </Container>
     );
 };
 

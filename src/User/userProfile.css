@@ -1,0 +1,62 @@
+/* Общие стили для контейнера */
+.user-profile-container {
+    margin-top: -380px;
+    padding: 100px;
+  }
+  
+  /* Стили для заголовка */
+  .user-profile-title {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  /* Стили для основного контента */
+  .user-profile-content {
+    padding: 20px;
+  }
+  
+  /* Стили для вкладок */
+  .user-profile-tabs {
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+  }
+  
+  /* Стили для панелей вкладок */
+  .user-profile-tab-panel {
+    padding: 20px;
+  }
+  
+  /* Стили для Paper компонентов */
+  .user-profile-paper {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  
+  /* Стили для секций */
+  .user-profile-section {
+    padding: 20px;
+  }
+  
+  /* Стили для формы изменения пароля */
+  .change-password-form {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .change-password-form .MuiTextField-root {
+    margin-bottom: 20px;
+  }
+  
+  .change-password-form .MuiButton-root {
+    align-self: flex-start;
+  }
+  
+  /* Стили для секции удаления аккаунта */
+  .delete-account-section {
+    text-align: center;
+  }
+  
+  .delete-account-section .MuiButton-root {
+    margin-top: 20px;
+  }
+  

@@ -1,5 +1,8 @@
 import React from 'react';
 import './Footer.css';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import TwitterIcon from '@mui/icons-material/Twitter';
+import InstagramIcon from '@mui/icons-material/Instagram';
 
 const Footer = () => {
   return (
@@ -15,7 +18,11 @@ const Footer = () => {
         </div>
         <div className="footer-section">
           <h6>Follow Us</h6>
-          <p>Facebook | Twitter | Instagram</p>
+          <div className="social-icons">
+            <FacebookIcon style={{ marginRight: '8px' }} />
+            <TwitterIcon style={{ marginRight: '8px' }} />
+            <InstagramIcon />
+          </div>
         </div>
       </div>
     </footer>
