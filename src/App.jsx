@@ -10,7 +10,7 @@ const App = () => {
 
   return (
     <div className="app">
-      {(location.pathname === '/' || location.pathname === '/signin' || location.pathname === '/signup') && (
+      {(location.pathname === '/' || location.pathname === '/signin' || location.pathname === '/signup' || location.pathname === '/about-us') && (
         <div className="app-background"></div>
       )}
       {/* Условие для отображения Navbar на всех страницах, кроме админки */}

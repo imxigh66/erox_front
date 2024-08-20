@@ -17,7 +17,7 @@ function SignIn() {
         <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
           <LockOutlinedIcon />
         </Avatar>
-        <Typography component="h1" variant="h5">
+        <Typography component="h1" variant="h5" className="signin-title">
           Sign in
         </Typography>
         <Box component="form" noValidate sx={{ mt: 1 }}>
@@ -35,6 +35,13 @@ function SignIn() {
             name="email"
             autoComplete="email"
             autoFocus
+            InputProps={{
+              style: { color: 'white', backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: '30px' }
+            }}
+            InputLabelProps={{
+              style: { color: 'white' }
+            }}
+            className="signin-input"
           />
           <TextField
             margin="normal"
@@ -45,10 +52,19 @@ function SignIn() {
             type="password"
             id="password"
             autoComplete="current-password"
+            InputProps={{
+              style: { color: 'white', backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: '30px' }
+            }}
+            InputLabelProps={{
+              style: { color: 'white' }
+            }}
+            className="signin-input"
           />
           <FormControlLabel
             control={<Checkbox value="remember" color="primary" />}
             label="Remember me"
+            style={{ color: 'white' }}
+            className="signin-checkbox"
           />
           <Button
             component={RouterLink}
@@ -56,6 +72,7 @@ function SignIn() {
             type="submit"
             fullWidth
             variant="contained"
+            className="signin-button"
             sx={{ mt: 3, mb: 2 }}
           >
             Sign In
@@ -65,18 +82,19 @@ function SignIn() {
             to="/admin"
             color="inherit"
             fullWidth
+            className="signin-admin-button"
             sx={{ mt: 1, mb: 2 }}
           >
             Admin
           </Button>
           <Grid container>
             <Grid item xs>
-              <Link href="#" variant="body2">
+              <Link href="#" variant="body2" className="signin-link">
                 Forgot password?
               </Link>
             </Grid>
             <Grid item>
-              <Link component={RouterLink} to="/signup" variant="body2">
+              <Link component={RouterLink} to="/signup" variant="body2" className="signin-link">
                 {"Don't have an account? Sign Up"}
               </Link>
             </Grid>

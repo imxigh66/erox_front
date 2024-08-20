@@ -26,15 +26,27 @@
   width: 100%;
 }
 
-.navbar-title {
-  font-size: 1.75rem; /* Увеличенный шрифт для заголовка */
-  margin-right: auto; /* Отодвинуть Erox влево */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo-image {
+  height: 40px; /* Высота логотипа */
+  width: auto;
+  margin-right: auto; /* Отодвинуть логотип влево */
 }
 
 .navbar-links-icons {
   display: flex;
   gap: 1rem; /* Промежуток между ссылками и иконками */
   align-items: center; /* Центрирование элементов по вертикали */
+}
+
+.language-icon {
+  cursor: pointer;
+  color: white;
+  font-size: 1.5rem; /* Размер иконки */
 }
 
 .search {

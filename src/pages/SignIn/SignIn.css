@@ -1,19 +1,66 @@
 body, html {
-    margin: 0;
-    padding:0;
-    height: 100%;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: transparent;
-  }
-  
-  .MuiContainer-root {
-    background: white;
-   
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    margin-top: -500px;
-  }
-  
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1a1a1a;
+}
+
+.MuiContainer-root {
+  background: rgba(255, 255, 255, 0.1); /* Полупрозрачный фон */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  color: white;
+}
+
+.signin-title {
+  color: white;
+}
+
+.signin-input .MuiInputBase-input {
+  color: white;
+}
+
+.signin-input .MuiInputLabel-root {
+  color: white;
+}
+
+.signin-input .MuiOutlinedInput-root {
+  border-radius: 30px;
+  background-color: rgba(0, 0, 0, 0.5); /* Темные круглые инпуты */
+}
+
+.signin-checkbox .MuiFormControlLabel-label {
+  color: white;
+}
+
+.signin-button {
+  background-color: white;
+  color: black;
+  font-weight: bold;
+}
+
+.signin-button:hover {
+  background-color: #ddd;
+}
+
+.signin-admin-button {
+  color: white;
+  border: 1px solid white;
+}
+
+.signin-admin-button:hover {
+  background-color: #444;
+}
+
+.signin-link {
+  color: white;
+}
+
+.signin-link:hover {
+  color: #ddd;
+}

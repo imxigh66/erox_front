@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { AppBar, Toolbar, Typography, Link as MuiLink, Box } from '@mui/material';
+import { AppBar, Toolbar, Typography, Link as MuiLink, Box, Menu, MenuItem } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import InputBase from '@mui/material/InputBase';
 import { styled, alpha } from '@mui/material/styles';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import PersonIcon from '@mui/icons-material/Person';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+import LanguageIcon from '@mui/icons-material/Language';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import Flag from 'react-world-flags';
 import './Navbar.css';
-
+import logo from '../../assets/eroxban-removebg-preview.png'; // Импорт логотипа
 
 const Search = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -47,6 +49,7 @@ const NavbarDark = () => {
   const [sticky, setSticky] = useState(false);
   const [womenOpen, setWomenOpen] = useState(false);
   const [menOpen, setMenOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
   const womenCategories = [
@@ -55,6 +58,13 @@ const NavbarDark = () => {
 
   const menCategories = [
     "New In", "Sneakers", "Sandals & Slippers", "Loafers", "Lace-up Shoes", "Boots"
+  ];
+
+  const languages = [
+    { code: 'EN', name: 'English', flag: 'GB' },
+    { code: 'IT', name: 'Italian', flag: 'IT' },
+    { code: 'RU', name: 'Russian', flag: 'RU' },
+    { code: 'RO', name: 'Romanian', flag: 'RO' }
   ];
 
   useEffect(() => {
@@ -83,6 +93,14 @@ const NavbarDark = () => {
     if (womenOpen) setWomenOpen(false);
   };
 
+  const handleLanguageClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleLanguageClose = () => {
+    setAnchorEl(null);
+  };
+
   const isHomeOrSignIn = location.pathname === '/' || location.pathname === '/signin';
 
   return (
@@ -93,10 +111,24 @@ const NavbarDark = () => {
         elevation={0}
       >
         <Toolbar className="navbar-container">
-          <Typography variant="h6" className="navbar-title">
-            <MuiLink component={Link} to="/" color="inherit" underline="none">Erox</MuiLink>
-          </Typography>
+          <Box className="navbar-logo">
+            <MuiLink component={Link} to="/" color="inherit" underline="none">
+              <img src={logo} alt="Erox" className="navbar-logo-image" />
+            </MuiLink>
+          </Box>
           <div className="navbar-links-icons">
+            <LanguageIcon className="language-icon" onClick={handleLanguageClick} />
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleLanguageClose}
+            >
+              {languages.map((language) => (
+                <MenuItem key={language.code} onClick={handleLanguageClose}>
+                  <Flag code={language.flag} height="16" /> {language.name}
+                </MenuItem>
+              ))}
+            </Menu>
             <div className="dropdown">
               <button className="dropdown-button" onClick={toggleWomenCategories}>Women</button>
             </div>

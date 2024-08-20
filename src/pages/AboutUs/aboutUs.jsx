@@ -1,15 +1,14 @@
 import React from 'react';
 import { Container, Typography, Box } from '@mui/material';
 import './aboutus.css'; // Импортируем CSS файл
-import image from './image/eroxban.jpg'; // Правильный импорт изображения
+import LogoAnimation from './LogoAnimation'; // Импортируем новый компонент
 
 const AboutUs = () => {
   return (
     <div className="about-us">
       <Box className="about-us-banner">
-        <img src={image} alt="Banner" className="about-us-banner-image" />
         <Typography variant="h2" className="about-us-banner-text">
-        
+          <LogoAnimation />
         </Typography>
       </Box>
       <Container className="about-us-content">
