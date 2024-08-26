@@ -1,9 +1,57 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Container, Box, TextField, Button, Link, Typography, Grid } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import './signUp.css';
+import { registerUser } from '../../../Api/authApi'; 
 
 const SignUp = () => {
+  const [formData, setFormData] = useState({
+    userName: '',
+    firstName: '',
+    lastName: '',
+    phone: '',
+    dateOfBirth: '',
+    city: '',
+    password: ''
+  });
+  
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    setSuccess(null);
+
+    const userPayload = {
+      username: formData.userName,
+      password: formData.password,
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      dateOfBirth: formData.dateOfBirth, // Дату можно обработать как требуется
+      phone: formData.phone,
+      currentCity: formData.city,
+    };
+
+    try {
+      await registerUser(userPayload); // Отправка данных на сервер
+      setSuccess('Регистрация прошла успешно!');
+    } catch (err) {
+      setError('Ошибка при регистрации. Попробуйте еще раз.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <Container component="main" maxWidth="xs">
       <Box
@@ -17,7 +65,21 @@ const SignUp = () => {
         <Typography component="h1" variant="h5">
           Регистрация
         </Typography>
-        <Box component="form" noValidate sx={{ mt: 3 }}>
+        <Box component="form" noValidate onSubmit={handleSubmit} sx={{ mt: 3 }}>
+          {error && <Typography color="error">{error}</Typography>}
+          {success && <Typography color="primary">{success}</Typography>}
+          <TextField
+            variant="outlined"
+            required
+            fullWidth
+            id="userName"
+            label="Username"
+            name="userName"
+            autoComplete="uname"
+            margin="normal"
+            value={formData.userName}
+            onChange={handleChange}
+          />
           <TextField
             variant="outlined"
             required
@@ -27,6 +89,8 @@ const SignUp = () => {
             name="firstName"
             autoComplete="fname"
             margin="normal"
+            value={formData.firstName}
+            onChange={handleChange}
           />
           <TextField
             variant="outlined"
@@ -37,16 +101,8 @@ const SignUp = () => {
             name="lastName"
             autoComplete="lname"
             margin="normal"
-          />
-          <TextField
-            variant="outlined"
-            required
-            fullWidth
-            id="surname"
-            label="Отчество"
-            name="surname"
-            autoComplete="surname"
-            margin="normal"
+            value={formData.lastName}
+            onChange={handleChange}
           />
           <TextField
             variant="outlined"
@@ -57,18 +113,32 @@ const SignUp = () => {
             name="phone"
             autoComplete="phone"
             margin="normal"
-            error={false} // Установите true, если хотите показать ошибку
-            helperText="Phone number is invalid" // Текст ошибки
+            value={formData.phone}
+            onChange={handleChange}
           />
           <TextField
             variant="outlined"
             required
             fullWidth
-            id="email"
-            label="Эмайл"
-            name="email"
-            autoComplete="email"
+            id="dateOfBirth"
+            label="Дата рождения"
+            name="dateOfBirth"
+            autoComplete="bday"
             margin="normal"
+            value={formData.dateOfBirth}
+            onChange={handleChange}
+          />
+          <TextField
+            variant="outlined"
+            required
+            fullWidth
+            id="city"
+            label="Город"
+            name="city"
+            autoComplete="city"
+            margin="normal"
+            value={formData.city}
+            onChange={handleChange}
           />
           <TextField
             variant="outlined"
@@ -80,17 +150,8 @@ const SignUp = () => {
             id="password"
             autoComplete="current-password"
             margin="normal"
-          />
-          <TextField
-            variant="outlined"
-            required
-            fullWidth
-            name="confirmPassword"
-            label="Повторите пароль"
-            type="password"
-            id="confirmPassword"
-            autoComplete="confirm-password"
-            margin="normal"
+            value={formData.password}
+            onChange={handleChange}
           />
           <Button
             type="submit"
@@ -98,8 +159,9 @@ const SignUp = () => {
             variant="contained"
             color="primary"
             sx={{ mt: 3, mb: 2 }}
+            disabled={loading}
           >
-            Зарегистрироваться
+            {loading ? 'Регистрация...' : 'Зарегистрироваться'}
           </Button>
           <Box display="flex" justifyContent="space-between">
             <Link component={RouterLink} to="/signin" variant="body2">
