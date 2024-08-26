@@ -92,11 +92,7 @@ function SignIn() {
                 {"Don't have an account? Sign Up"}
               </Link>
             </Grid>
-            <Grid item>
-              <Link component={RouterLink} to="/admin" variant="body2">
-                {"admin"}
-              </Link>
-            </Grid>
+            
           </Grid>
         </Box>
       </Box>
