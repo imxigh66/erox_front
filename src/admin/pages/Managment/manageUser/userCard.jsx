@@ -38,7 +38,7 @@ function UserCard({ user }) {
   return (
     <Card className={classes.root} variant="outlined">
       <CardContent>
-        <Grid container spacing={4} alignItems="center">
+        <Grid container spacing={4} alignItems="center" >
           <Grid item xs={12} sm={3} md={2} className={classes.column}>
             <Box display="flex" alignItems="center">
               <Avatar className={classes.avatar} src={user.avatar} />

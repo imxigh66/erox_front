@@ -3,7 +3,7 @@ import { Card, CardContent, Typography, Button, Grid } from '@mui/material';
 
 const UserCard = ({ user, orders }) => {
   return (
-    <Card>
+    <Card sx={{ backgroundColor: 'transparent', boxShadow: 'none' }}>
       <CardContent>
         <Grid container spacing={2} alignItems="center">
           <Grid item>

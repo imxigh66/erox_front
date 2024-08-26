@@ -7,6 +7,8 @@ import {
   TableHead,
   TableRow,
   IconButton,
+  Box,
+  Paper,
 } from '@mui/material';
 import { MoreVert } from '@mui/icons-material';
 import ProductTablePagination from './productTablePagination';
@@ -52,25 +54,39 @@ const ProductTable = ({ search }) => {
   );
 
   return (
-    <TableContainer>
-      <Table aria-label="simple table">
+    <TableContainer component={Paper} sx={{ maxWidth: '100%', height: '100%', padding: '10px' }}>
+      <Table
+        aria-label="product table"
+        sx={{
+          fontSize: '1.5rem', // Увеличиваем размер шрифта
+          '& .MuiTableCell-root': {
+            padding: '16px', // Увеличиваем padding
+          },
+        }}
+      >
         <TableHead>
           <TableRow>
-            <TableCell padding="checkbox"></TableCell>
             {columns.map((column) => (
-              <TableCell key={column.id}>{column.label}</TableCell>
+              <TableCell
+                key={column.id}
+                sx={{ fontWeight: 'bold', fontSize: '1.3rem', padding: '16px' }}
+              >
+                {column.label}
+              </TableCell>
             ))}
+            <TableCell sx={{ fontWeight: 'bold', fontSize: '1.3rem', padding: '16px' }}>Action</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => (
-            <TableRow hover role="checkbox" tabIndex={-1} key={row.id}>
-              <TableCell padding="checkbox"></TableCell>
+            <TableRow hover key={row.id}>
               {columns.map((column) => (
-                <TableCell key={column.id}>{row[column.id]}</TableCell>
+                <TableCell key={column.id} sx={{ fontSize: '1.3rem', padding: '16px' }}>
+                  {row[column.id]}
+                </TableCell>
               ))}
               <TableCell>
-                <IconButton>
+                <IconButton size="large">
                   <MoreVert />
                 </IconButton>
               </TableCell>
@@ -78,13 +94,15 @@ const ProductTable = ({ search }) => {
           ))}
         </TableBody>
       </Table>
-      <ProductTablePagination
-        count={filteredRows.length}
-        page={page}
-        rowsPerPage={rowsPerPage}
-        onChangePage={handleChangePage}
-        onChangeRowsPerPage={handleChangeRowsPerPage}
-      />
+      <Box display="flex" justifyContent="flex-end" mt={2}>
+        <ProductTablePagination
+          count={filteredRows.length}
+          page={page}
+          rowsPerPage={rowsPerPage}
+          onChangePage={handleChangePage}
+          onChangeRowsPerPage={handleChangeRowsPerPage}
+        />
+      </Box>
     </TableContainer>
   );
 };

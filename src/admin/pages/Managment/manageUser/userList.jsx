@@ -46,7 +46,7 @@ const users = [
 
 function UserList() {
   return (
-    <Paper style={{ padding: '20px' }}>
+    <Paper style={{ padding: '20px', backgroundColor: 'transparent', boxShadow: 'none' }}>
       <Typography variant="h5" gutterBottom>List</Typography>
       <Grid container spacing={3}>
         <Grid item xs={12}>
