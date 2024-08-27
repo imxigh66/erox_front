@@ -1,7 +1,9 @@
 /* Общие стили для контейнера */
 .user-profile-container {
     margin-top: -380px;
-    padding: 100px;
+    padding: 150px;
+    width: 10px;
+    
   }
   
   /* Стили для заголовка */

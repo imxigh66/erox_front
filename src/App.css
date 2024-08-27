@@ -35,12 +35,15 @@ body, html {
   width: 100%;
   background-color: transparent;
   margin-top: 700px; /* Adjust based on your navbar's actual height */
+  
 }
-
 .content {
   flex: 1; /* Allow content to grow */
-  padding: 10px;
-  font-size: 0.9rem;
-  margin-left: -50px; 
+  padding: 3px; /* Еще больше уменьшены внутренние отступы */
+  font-size: 0.7rem; /* Еще уменьшен размер шрифта */
+  margin-left: -30px; /* Еще уменьшен левый отступ */
+  
+ 
 }
+
 

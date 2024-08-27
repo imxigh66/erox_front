@@ -5,13 +5,13 @@
   top: 0;
   left: 0;
   z-index: 1000;
-  padding: 1.5rem 3rem; /* Увеличенный padding для навбара */
+  padding: 1.5rem 3rem;
   transition: background-color 0.3s ease;
 }
 
 .navbar-dark.sticky {
-  background-color: #000 !important; /* Цвет фона, когда навигационная панель становится липкой */
-  padding: 1rem 2rem; /* Возвращаем стандартный padding для липкого состояния */
+  background-color: #000 !important; /* Черный цвет фона при добавлении класса sticky */
+  padding: 1rem 2rem;
 }
 
 .navbar-black {

@@ -69,7 +69,12 @@ const NavbarDark = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setSticky(window.scrollY > 50);
+      console.log(window.scrollY); // Добавляем лог для отладки
+      if (window.scrollY > 50) {
+        setSticky(true);
+      } else {
+        setSticky(false);
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -106,10 +111,10 @@ const NavbarDark = () => {
   return (
     <div>
       <AppBar
-        position="fixed"
-        className={`${sticky ? 'navbar-dark sticky' : 'navbar-dark'} ${!isHomeOrSignIn ? 'navbar-black' : ''}`}
-        elevation={0}
-      >
+  position="fixed"
+  className={`${sticky ? 'navbar-dark sticky' : 'navbar-dark'} ${!isHomeOrSignIn ? 'navbar-black' : ''}`}
+  elevation={0}
+>
         <Toolbar className="navbar-container">
           <Box className="navbar-logo">
             <MuiLink component={Link} to="/" color="inherit" underline="none">
