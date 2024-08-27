@@ -25,3 +25,7 @@ export const getRoleByUser = (email) => {
 export const getCurrentUser = () => {
   return apiClient.get(`/currentuser`);
 };
+
+export const UpdateCurrentUser = (userData) => {
+  return apiClient.patch(`/UpdateUserProfile`, userData);
+};

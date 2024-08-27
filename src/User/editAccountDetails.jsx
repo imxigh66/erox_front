@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Grid, Typography, TextField, Button } from '@mui/material';
-import { getCurrentUser } from '../../Api/authApi';
+import { getCurrentUser ,UpdateCurrentUser} from '../../Api/authApi';
 import  {apiClient}  from '../../Api/authApi'; // Импортируем функцию для получения данных пользователя
- // Предполагается, что apiClient настроен для работы с вашим бэкендом
- const EditAccountDetails = () => {
+ 
+const EditAccountDetails = () => {
   const [userData, setUserData] = useState({
     firstName: '',
     lastName: '',
@@ -36,15 +36,23 @@ import  {apiClient}  from '../../Api/authApi'; // Импортируем фун�
     fetchUserData();
   }, []);
 
-
   const handleChange = (e) => {
     setUserData({ ...userData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async () => {
     try {
-      await apiClient.put('/updateuser', userData);  
+      await UpdateCurrentUser({
+        firstname: userData.firstName,
+        lastname: userData.lastName,
+        emailAddress: userData.email,
+        phone: userData.phoneNumber,
+        dateOfBirth: userData.birthday,
+        currentCity: userData.city
+      });
       alert('User details updated successfully');
+      
+     
     } catch (error) {
       console.error("Error updating user details", error);
     }
