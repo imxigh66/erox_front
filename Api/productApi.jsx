@@ -11,3 +11,23 @@ export const addProduct = (productData) => {
   return apiClient.post('/CreatePost', productData); // Отправляем данные продукта на сервер
 };
 
+export const getProduct = () => {
+    return apiClient.get('/GetAllProducts'); // Предполагается, что этот путь возвращает все продукты
+  };
+
+  export const updateProduct = (id, updatedData) => {
+    return apiClient.patch(`/${id}`, updatedData, {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+  };
+  
+  export const deleteProduct = (id) => {
+    return apiClient.delete(`/${id}`, {
+      headers: {
+        'Content-Type': 'application/json', // Убедитесь, что это действительно нужно
+        // Добавьте токен авторизации, если это необходимо
+      },
+    });
+  };
