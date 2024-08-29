@@ -11,8 +11,8 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Flag from 'react-world-flags';
 import './Navbar.css';
 import logo from '../../assets/eroxban-removebg-preview.png'; // Импорт логотипа
-import { getProductbyFilter } from '../../../Api/productApi';
-
+import { getCurrentUser } from '../../../Api/authApi'; 
+import Cookies from 'js-cookie';
 const Search = styled('div')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
@@ -46,12 +46,12 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   },
 }));
 
-
 const NavbarDark = () => {
   const [sticky, setSticky] = useState(false);
   const [womenOpen, setWomenOpen] = useState(false);
   const [menOpen, setMenOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
+  const [currentUser, setCurrentUser] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
   
@@ -64,17 +64,10 @@ const NavbarDark = () => {
   ];
 
   // Обработчик клика по категории
-  const handleCategoryClick = async (category) => {
-    try {
-      const queryParams = `?category=${category}`;
-      console.log(`Запрос: /GetProductsByFilters${queryParams}`);
-      const response = await getProductbyFilter(queryParams);
-      console.log('Ответ от сервера:', response.data);
-    } catch (error) {
-      console.error("Ошибка при фильтрации продуктов", error);
-    }
-  };
-
+  const handleCategoryClick = (category) => {
+    const formattedCategory = category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+    navigate(`/shopping-listing?category=${formattedCategory}`);
+};
   const languages = [
     { code: 'EN', name: 'English', flag: 'GB' },
     { code: 'IT', name: 'Italian', flag: 'IT' },
@@ -82,10 +75,8 @@ const NavbarDark = () => {
     { code: 'RO', name: 'Romanian', flag: 'RO' }
   ];
 
-
   useEffect(() => {
     const handleScroll = () => {
-      console.log(window.scrollY); // Добавляем лог для отладки
       if (window.scrollY > 50) {
         setSticky(true);
       } else {
@@ -99,10 +90,28 @@ const NavbarDark = () => {
     };
   }, []);
 
-  const handleSignInClick = (event) => {
-    event.preventDefault();
-    navigate('/signin');
+  useEffect(() => {
+    const fetchCurrentUser = async () => {
+      try {
+        const response = await getCurrentUser();
+        setCurrentUser(response.data || null);  // Сохраняем данные текущего пользователя
+      } catch (error) {
+        console.error('Error fetching current user:', error);
+        setCurrentUser(null);
+      }
+    };
+
+    fetchCurrentUser();
+  }, []);
+
+  const handleSignInOrAccountClick = () => {
+    if (currentUser) {
+      navigate('/account');
+    } else {
+      navigate('/signin');
+    }
   };
+ 
 
   const toggleWomenCategories = () => {
     setWomenOpen(!womenOpen);
@@ -123,6 +132,7 @@ const NavbarDark = () => {
   };
 
   const isHomeOrSignIn = location.pathname === '/' || location.pathname === '/signin';
+
   return (
     <div>
       <AppBar position="fixed" className={`${sticky ? 'navbar-dark sticky' : 'navbar-dark'} ${!isHomeOrSignIn ? 'navbar-black' : ''}`} elevation={0}>
@@ -158,7 +168,7 @@ const NavbarDark = () => {
               </SearchIconWrapper>
               <StyledInputBase className="styled-input-base" placeholder="Search…" inputProps={{ 'aria-label': 'search' }} />
             </Search>
-            <MuiLink href="#" color="inherit" underline="none" onClick={handleSignInClick}>
+            <MuiLink href="#" color="inherit" underline="none" onClick={handleSignInOrAccountClick}>
               <PersonIcon />
             </MuiLink>
             <MuiLink component={Link} to="/saved-items" color="inherit" underline="none">
@@ -206,6 +216,6 @@ const NavbarDark = () => {
       )}
     </div>
   );
-}
+};
 
 export default NavbarDark;

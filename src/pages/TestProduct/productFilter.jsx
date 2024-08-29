@@ -34,6 +34,7 @@ const ProductFilter = ({ onFilterChange }) => {
                             <a href="#" onClick={() => handleFilterChange('category', 'Slides & Sandals-men')}>Сандалии и шлепанцы</a>
                             <a href="#" onClick={() => handleFilterChange('category', 'loafers')}>Лоферы</a>
                             <a href="#" onClick={() => handleFilterChange('category', 'Boots-men')}>Ботинки</a>
+                            <a href="#" onClick={() => handleFilterChange('category', 'Lace-up Shoes')}>Lace-up Shoes</a>
                         </div>
                     )}
                 </div>

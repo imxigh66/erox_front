@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import ProductFilter from './productFilter';
 import ProductCard from './ProductCard';
 import { getProductbyFilter } from '../../../Api/productApi';
@@ -8,7 +9,21 @@ const ShoppingListing = () => {
     const [products, setProducts] = useState([]);
     const [filters, setFilters] = useState({});
     const [currentPage, setCurrentPage] = useState(1);
+    const [errorMessage, setErrorMessage] = useState(null);
     const productsPerPage = 20;
+
+    const location = useLocation();
+
+    useEffect(() => {
+        const queryParams = new URLSearchParams(location.search);
+        const category = queryParams.get('category');
+
+        if (category) {
+            handleFilterChange('category', category);
+        } else {
+            fetchFilteredProducts(); // Загружаем все продукты, если категория не указана
+        }
+    }, [location.search]);
 
     useEffect(() => {
         fetchFilteredProducts();
@@ -16,12 +31,19 @@ const ShoppingListing = () => {
 
     const fetchFilteredProducts = async () => {
         try {
-            // If filters are empty, fetch all products
             const queryParams = new URLSearchParams(filters).toString();
             const response = await getProductbyFilter(queryParams ? `?${queryParams}` : '');
+            
+            if (response.data.length === 0) {
+                setErrorMessage("Таких продуктов нет.");
+            } else {
+                setErrorMessage(null); // Сбрасываем ошибку, если есть продукты
+            }
+
             setProducts(response.data);
         } catch (error) {
             console.error("Ошибка при загрузке продуктов", error);
+            setErrorMessage("Произошла ошибка при загрузке продуктов.");
         }
     };
 
@@ -40,12 +62,16 @@ const ShoppingListing = () => {
     return (
         <div className="shopping-listing-container">
             <ProductFilter onFilterChange={handleFilterChange} />
-            <div className="shopping-listing">
-                {products.slice(0, currentPage * productsPerPage).map((product, index) => (
-                    <ProductCard key={index} product={product} />
-                ))}
-            </div>
-            {products.length > currentPage * productsPerPage && (
+            {errorMessage ? (
+                <div className="error-message">{errorMessage}</div>
+            ) : (
+                <div className="shopping-listing">
+                    {products.slice(0, currentPage * productsPerPage).map((product, index) => (
+                        <ProductCard key={index} product={product} />
+                    ))}
+                </div>
+            )}
+            {!errorMessage && products.length > currentPage * productsPerPage && (
                 <button className="load-more-button" onClick={loadMoreProducts}>Смотреть еще</button>
             )}
         </div>
