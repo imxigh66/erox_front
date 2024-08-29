@@ -122,7 +122,9 @@ const Content = () => {
           <p>
             Discover the finest quality leather shoes crafted with precision and care. Our collection offers timeless designs and unmatched comfort. Join thousands of satisfied customers who have elevated their style with our premium footwear.
           </p>
-          <button className="shop-now-button">Shop Now</button>
+          <Link to="/shopping-listing">
+            <button className="shop-now-button">Shop Now</button>
+          </Link>
           <div className="image-container">
             <a href="/fashion-accessories" className="image-link">
               <img src={fashionImage} alt="Fashion & Accessories" className="clickable-image" />

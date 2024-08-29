@@ -1,14 +1,44 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Container, Grid, Typography, Select, MenuItem, Button, IconButton, Box } from '@mui/material';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import initialProducts from './Data/productData/productData.jsx'; 
+import { getProductbyFilter } from '../../../Api/productApi'; // Импорт API-клиента
 import './ProductDetail.css';
 
 const ProductDetails = () => {
     const { id } = useParams();
-    const productId = parseInt(id);
-    const product = initialProducts.find(p => p.id === productId);
+    const [product, setProduct] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                // Вызов API с использованием id из URL
+                const response = await getProductbyFilter(`?id=${id}`);
+                if (response.data && response.data.length > 0) {
+                    setProduct(response.data[0]); // Ожидаем, что API вернет массив продуктов
+                } else {
+                    setError('Product not found');
+                }
+            } catch (error) {
+                console.error('Error fetching product:', error);
+                setError('Error fetching product details');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProduct();
+    }, [id]);
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+
+    if (error) {
+        return <div>{error}</div>;
+    }
 
     if (!product) {
         return <div>Product not found</div>;
@@ -24,23 +54,37 @@ const ProductDetails = () => {
                 </Grid>
                 <Grid item xs={12} md={6}>
                     <div className="product-info">
-                        <Typography variant="h4" component="h1">{product.name}</Typography>
-                        <Typography variant="h6" component="p" className="product-price">{product.price}</Typography>
-                        <div className="product-rating">
-                            <Typography variant="body1">Rating: 4.7 (952 reviews)</Typography>
-                        </div>
+                        <Typography variant="h4" component="h1" style={{ color: 'black' }}>{product.name}</Typography>
+                        <Typography variant="h6" component="p" className="product-price" style={{ color: 'black' }}>
+                            {product.price ? `${product.price} ₽` : 'Цена не указана'}
+                        </Typography>
                         <div className="product-color">
-                            <Typography variant="body1">Colour: WHITE</Typography>
+                            <Typography variant="body1" style={{ color: 'black' }}>Colour: {product.color || 'Not specified'}</Typography>
+                        </div>
+                        <div className="product-category">
+                            <Typography variant="body1" style={{ color: 'black' }}>Category: {product.category || 'Not specified'}</Typography>
+                        </div>
+                        <div className="product-season">
+                            <Typography variant="body1" style={{ color: 'black' }}>Season: {product.season || 'Not specified'}</Typography>
+                        </div>
+                        <div className="product-code">
+                            <Typography variant="body1" style={{ color: 'black' }}>Code: {product.code || 'Not specified'}</Typography>
+                        </div>
+                        <div className="product-discount-price">
+                            <Typography variant="body1" style={{ color: 'black' }}>Discount Price: {product.discountPrice || 'Not specified'}</Typography>
+                        </div>
+                        <div className="product-description">
+                            <Typography variant="body1" style={{ color: 'black' }}>Description: {product.description || 'No description available'}</Typography>
                         </div>
                         <div className="product-size">
-                            <Typography variant="body1" component="label" htmlFor="size-select">Size: </Typography>
+                            <Typography variant="body1" component="label" htmlFor="size-select" style={{ color: 'black' }}>
+                                Size: {product.sizes && product.sizes.length > 0 ? product.sizes.join(', ') : 'Not specified'}
+                            </Typography>
                             <Select id="size-select" defaultValue="">
                                 <MenuItem value=""><em>Please select</em></MenuItem>
-                                <MenuItem value="6">6</MenuItem>
-                                <MenuItem value="7">7</MenuItem>
-                                <MenuItem value="8">8</MenuItem>
-                                <MenuItem value="9">9</MenuItem>
-                                <MenuItem value="10">10</MenuItem>
+                                {product.sizes && product.sizes.map((size, index) => (
+                                    <MenuItem key={index} value={size}>{size}</MenuItem>
+                                ))}
                             </Select>
                         </div>
                         <Box mt={2}>
@@ -49,17 +93,13 @@ const ProductDetails = () => {
                                 <FavoriteIcon fontSize="large" />
                             </IconButton>
                         </Box>
-                        <div className="product-details">
-                            <Typography variant="h6" component="h2">Product Details</Typography>
-                            <Typography variant="body1">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</Typography>
-                        </div>
                         <div className="product-care">
-                            <Typography variant="h6" component="h2">Look After Me</Typography>
-                            <Typography variant="body1">Machine wash according to instructions on care label.</Typography>
+                            <Typography variant="h6" component="h2" style={{ color: 'black' }}>Look After Me</Typography>
+                            <Typography variant="body1" style={{ color: 'black' }}>Machine wash according to instructions on care label.</Typography>
                         </div>
                         <div className="product-about">
-                            <Typography variant="h6" component="h2">About Me</Typography>
-                            <Typography variant="body1">Main: 100% Real Leather.</Typography>
+                            <Typography variant="h6" component="h2" style={{ color: 'black' }}>About Me</Typography>
+                            <Typography variant="body1" style={{ color: 'black' }}>{product.material || 'Material information not available.'}</Typography>
                         </div>
                     </div>
                 </Grid>

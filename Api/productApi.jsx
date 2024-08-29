@@ -31,3 +31,6 @@ export const getProduct = () => {
       },
     });
   };
+  export const getProductbyFilter = (queryParams) => {
+    return apiClient.get(`/GetProductsByFilters${queryParams}`);
+};

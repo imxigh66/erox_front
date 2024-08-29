@@ -11,6 +11,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Flag from 'react-world-flags';
 import './Navbar.css';
 import logo from '../../assets/eroxban-removebg-preview.png'; // Импорт логотипа
+import { getProductbyFilter } from '../../../Api/productApi';
 
 const Search = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -45,6 +46,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   },
 }));
 
+
 const NavbarDark = () => {
   const [sticky, setSticky] = useState(false);
   const [womenOpen, setWomenOpen] = useState(false);
@@ -52,13 +54,26 @@ const NavbarDark = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
+  
   const womenCategories = [
-    "New In", "Sneakers", "Slides&Sandals", "Ballerinas","Loafers&Flat shose", "Pumps", "Boots"
+    "New In", "Sneakers", "Slides&Sandals", "Ballerinas", "Loafers&Flat shose", "Pumps", "Boots"
   ];
 
   const menCategories = [
-    "New In", "Sneakers", "Sandals & Slippers", "Loafers", "Lace-up Shoes", "Boots"
+    "New In", "Sneakers", "Sandals & Slippers", "loafers", "Lace-up Shoes", "Boots"
   ];
+
+  // Обработчик клика по категории
+  const handleCategoryClick = async (category) => {
+    try {
+      const queryParams = `?category=${category}`;
+      console.log(`Запрос: /GetProductsByFilters${queryParams}`);
+      const response = await getProductbyFilter(queryParams);
+      console.log('Ответ от сервера:', response.data);
+    } catch (error) {
+      console.error("Ошибка при фильтрации продуктов", error);
+    }
+  };
 
   const languages = [
     { code: 'EN', name: 'English', flag: 'GB' },
@@ -66,6 +81,7 @@ const NavbarDark = () => {
     { code: 'RU', name: 'Russian', flag: 'RU' },
     { code: 'RO', name: 'Romanian', flag: 'RO' }
   ];
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -107,14 +123,9 @@ const NavbarDark = () => {
   };
 
   const isHomeOrSignIn = location.pathname === '/' || location.pathname === '/signin';
-
   return (
     <div>
-      <AppBar
-  position="fixed"
-  className={`${sticky ? 'navbar-dark sticky' : 'navbar-dark'} ${!isHomeOrSignIn ? 'navbar-black' : ''}`}
-  elevation={0}
->
+      <AppBar position="fixed" className={`${sticky ? 'navbar-dark sticky' : 'navbar-dark'} ${!isHomeOrSignIn ? 'navbar-black' : ''}`} elevation={0}>
         <Toolbar className="navbar-container">
           <Box className="navbar-logo">
             <MuiLink component={Link} to="/" color="inherit" underline="none">
@@ -159,6 +170,7 @@ const NavbarDark = () => {
           </div>
         </Toolbar>
       </AppBar>
+
       {womenOpen && (
         <Box className="dropdown-box" sx={{ marginTop: '10px' }}>
           {womenCategories.map((item) => (
@@ -168,12 +180,14 @@ const NavbarDark = () => {
               color="inherit"
               key={item}
               className="dropdown-link"
+              onClick={() => handleCategoryClick(item)} // Фильтрация при клике на категорию
             >
               {item}
             </MuiLink>
           ))}
         </Box>
       )}
+
       {menOpen && (
         <Box className="dropdown-box" sx={{ marginTop: '10px' }}>
           {menCategories.map((item) => (
@@ -183,6 +197,7 @@ const NavbarDark = () => {
               color="inherit"
               key={item}
               className="dropdown-link"
+              onClick={() => handleCategoryClick(item)} // Фильтрация при клике на категорию
             >
               {item}
             </MuiLink>

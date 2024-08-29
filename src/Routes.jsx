@@ -4,7 +4,7 @@ import Content from './components/ContentHome';
 import Footer from './components/Footer';
 import SignIn from './pages/SignIn/SignIn';
 import ShoppingListing from './pages/TestProduct/ShopListing';
-import ProductDetails from './pages/TestProduct/ProductDetail';
+import ProductDetails from './pages/TestProduct/ProductDetail.jsx';
 import SignUp from './pages/SignUp/signUp.jsx';
 import SavedItems from './pages/Wishlist/wishlist.jsx'; // Убедитесь, что путь правильный
 import Cart from './pages/Cart/cart.jsx';
