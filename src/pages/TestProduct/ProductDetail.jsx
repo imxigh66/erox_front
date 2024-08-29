@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Container, Grid, Typography, Select, MenuItem, Button, IconButton, Box } from '@mui/material';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import { getProductbyFilter } from '../../../Api/productApi'; // Импорт API-клиента
+import { getProductbyFilter } from '../../../Api/productApi';
+import { getCurrentUser } from '../../../Api/authApi'; // Импортируем функции API
+import { addProductToWishlist } from '../../../Api/wishlistApi';
 import './ProductDetail.css';
 
 const ProductDetails = () => {
@@ -10,11 +12,22 @@ const ProductDetails = () => {
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [userId, setUserId] = useState(null);
 
     useEffect(() => {
+        // Получаем текущего пользователя
+        const fetchUser = async () => {
+            try {
+                const response = await getCurrentUser();
+                setUserId(response.data.userProfileId); // Сохраняем ID пользователя
+            } catch (error) {
+                console.error('Error fetching user:', error);
+            }
+        };
+
+        // Получаем данные продукта
         const fetchProduct = async () => {
             try {
-                // Вызов API с использованием id из URL
                 const response = await getProductbyFilter(`?id=${id}`);
                 if (response.data && response.data.length > 0) {
                     setProduct(response.data[0]); // Ожидаем, что API вернет массив продуктов
@@ -29,8 +42,35 @@ const ProductDetails = () => {
             }
         };
 
+        fetchUser();
         fetchProduct();
     }, [id]);
+
+    const handleAddToWishlist = async () => {
+        if (userId && product) {
+            const productData = {
+                userId: userId,
+                productId: product.productId,
+                quantity: 1, // Можно сделать опциональным или выбрать пользователем
+            };
+
+            // Добавляем логи для проверки
+            console.log('User ID:', userId);
+            console.log('Product ID:', product.id);
+            console.log('Product object:', product);
+
+            try {
+                await addProductToWishlist(productData);
+                alert('Product added to cart!');
+            } catch (error) {
+                console.error('Error adding product to cart:', error);
+                alert('Failed to add product to cart.');
+            }
+        } else {
+            console.error('User ID or product data is missing.');
+            alert('User is not logged in or product data is missing.');
+        }
+    };
 
     if (loading) {
         return <div>Loading...</div>;
@@ -88,8 +128,16 @@ const ProductDetails = () => {
                             </Select>
                         </div>
                         <Box mt={2}>
-                            <Button variant="contained" color="primary" className="add-to-cart">Add to Bag</Button>
-                            <IconButton className="wishlist-button" aria-label="add to favorites">
+                            <Button
+                                variant="contained"
+                                color="primary"
+                                className="add-to-cart"
+                              
+                            >
+                                Add to Bag
+                            </Button>
+                            <IconButton className="wishlist-button" aria-label="add to favorites"
+                            onClick={handleAddToWishlist}>
                                 <FavoriteIcon fontSize="large" />
                             </IconButton>
                         </Box>

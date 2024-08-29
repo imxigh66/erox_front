@@ -7,6 +7,6 @@ export const apiClient = axios.create({
   withCredentials: true,
 });
 
-export const addProduct = (productData) => {
-  return apiClient.post('/', productData); // Отправляем данные продукта на сервер
-};
+export const addProductToWishlist = (productData) => {
+    return apiClient.post('/', productData); // Отправляем данные продукта на сервер
+  };
