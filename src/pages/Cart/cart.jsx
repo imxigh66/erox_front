@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Box, Typography, Button, List, ListItem, ListItemText } from '@mui/material';
+import { Container, Box, Typography, Button, List, ListItem, ListItemText, IconButton } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import { GetProductsToCard } from '../../../Api/cartApi'; // Импортируем метод getCart
+import DeleteIcon from '@mui/icons-material/Delete'; // Импортируем иконку удаления
+import { GetProductsToCard, DeleteProductToCard } from '../../../Api/cartApi'; // Импортируем метод DeleteProductToCard
 import './cart.css';
 
 const Cart = () => {
@@ -26,6 +27,15 @@ const Cart = () => {
 
     fetchCartItems(); // Загружаем корзину при монтировании компонента
   }, []);
+
+  const handleDelete = async (id) => {
+    try {
+      await DeleteProductToCard(id); // Удаляем продукт из корзины
+      setCartItems(prevItems => prevItems.filter(item => item.productId !== id)); // Обновляем состояние, убирая удалённый элемент
+    } catch (error) {
+      console.error('Ошибка при удалении продукта:', error);
+    }
+  };
 
   if (loading) {
     return <div>Loading...</div>;
@@ -59,7 +69,6 @@ const Cart = () => {
             </Typography>
             <List>
                 {cartItems.map((item, index) => {
-                    // Сопоставляем sizeId из корзины с размером в полученных данных
                     const sizeText = item.sizes && item.sizes.length > 0 ? item.sizes[0].size : 'N/A';
                     const sizeId = item.sizes && item.sizes.length > 0 ? item.sizes[0].sizeId : null;
 
@@ -69,6 +78,9 @@ const Cart = () => {
                                 primary={`Продукт: ${item.productId}`}
                                 secondary={`Количество: ${item.quantity}, Цвет: ${item.color}, Размер: ${sizeText}`}
                             />
+                            <IconButton edge="end" aria-label="delete" onClick={() => handleDelete(item.productId)}>
+                              <DeleteIcon />
+                            </IconButton>
                         </ListItem>
                     );
                 })}
