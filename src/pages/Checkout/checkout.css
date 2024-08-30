@@ -1,0 +1,29 @@
+.checkout-container {
+    color: black;
+  }
+  
+  .checkout-header {
+    color: black;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  
+  .checkout-section {
+    margin-bottom: 20px;
+  }
+  
+  .checkout-section h6 {
+    font-weight: bold;
+    color: black;
+  }
+  
+  .checkout-total {
+    font-weight: bold;
+    margin-top: 20px;
+  }
+  
+  .checkout-button {
+    text-align: center;
+    margin-top: 20px;
+  }
+  

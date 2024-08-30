@@ -1,0 +1,14 @@
+import axios from 'axios';
+
+const BASE_URL = 'http://192.168.0.5:999/api/v1/ProductSize';
+
+export const apiClient = axios.create({
+  baseURL: BASE_URL,
+  withCredentials: true,
+});
+
+
+export const GetSizes = (id) => {
+    return apiClient.get(`/${id}`); // Отправляем данные продукта на сервер
+  };
+

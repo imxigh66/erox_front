@@ -10,3 +10,11 @@ export const apiClient = axios.create({
 export const addProductToWishlist = (productData) => {
     return apiClient.post('/', productData); // Отправляем данные продукта на сервер
   };
+
+  export const GetProductsToWishlist = () => {
+    return apiClient.get('/'); // Отправляем данные продукта на сервер
+  };
+
+  export const RemoveProductFromWishlist = (id) => {
+    return apiClient.delete(`/${id}`); // Удаляем продукт из вишлиста по его ID
+  };

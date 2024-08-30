@@ -5,6 +5,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import { getProductbyFilter } from '../../../Api/productApi';
 import { getCurrentUser } from '../../../Api/authApi'; // Импортируем функции API
 import { addProductToWishlist } from '../../../Api/wishlistApi';
+import { addProductToCard } from '../../../Api/cartApi';
 import './ProductDetail.css';
 
 const ProductDetails = () => {
@@ -13,6 +14,8 @@ const ProductDetails = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [userId, setUserId] = useState(null);
+    const [selectedSize, setSelectedSize] = useState('');
+    const [quantity, setQuantity] = useState(1);
 
     useEffect(() => {
         // Получаем текущего пользователя
@@ -54,16 +57,40 @@ const ProductDetails = () => {
                 quantity: 1, // Можно сделать опциональным или выбрать пользователем
             };
 
-            // Добавляем логи для проверки
-            console.log('User ID:', userId);
-            console.log('Product ID:', product.id);
-            console.log('Product object:', product);
-
             try {
                 await addProductToWishlist(productData);
+                alert('Product added to wishlist!');
+            } catch (error) {
+                console.error('Error adding product to wishlist:', error);
+                alert('Failed to add product to wishlist.');
+            }
+        } else {
+            console.error('User ID or product data is missing.');
+            alert('User is not logged in or product data is missing.');
+        }
+    };
+
+    const handleAddToCart = async () => {
+        if (userId && product) {
+            const productData = {
+                userId: userId,
+                productId: product.productId,
+                quantity: quantity, // Используем количество, выбранное пользователем
+                color: product.color, // если нужно отправить цвет
+                productSizeId: selectedSize || null // Используем выбранный размер
+            };
+    
+            // Логи для отладки
+            console.log('User ID:', userId);
+            console.log('Product ID:', product.productId);
+            console.log('Product Data:', productData);
+    
+            try {
+                await addProductToCard(productData);
                 alert('Product added to cart!');
             } catch (error) {
                 console.error('Error adding product to cart:', error);
+                console.log('Server response:', error.response?.data); // Логирование ответа сервера
                 alert('Failed to add product to cart.');
             }
         } else {
@@ -71,6 +98,7 @@ const ProductDetails = () => {
             alert('User is not logged in or product data is missing.');
         }
     };
+    
 
     if (loading) {
         return <div>Loading...</div>;
@@ -117,13 +145,31 @@ const ProductDetails = () => {
                             <Typography variant="body1" style={{ color: 'black' }}>Description: {product.description || 'No description available'}</Typography>
                         </div>
                         <div className="product-size">
-                            <Typography variant="body1" component="label" htmlFor="size-select" style={{ color: 'black' }}>
-                                Size: {product.sizes && product.sizes.length > 0 ? product.sizes.join(', ') : 'Not specified'}
+                        <Typography variant="body1" component="label" htmlFor="size-select" style={{ color: 'black' }}>
+                            Size
+                        </Typography>
+                        <Select
+                            id="size-select"
+                            value={selectedSize}
+                            onChange={(e) => setSelectedSize(e.target.value)}
+                        >
+                            <MenuItem value=""><em>Please select</em></MenuItem>
+                            {product.sizes && product.sizes.map((size, index) => (
+                                <MenuItem key={index} value={size.sizeId}>{size.size}</MenuItem>
+                            ))}
+                        </Select>
+                    </div>
+                        <div className="product-quantity">
+                            <Typography variant="body1" component="label" htmlFor="quantity-select" style={{ color: 'black' }}>
+                                Quantity
                             </Typography>
-                            <Select id="size-select" defaultValue="">
-                                <MenuItem value=""><em>Please select</em></MenuItem>
-                                {product.sizes && product.sizes.map((size, index) => (
-                                    <MenuItem key={index} value={size}>{size}</MenuItem>
+                            <Select
+                                id="quantity-select"
+                                value={quantity}
+                                onChange={(e) => setQuantity(e.target.value)}
+                            >
+                                {[1, 2, 3, 4, 5].map(qty => (
+                                    <MenuItem key={qty} value={qty}>{qty}</MenuItem>
                                 ))}
                             </Select>
                         </div>
@@ -132,7 +178,7 @@ const ProductDetails = () => {
                                 variant="contained"
                                 color="primary"
                                 className="add-to-cart"
-                              
+                                onClick={handleAddToCart}
                             >
                                 Add to Bag
                             </Button>

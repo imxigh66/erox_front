@@ -12,6 +12,7 @@ import UserAccount from './User/userProfile.jsx';
 import DashboardPage from './admin/pages/Dashboard/dashboard.jsx';
 import manageUPage from './admin/pages/Managment/manageUser/manageUPage.jsx';
 import AboutUsPage from './pages/AboutUs/aboutUs.jsx';
+import Checkout from './pages/Checkout/checkot.jsx';
 
 const MainContent = () => (
   <div >
@@ -27,6 +28,7 @@ const RoutesConfig = () => (
     <Route path="/shopping-listing" element={<ShoppingListing />} />
     <Route path="/product/:id" element={<ProductDetails />} />
     <Route path="/saved-items" element={<SavedItems />} />
+    <Route path="/checkout" element={<Checkout/>} />
     <Route path="/cart" element={<Cart />} />
     <Route path="/about-us" element={<AboutUsPage />} />
     <Route path="/account" element={<UserAccount />} />
