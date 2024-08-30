@@ -1,92 +1,28 @@
 import React from 'react';
-import { Card, CardContent, Grid, Avatar, Typography, Button, LinearProgress, Box } from '@mui/material';
-import { Message, Block } from '@mui/icons-material';
-import { styled } from '@mui/system';
+import { Card, CardContent, Avatar, Typography, Box } from '@mui/material';
 
-const useStyles = styled((theme) => ({
-  root: {
-    marginBottom: theme.spacing(2),
-  },
-  avatar: {
-    width: theme.spacing(7),
-    height: theme.spacing(7),
-  },
-  progress: {
-    width: '100%',
-    marginLeft: theme.spacing(1),
-  },
-  teamAvatar: {
-    width: theme.spacing(5),
-    height: theme.spacing(5),
-    marginRight: theme.spacing(0.8),
-  },
-  button: {
-    marginTop: theme.spacing(1),
-    marginRight: theme.spacing(1),
-  },
-  column: {
-    padding: theme.spacing(4),
-  },
-  emailColumn: {
-    paddingRight: theme.spacing(8), // Увеличение отступа справа
-  },
-}));
-
-function UserCard({ user }) {
-  const classes = useStyles();
-
+const UserCard = ({ user }) => {
   return (
-    <Card className={classes.root} variant="outlined">
+    <Card variant="outlined" sx={{ marginBottom: '16px', width: '100%' }}>
       <CardContent>
-        <Grid container spacing={4} alignItems="center" >
-          <Grid item xs={12} sm={3} md={2} className={classes.column}>
-            <Box display="flex" alignItems="center">
-              <Avatar className={classes.avatar} src={user.avatar} />
-              <Box ml={2}>
-                <Typography variant="h6">{user.name}</Typography>
-                <Typography variant="body2" color="textSecondary">{user.title}</Typography>
-              </Box>
+        <Box display="flex" alignItems="center" justifyContent="space-between">
+          <Box display="flex" alignItems="center" sx={{ marginRight: '32px', flex: 1 }}>
+            <Avatar sx={{ width: '72px', height: '72px', marginRight: '24px' }} src={user.avatar} />
+            <Box>
+              <Typography variant="h6">{`${user.basicinfo.firstname} ${user.basicinfo.lastname}`}</Typography>
+              <Typography variant="body2" color="textSecondary">{user.basicinfo.currentCity}</Typography>
             </Box>
-          </Grid>
-          <Grid item xs={12} sm={3} md={2} className={`${classes.column} ${classes.emailColumn}`}>
-            <Typography variant="body2">{`Email: ${user.email}`}</Typography>
-            <Typography variant="body2">{`Phone: ${user.phone}`}</Typography>
-          </Grid>
-          <Grid item xs={12} sm={3} md={2} className={classes.column}>
-            <Typography variant="body2">{`Location: ${user.location}`}</Typography>
-            <Box display="flex" alignItems="center">
-              {user.team.map((member, index) => (
-                <Avatar key={index} className={classes.teamAvatar} src={member.avatar} />
-              ))}
-            </Box>
-          </Grid>
-          <Grid item xs={12} sm={3} md={2} className={classes.column}>
-            <Box display="flex" alignItems="center">
-              <Typography variant="body2">Progress</Typography>
-              <LinearProgress className={classes.progress} variant="determinate" value={user.progress} />
-              <Typography variant="body2" color="textSecondary" style={{ marginLeft: 10 }}>{`${user.progress}%`}</Typography>
-            </Box>
-          </Grid>
-          <Grid item xs={12} sm={12} md={2} className={classes.column}>
-          <Button
-              variant="outlined"
-              size="small"
-              startIcon={<Message sx={{ color: 'blue' }} />} // Добавлен цвет иконке
-              className={classes.button}
-            >
-              Message
-            </Button>
-            <Button
-              variant="outlined"
-              color="secondary"
-              size="small"
-              startIcon={<Block sx={{ color: 'red' }} />} // Добавлен цвет иконке
-              className={classes.button}
-            >
-              Block
-            </Button>
-          </Grid>
-        </Grid>
+          </Box>
+          <Box display="flex" flexDirection="row" sx={{ marginRight: '32px', flex: 3 }}>
+            <Typography variant="body2" sx={{ marginRight: '16px' }}>{`Email: ${user.basicinfo.emailAddress}`}</Typography>
+            <Typography variant="body2" sx={{ marginRight: '16px' }}>{`Phone: ${user.basicinfo.phone}`}</Typography>
+            <Typography variant="body2" sx={{ marginRight: '16px' }}>{`Date of Birth: ${new Date(user.basicinfo.dateOfBirth).toLocaleDateString()}`}</Typography>
+          </Box>
+          <Box display="flex" flexDirection="row" sx={{ flex: 2 }}>
+            <Typography variant="body2" sx={{ marginRight: '16px' }}>{`Date Created: ${new Date(user.dateCreated).toLocaleDateString()}`}</Typography>
+            <Typography variant="body2">{`Last Modified: ${new Date(user.lastModified).toLocaleDateString()}`}</Typography>
+          </Box>
+        </Box>
       </CardContent>
     </Card>
   );

@@ -5,7 +5,7 @@ import UserList from './userList';
 function ManageUPage() {
   return (
     <div style={{ padding: '20px' }}>
-      <Header />
+     
       <UserList />
     </div>
   );

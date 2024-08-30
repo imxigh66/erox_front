@@ -1,8 +1,12 @@
 import axios from 'axios';
 
-const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const BASE_URL = 'http://192.168.0.5:999/api/v1/UserProfile';
+
+export const apiClient = axios.create({
+  baseURL: BASE_URL,
+  withCredentials: true,
+});
 
 export const getUsers = () => {
-  return axios.get(`${BASE_URL}/users`);
+  return apiClient.get(`/`);
 };
-
