@@ -6,6 +6,7 @@ import { getProductbyFilter } from '../../../Api/productApi';
 import { getCurrentUser } from '../../../Api/authApi'; // Импортируем функции API
 import { addProductToWishlist } from '../../../Api/wishlistApi';
 import { addProductToCard } from '../../../Api/cartApi';
+import Reviews from '../TestProduct/Reviews/Reviews';
 import './ProductDetail.css';
 
 const ProductDetails = () => {
@@ -195,6 +196,9 @@ const ProductDetails = () => {
                             <Typography variant="h6" component="h2" style={{ color: 'black' }}>About Me</Typography>
                             <Typography variant="body1" style={{ color: 'black' }}>{product.material || 'Material information not available.'}</Typography>
                         </div>
+                        <Box mt={5}>
+                            <Reviews productId={id} /> {/* Используем компонент отзывов */}
+                        </Box>
                     </div>
                 </Grid>
             </Grid>
