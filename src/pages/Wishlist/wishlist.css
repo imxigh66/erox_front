@@ -1,7 +1,8 @@
 .saved-items-container {
-    background-color: #f9f9f9; /* Замените на нужный цвет фона */
+    background-color: #3f3d3d7b; /* Замените на нужный цвет фона */
     padding: 20px;
     border-radius: 8px;
+    margin-top: -400px;
   }
   
   .saved-items-icon {

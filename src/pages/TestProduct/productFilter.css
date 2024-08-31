@@ -1,12 +1,13 @@
 .product-filter-container {
     display: flex;
     justify-content: center;
+    
 }
 
 .product-filter {
     display: flex;
     flex-wrap: wrap;
-    background-color: #ffffff;
+    background-color: #d42929;
     padding: 20px; /* Increase padding for larger appearance */
     gap: 20px; /* Increase gap between buttons */
     border-radius: 5px;

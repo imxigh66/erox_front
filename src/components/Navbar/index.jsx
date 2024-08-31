@@ -12,7 +12,9 @@ import Flag from 'react-world-flags';
 import './Navbar.css';
 import logo from '../../assets/eroxban-removebg-preview.png'; // Импорт логотипа
 import { getCurrentUser } from '../../../Api/authApi'; 
-import Cookies from 'js-cookie';
+import IconButton from '@mui/material/IconButton';
+
+
 const Search = styled('div')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
@@ -46,7 +48,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   },
 }));
 
-const NavbarDark = () => {
+const NavbarDark = ({ onCartClick }) => {
   const [sticky, setSticky] = useState(false);
   const [womenOpen, setWomenOpen] = useState(false);
   const [menOpen, setMenOpen] = useState(false);
@@ -174,9 +176,9 @@ const NavbarDark = () => {
             <MuiLink component={Link} to="/saved-items" color="inherit" underline="none">
               <FavoriteIcon />
             </MuiLink>
-            <MuiLink component={Link} to="/cart" color="inherit" underline="none">
-              <ShoppingCartIcon />
-            </MuiLink>
+            <IconButton edge="end" color="inherit" onClick={onCartClick}>
+          <ShoppingCartIcon />
+        </IconButton>
           </div>
         </Toolbar>
       </AppBar>

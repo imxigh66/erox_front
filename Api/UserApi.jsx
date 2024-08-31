@@ -10,3 +10,7 @@ export const apiClient = axios.create({
 export const getUsers = () => {
   return apiClient.get(`/`);
 };
+
+export const getUserById = (id) => {
+  return apiClient.get(`/${id}`);
+};

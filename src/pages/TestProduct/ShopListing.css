@@ -13,9 +13,9 @@
     top: 0; /* Установите 0, чтобы фильтр "прилипал" к верхней части экрана */
     width: 100%;
     z-index: 1000; /* Убедитесь, что фильтр выше остального контента */
-    background-color: #fff;
+    background-color: none;
     padding: 15px; /* Уменьшаем padding для уменьшения высоты */
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow:none;
     margin-bottom: 700px; /* Создаем отступ между фильтрами и контентом */
 }
 
