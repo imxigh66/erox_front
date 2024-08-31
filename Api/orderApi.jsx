@@ -12,3 +12,22 @@ export const addOrder = (Data) => {
     return apiClient.post('/', Data); // Отправляем данные продукта на сервер
   };
 
+  export const GetAllOrders = () => {
+    return apiClient.get('/GetAllOrders'); // Отправляем данные продукта на сервер
+  };
+
+
+  export const GetCurrentOrder = () => {
+    return apiClient.get('/'); // Отправляем данные продукта на сервер
+  };
+
+
+  export const UpdateOrder = (id, updateData) => {
+    return apiClient.patch(`/${id}`, updateData, {
+      headers: {
+        'Content-Type': 'application/json', // Убедитесь, что это действительно нужно
+        // Добавьте токен авторизации, если это необходимо
+      },
+    });
+  };
+  
