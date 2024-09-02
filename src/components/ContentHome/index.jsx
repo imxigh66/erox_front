@@ -9,6 +9,7 @@ import dama1 from './image/dama1.jpg';
 import dama2 from './image/dama2.jpg';
 import dama3 from './image/dama3.jpg';
 import dama4 from './image/dama4.jpg';
+import newImage from './image/banner000.png';
 
 const Content = () => {
   const products = [
@@ -141,6 +142,11 @@ const Content = () => {
           </div>
         </div>
         <div className="content full-width">
+          <h1>Special Collection</h1>
+          <div className="single-image-container">
+            <img src={newImage} alt="Special Collection" className="single-image" />
+          </div>
+        <div className="content full-width">
           <h1>New Arrivals</h1>
           <div className="products">
             {products.map((product) => (
@@ -155,6 +161,7 @@ const Content = () => {
           </Link>
         </div>
       </div>
+    </div>
     </div>
   );
 };
