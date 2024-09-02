@@ -42,16 +42,17 @@ const SavedItems = () => {
     return <div>Loading...</div>;
   }
 
-  if (!isLoggedIn || wishlist.length === 0) {
+   // Проверка на случай, если пользователь не залогинен
+   if (!isLoggedIn) {
     return (
       <Container component="main" maxWidth="xs" className="saved-items-container">
         <Box textAlign="center" mt={5}>
           <FavoriteIcon className="saved-items-icon" />
           <Typography variant="h6" gutterBottom className="saved-items-text">
-            You have no Saved Items
+            Please sign in to view your wishlist
           </Typography>
           <Typography variant="body2" gutterBottom>
-            Sign in to sync your Saved Items across all your devices.
+            Sign in to sync your wishlist across all your devices.
           </Typography>
           <Button variant="contained" color="primary" component={RouterLink} to="/signin" className="saved-items-button">
             SIGN IN
@@ -61,6 +62,23 @@ const SavedItems = () => {
     );
   }
 
+  // Проверка на случай, если пользователь залогинен, но вишлист пуст
+  if (wishlist.length === 0) {
+    return (
+      <Container component="main" maxWidth="xs" className="saved-items-container">
+        <Box textAlign="center" mt={5}>
+          <FavoriteIcon className="saved-items-icon" />
+          <Typography variant="h6" gutterBottom className="saved-items-text">
+            Your wishlist is empty
+          </Typography>
+          <Typography variant="body2" gutterBottom>
+            Browse our catalog and add items to your wishlist.
+          </Typography>
+         
+        </Box>
+      </Container>
+    );
+  }
   return (
     <Container component="main" maxWidth="sm" className="saved-items-container">
       <Box textAlign="center" mt={5}>
@@ -68,18 +86,40 @@ const SavedItems = () => {
           Your Saved Items
         </Typography>
         <List>
-          {wishlist.map((item) => (
-            <ListItem key={item.productId} secondaryAction={
-              <IconButton edge="end" aria-label="delete" onClick={() => handleRemoveProduct(item.productId)}>
-                <DeleteIcon />
-              </IconButton>
-            }>
-              <ListItemText
-                primary={item.productName}
-                secondary={`Price: ${item.price} ₽`}
-              />
-            </ListItem>
-          ))}
+          {wishlist.map((item) => {
+            const productName = item.names && item.names.length > 0 ? item.names[0].title : 'Название не указано';
+            const imageUrl = item.images && item.images.length > 0 ? `http://192.168.0.5:999${item.images[0]}` : 'path/to/default-image.jpg';
+            const finalPrice = item.discountPrice || item.price;
+
+            return (
+              <ListItem key={item.productId} secondaryAction={
+                <IconButton edge="end" aria-label="delete" onClick={() => handleRemoveProduct(item.productId)}>
+                  <DeleteIcon />
+                </IconButton>
+              } alignItems="flex-start">
+                <img 
+                  src={imageUrl} 
+                  alt={productName} 
+                  style={{ width: '60px', height: '60px', objectFit: 'cover', marginRight: '16px', borderRadius: '8px' }} 
+                />
+                <ListItemText
+                  primary={productName}
+                  secondary={
+                    <>
+                      <Typography component="span" variant="body2" color="textPrimary">
+                        Price: {finalPrice} ₽
+                      </Typography>
+                      {item.discountPrice && item.discountPrice !== item.price && (
+                        <Typography component="span" variant="body2" color="textSecondary" style={{ textDecoration: 'line-through', marginLeft: '8px' }}>
+                          Original: {item.price} ₽
+                        </Typography>
+                      )}
+                    </>
+                  }
+                />
+              </ListItem>
+            );
+          })}
         </List>
       </Box>
     </Container>
