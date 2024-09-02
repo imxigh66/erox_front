@@ -13,23 +13,26 @@ import {
   Button,
   TextField,
   Grid,
+  Typography
 } from '@mui/material';
-import { MoreVert, Edit, Delete } from '@mui/icons-material';
+import { Edit, Delete, AddPhotoAlternate, AddCircle } from '@mui/icons-material'; // Импортируем иконку AddCircle для кнопки добавления размеров
 import ProductTablePagination from './productTablePagination';
 import { getProduct, updateProduct, deleteProduct } from '../../../../../Api/productApi';
-import { Typography } from '@mui/material';
+import ImageUploadDrawer from './ImageUpload';
+import SizeAddDrawer from './SizeAddDrawer'; // Импортируем компонент для добавления размеров
 
 const columns = [
   { id: 'productId', label: 'Product ID' },
   { id: 'name', label: 'Name' },
+  { id: 'description', label: 'Description' },
   { id: 'price', label: 'Price' },
   { id: 'discountPrice', label: 'Discount Price' },
   { id: 'category', label: 'Category' },
   { id: 'sizes', label: 'Sizes' },
-  { id: 'color', label: 'Color' },
-  { id: 'image', label: 'Image' },
   { id: 'season', label: 'Season' },
   { id: 'code', label: 'Code' },
+  { id: 'images', label: 'Images' },
+  { id: 'actions', label: 'Действия' },
 ];
 
 const ProductTable = ({ search }) => {
@@ -38,6 +41,8 @@ const ProductTable = ({ search }) => {
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [imageDrawerOpen, setImageDrawerOpen] = useState(false);
+  const [sizeDrawerOpen, setSizeDrawerOpen] = useState(false); // Добавляем состояние для открытия панели добавления размеров
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -62,7 +67,7 @@ const ProductTable = ({ search }) => {
   };
 
   const filteredRows = rows.filter((row) =>
-    row.name.toLowerCase().includes(search.toLowerCase())
+    row.names && row.names[0]?.title.toLowerCase().includes(search.toLowerCase())
   );
 
   const handleDelete = async (id) => {
@@ -79,8 +84,28 @@ const ProductTable = ({ search }) => {
     setDrawerOpen(true); // Открываем панель для редактирования
   };
 
+  const handleImageUploadOpen = (productId) => {
+    setSelectedProduct({ productId }); // Сохраняем выбранный продукт
+    setImageDrawerOpen(true); // Открываем панель для загрузки изображений
+  };
+
+  const handleSizeAddOpen = (productId) => {
+    setSelectedProduct({ productId }); // Сохраняем выбранный продукт
+    setSizeDrawerOpen(true); // Открываем панель для добавления размеров
+  };
+
   const handleDrawerClose = () => {
     setDrawerOpen(false);
+    setSelectedProduct(null);
+  };
+
+  const handleImageDrawerClose = () => {
+    setImageDrawerOpen(false);
+    setSelectedProduct(null);
+  };
+
+  const handleSizeDrawerClose = () => {
+    setSizeDrawerOpen(false);
     setSelectedProduct(null);
   };
 
@@ -134,7 +159,19 @@ const ProductTable = ({ search }) => {
               <TableRow hover key={row.productId}>
                 {columns.map((column) => (
                   <TableCell key={column.id} sx={{ fontSize: '1.3rem', padding: '16px' }}>
-                    {column.id === 'sizes' ? row[column.id].map(size => size.size).join(', ') : row[column.id]}
+                    {column.id === 'sizes' 
+                      ? row[column.id]?.map(size => size.size).join(', ') 
+                      : column.id === 'name' 
+                      ? row.names?.[0]?.title || 'Название не указано'
+                      : column.id === 'description' 
+                      ? row.descriptions?.[0]?.title || 'Описание не указано'
+                      : column.id === 'category' 
+                      ? row.category?.names?.[0]?.title || 'Категория не указана'
+                      : column.id === 'images'
+                      ? row.images?.map((image, idx) => (
+                          <img key={idx} src={`http://192.168.0.5:999${image}`} alt="product" style={{ width: '50px', marginRight: '8px' }} />
+                        )) || 'Изображения отсутствуют'
+                      : row[column.id]}
                   </TableCell>
                 ))}
                 <TableCell>
@@ -143,6 +180,12 @@ const ProductTable = ({ search }) => {
                   </IconButton>
                   <IconButton size="large" onClick={() => handleDelete(row.productId)}>
                     <Delete />
+                  </IconButton>
+                  <IconButton size="large" onClick={() => handleImageUploadOpen(row.productId)}>
+                    <AddPhotoAlternate />
+                  </IconButton>
+                  <IconButton size="large" onClick={() => handleSizeAddOpen(row.productId)}>
+                    <AddCircle />
                   </IconButton>
                 </TableCell>
               </TableRow>
@@ -170,9 +213,17 @@ const ProductTable = ({ search }) => {
               <Grid item xs={12}>
                 <TextField
                   label="Product Name"
-                  name="name"
-                  value={selectedProduct.name}
-                  onChange={handleFieldChange}
+                  name="names"
+                  value={selectedProduct?.names?.[0]?.title || ''}
+                  onChange={(e) => {
+                    const updatedNames = selectedProduct?.names ? [...selectedProduct.names] : [];
+                    if (updatedNames.length > 0) {
+                      updatedNames[0].title = e.target.value;
+                    } else {
+                      updatedNames.push({ title: e.target.value });
+                    }
+                    handleFieldChange({ target: { name: 'names', value: updatedNames } });
+                  }}
                   fullWidth
                   variant="outlined"
                 />
@@ -180,9 +231,17 @@ const ProductTable = ({ search }) => {
               <Grid item xs={12}>
                 <TextField
                   label="Description"
-                  name="description"
-                  value={selectedProduct.description}
-                  onChange={handleFieldChange}
+                  name="descriptions"
+                  value={selectedProduct?.descriptions?.[0]?.title || ''}
+                  onChange={(e) => {
+                    const updatedDescriptions = selectedProduct?.descriptions ? [...selectedProduct.descriptions] : [];
+                    if (updatedDescriptions.length > 0) {
+                      updatedDescriptions[0].title = e.target.value;
+                    } else {
+                      updatedDescriptions.push({ title: e.target.value });
+                    }
+                    handleFieldChange({ target: { name: 'descriptions', value: updatedDescriptions } });
+                  }}
                   fullWidth
                   variant="outlined"
                 />
@@ -211,22 +270,20 @@ const ProductTable = ({ search }) => {
                 <TextField
                   label="Category"
                   name="category"
-                  value={selectedProduct.category}
-                  onChange={handleFieldChange}
+                  value={selectedProduct?.category?.names?.[0]?.title || ''}
+                  onChange={(e) => {
+                    const updatedCategory = { ...selectedProduct.category };
+                    if (!updatedCategory.names) {
+                      updatedCategory.names = [];
+                    }
+                    updatedCategory.names[0] = { ...updatedCategory.names[0], title: e.target.value };
+                    handleFieldChange({ target: { name: 'category', value: updatedCategory } });
+                  }}
                   fullWidth
                   variant="outlined"
                 />
               </Grid>
-              <Grid item xs={12}>
-                <TextField
-                  label="Color"
-                  name="color"
-                  value={selectedProduct.color}
-                  onChange={handleFieldChange}
-                  fullWidth
-                  variant="outlined"
-                />
-              </Grid>
+              
               <Grid item xs={12}>
                 <TextField
                   label="Season"
@@ -247,18 +304,23 @@ const ProductTable = ({ search }) => {
                   variant="outlined"
                 />
               </Grid>
-              <Grid item xs={12}>
-                <Button variant="contained" color="primary" onClick={handleUpdateSubmit}>
-                  Update
-                </Button>
-                <Button variant="outlined" color="secondary" onClick={handleDrawerClose} sx={{ ml: 2 }}>
-                  Cancel
-                </Button>
-              </Grid>
+              
             </Grid>
           )}
         </Box>
       </Drawer>
+
+      <ImageUploadDrawer
+        open={imageDrawerOpen}
+        onClose={handleImageDrawerClose}
+        productId={selectedProduct?.productId}
+      />
+
+      <SizeAddDrawer
+        open={sizeDrawerOpen}
+        onClose={handleSizeDrawerClose}
+        productId={selectedProduct?.productId}
+      />
     </>
   );
 };

@@ -11,4 +11,11 @@ export const apiClient = axios.create({
 export const GetSizes = (id) => {
     return apiClient.get(`/${id}`); // Отправляем данные продукта на сервер
   };
-
+// Отправка размеров
+export const PostSizes = (id, sizes) => {
+  return apiClient.post(`/${id}/sizes`, sizes, {
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  });
+};

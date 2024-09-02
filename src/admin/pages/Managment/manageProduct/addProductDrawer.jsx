@@ -28,13 +28,11 @@ const ActionsBox = styled(Box)({
 
 const AddProductDrawer = ({ open, onClose }) => {
   const [product, setProduct] = useState({
-    name: '',
-    description: '',
+    names: [{ title: '', languageCode: 0 }, { title: '', languageCode: 1 }, { title: '', languageCode: 2 }, { title: '', languageCode: 3 }],
+    descriptions: [{ title: '', languageCode: 0 }, { title: '', languageCode: 1 }, { title: '', languageCode: 2 }, { title: '', languageCode: 3 }],
     price: '',
     discountPrice: '',
     category: '',
-    color: '',
-    image: '',
     season: '',
     code: '',
   });
@@ -42,7 +40,16 @@ const AddProductDrawer = ({ open, onClose }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleChange = (e) => {
+  const handleChange = (e, index, field) => {
+    const updatedField = [...product[field]];
+    updatedField[index].title = e.target.value;
+    setProduct({
+      ...product,
+      [field]: updatedField,
+    });
+  };
+
+  const handleFieldChange = (e) => {
     setProduct({
       ...product,
       [e.target.name]: e.target.value,
@@ -54,13 +61,11 @@ const AddProductDrawer = ({ open, onClose }) => {
     setError('');
     try {
       const productData = {
-        name: product.name,
-        description: product.description,
+        names: product.names,
+        descriptions: product.descriptions,
         price: parseFloat(product.price),
         discountPrice: parseFloat(product.discountPrice),
-        category: product.category,
-        color: product.color,
-        image: product.image,
+        categoryId: product.category,
         season: product.season,
         code: product.code,
       };
@@ -82,31 +87,41 @@ const AddProductDrawer = ({ open, onClose }) => {
           Add Product
         </Typography>
         <form>
-          <InputField
-            label="Enter Product Name*"
-            name="name"
-            variant="outlined"
-            fullWidth
-            value={product.name}
-            onChange={handleChange}
-          />
-          <InputField
-            label="Enter Product Description"
-            name="description"
-            variant="outlined"
-            fullWidth
-            multiline
-            rows={2}
-            value={product.description}
-            onChange={handleChange}
-          />
+          <Typography variant="subtitle1" gutterBottom>
+            Product Names
+          </Typography>
+          {product.names.map((name, index) => (
+            <InputField
+              key={index}
+              label={`Name (Language ${name.languageCode})`}
+              variant="outlined"
+              fullWidth
+              value={name.title}
+              onChange={(e) => handleChange(e, index, 'names')}
+            />
+          ))}
+          <Typography variant="subtitle1" gutterBottom>
+            Product Descriptions
+          </Typography>
+          {product.descriptions.map((description, index) => (
+            <InputField
+              key={index}
+              label={`Description (Language ${description.languageCode})`}
+              variant="outlined"
+              fullWidth
+              multiline
+              rows={2}
+              value={description.title}
+              onChange={(e) => handleChange(e, index, 'descriptions')}
+            />
+          ))}
           <InputField
             label="Price*"
             name="price"
             variant="outlined"
             fullWidth
             value={product.price}
-            onChange={handleChange}
+            onChange={handleFieldChange}
           />
           <InputField
             label="Discount Price"
@@ -114,7 +129,7 @@ const AddProductDrawer = ({ open, onClose }) => {
             variant="outlined"
             fullWidth
             value={product.discountPrice}
-            onChange={handleChange}
+            onChange={handleFieldChange}
           />
           <InputField
             label="Category*"
@@ -122,23 +137,7 @@ const AddProductDrawer = ({ open, onClose }) => {
             variant="outlined"
             fullWidth
             value={product.category}
-            onChange={handleChange}
-          />
-          <InputField
-            label="Color*"
-            name="color"
-            variant="outlined"
-            fullWidth
-            value={product.color}
-            onChange={handleChange}
-          />
-          <InputField
-            label="Image URL*"
-            name="image"
-            variant="outlined"
-            fullWidth
-            value={product.image}
-            onChange={handleChange}
+            onChange={handleFieldChange}
           />
           <InputField
             label="Season"
@@ -146,7 +145,7 @@ const AddProductDrawer = ({ open, onClose }) => {
             variant="outlined"
             fullWidth
             value={product.season}
-            onChange={handleChange}
+            onChange={handleFieldChange}
           />
           <InputField
             label="Code*"
@@ -154,7 +153,7 @@ const AddProductDrawer = ({ open, onClose }) => {
             variant="outlined"
             fullWidth
             value={product.code}
-            onChange={handleChange}
+            onChange={handleFieldChange}
           />
           {error && (
             <Typography color="error" variant="body2" sx={{ mt: 2 }}>

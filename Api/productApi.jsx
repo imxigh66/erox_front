@@ -8,7 +8,7 @@ export const apiClient = axios.create({
 });
 
 export const addProduct = (productData) => {
-  return apiClient.post('/CreatePost', productData); // Отправляем данные продукта на сервер
+  return apiClient.post('/CreateProduct', productData); // Отправляем данные продукта на сервер
 };
 
 export const getProduct = () => {
@@ -33,4 +33,12 @@ export const getProduct = () => {
   };
   export const getProductbyFilter = (queryParams) => {
     return apiClient.get(`/GetProductsByFilters${queryParams}`);
+};
+
+export const UploadProductImages = (productId, formData) => {
+  return apiClient.post(`/UploadProductImages/${productId}`, formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
 };
