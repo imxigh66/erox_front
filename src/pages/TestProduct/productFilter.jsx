@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './productFilter.css'; // Убедитесь, что файл CSS подключен
+import './productFilter.css'; // Подключаем обновленный файл CSS
 
 const ProductFilter = ({ onFilterChange }) => {
     const [dropdown, setDropdown] = useState(null);
@@ -18,30 +18,32 @@ const ProductFilter = ({ onFilterChange }) => {
             <div className="product-filter">
                 {/* Фильтр по категориям */}
                 <div className="filter-group">
-                    <button className="filter-button" onClick={() => toggleDropdown('category')}>Категория</button>
+                    <button 
+                        className={`filter-button ${dropdown === 'category' ? 'active' : ''}`} 
+                        onClick={() => toggleDropdown('category')}
+                    >
+                        Категория
+                    </button>
                     {dropdown === 'category' && (
                         <div className="dropdown-content">
-                            <h4>Женские</h4>
                             <a href="#" onClick={() => handleFilterChange('category', 'sneakers')}>Кроссовки</a>
                             <a href="#" onClick={() => handleFilterChange('category', 'Slides & Sandals')}>Сандалии и шлепанцы</a>
                             <a href="#" onClick={() => handleFilterChange('category', 'Ballerinas')}>Балетки</a>
                             <a href="#" onClick={() => handleFilterChange('category', 'Loafers & Flat shoes')}>Лоферы и плоская обувь</a>
                             <a href="#" onClick={() => handleFilterChange('category', 'Pumps')}>Туфли</a>
                             <a href="#" onClick={() => handleFilterChange('category', 'Boots')}>Ботинки</a>
-
-                            <h4>Мужские</h4>
-                            <a href="#" onClick={() => handleFilterChange('category', 'sneakers-men')}>Кроссовки</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'Slides & Sandals-men')}>Сандалии и шлепанцы</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'loafers')}>Лоферы</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'Boots-men')}>Ботинки</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'Lace-up Shoes')}>Lace-up Shoes</a>
                         </div>
                     )}
                 </div>
 
                 {/* Фильтр по сезону */}
                 <div className="filter-group">
-                    <button className="filter-button" onClick={() => toggleDropdown('season')}>Сезон</button>
+                    <button 
+                        className={`filter-button ${dropdown === 'season' ? 'active' : ''}`} 
+                        onClick={() => toggleDropdown('season')}
+                    >
+                        Сезон
+                    </button>
                     {dropdown === 'season' && (
                         <div className="dropdown-content">
                             {['Лето', 'Зима', 'Весна', 'Осень'].map(season => (
@@ -51,10 +53,14 @@ const ProductFilter = ({ onFilterChange }) => {
                     )}
                 </div>
 
-               
                 {/* Фильтр по цене */}
                 <div className="filter-group">
-                    <button className="filter-button" onClick={() => toggleDropdown('price')}>Цена</button>
+                    <button 
+                        className={`filter-button ${dropdown === 'price' ? 'active' : ''}`} 
+                        onClick={() => toggleDropdown('price')}
+                    >
+                        Цена
+                    </button>
                     {dropdown === 'price' && (
                         <div className="dropdown-content">
                             <a href="#" onClick={() => handleFilterChange('price', '0-50')}>₽0 - ₽50</a>
@@ -65,9 +71,14 @@ const ProductFilter = ({ onFilterChange }) => {
                     )}
                 </div>
 
-                {/* Прочие фильтры, такие как размер, материал и цвет */}
+                {/* Прочие фильтры, такие как размер и цвет */}
                 <div className="filter-group">
-                    <button className="filter-button" onClick={() => toggleDropdown('size')}>Размер</button>
+                    <button 
+                        className={`filter-button ${dropdown === 'size' ? 'active' : ''}`} 
+                        onClick={() => toggleDropdown('size')}
+                    >
+                        Размер
+                    </button>
                     {dropdown === 'size' && (
                         <div className="dropdown-content">
                             {['36', '37', '38', '39', '40', '41'].map(size => (
@@ -76,9 +87,14 @@ const ProductFilter = ({ onFilterChange }) => {
                         </div>
                     )}
                 </div>
-                
+
                 <div className="filter-group">
-                    <button className="filter-button" onClick={() => toggleDropdown('colour')}>Цвет</button>
+                    <button 
+                        className={`filter-button ${dropdown === 'colour' ? 'active' : ''}`} 
+                        onClick={() => toggleDropdown('colour')}
+                    >
+                        Цвет
+                    </button>
                     {dropdown === 'colour' && (
                         <div className="dropdown-content">
                             {['Красный', 'Синий', 'Зеленый'].map(color => (
