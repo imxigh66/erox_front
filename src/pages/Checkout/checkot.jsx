@@ -51,7 +51,6 @@ const Checkout = () => {
             return {
                 productId: item.productId,
                 sizeId: sizeId, // Добавляем правильный sizeId
-                color: item.color,
                 quantity: item.quantity,
             };
         }),
@@ -133,15 +132,17 @@ const Checkout = () => {
         <List>
           {cartItems.map((item, index) => {
             const product = products[item.productId];
+            const productName = item.names && item.names.length > 0 ? item.names[0].title : 'Название не указано';
             const sizeText = item.sizes && item.sizes.length > 0 ? item.sizes[0].size : 'N/A';
+            const imageUrl = item.images && item.images.length > 0 ? `http://192.168.0.5:999${item.images[0]}` : 'path/to/default-image.jpg';
             return (
               <ListItem key={index}>
                 {product && (
-                  <img src={product.image} alt={product.name} style={{ width: '80px', marginRight: '20px' }} />
+                  <img src={imageUrl}  style={{ width: '80px', marginRight: '20px' }} />
                 )}
                 <ListItemText
-                  primary={`Product: ${product ? product.name : item.productId}`}
-                  secondary={`Color: ${item.color}, Size: ${sizeText}, Quantity: ${item.quantity}`}
+                  primary={` ${product ? productName : item.productId}`}
+                  secondary={`Size: ${sizeText}, Quantity: ${item.quantity},Price: ${item.price},Articul: ${item.code}`}
                 />
               </ListItem>
             );
