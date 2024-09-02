@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { Container, Grid, Typography, Select, MenuItem, Button, IconButton, Box } from '@mui/material';
+import { Container, Grid, Typography, Select, MenuItem, IconButton, Box } from '@mui/material';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import { getProductbyFilter } from '../../../Api/productApi';
-import { getCurrentUser } from '../../../Api/authApi'; // Импортируем функции API
+import { getCurrentUser } from '../../../Api/authApi';
 import { addProductToWishlist } from '../../../Api/wishlistApi';
 import { addProductToCard } from '../../../Api/cartApi';
 import Reviews from '../TestProduct/Reviews/Reviews';
 import './ProductDetail.css';
+import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 
 const ProductDetails = () => {
     const { id } = useParams();
@@ -17,24 +20,23 @@ const ProductDetails = () => {
     const [userId, setUserId] = useState(null);
     const [selectedSize, setSelectedSize] = useState('');
     const [quantity, setQuantity] = useState(1);
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
     useEffect(() => {
-        // Получаем текущего пользователя
         const fetchUser = async () => {
             try {
                 const response = await getCurrentUser();
-                setUserId(response.data.userProfileId); // Сохраняем ID пользователя
+                setUserId(response.data.userProfileId);
             } catch (error) {
                 console.error('Error fetching user:', error);
             }
         };
 
-        // Получаем данные продукта
         const fetchProduct = async () => {
             try {
                 const response = await getProductbyFilter(`?id=${id}`);
                 if (response.data && response.data.length > 0) {
-                    setProduct(response.data[0]); // Ожидаем, что API вернет массив продуктов
+                    setProduct(response.data[0]);
                 } else {
                     setError('Product not found');
                 }
@@ -55,7 +57,7 @@ const ProductDetails = () => {
             const productData = {
                 userId: userId,
                 productId: product.productId,
-                quantity: 1, // Можно сделать опциональным или выбрать пользователем
+                quantity: 1,
             };
 
             try {
@@ -76,22 +78,18 @@ const ProductDetails = () => {
             const productData = {
                 userId: userId,
                 productId: product.productId,
-                quantity: quantity, // Используем количество, выбранное пользователем
-                color: product.color, // если нужно отправить цвет
-                productSizeId: selectedSize || null // Используем выбранный размер
+                quantity: quantity,
+                productSizeId: selectedSize || null
             };
-    
-            // Логи для отладки
-            console.log('User ID:', userId);
-            console.log('Product ID:', product.productId);
-            console.log('Product Data:', productData);
     
             try {
                 await addProductToCard(productData);
                 alert('Product added to cart!');
             } catch (error) {
                 console.error('Error adding product to cart:', error);
-                console.log('Server response:', error.response?.data); // Логирование ответа сервера
+                if (error.response) {
+                    console.error('Response data:', error.response.data);
+                }
                 alert('Failed to add product to cart.');
             }
         } else {
@@ -100,6 +98,22 @@ const ProductDetails = () => {
         }
     };
     
+    
+    const handleNextImage = () => {
+        if (product && product.images) {
+            setCurrentImageIndex((prevIndex) => 
+                (prevIndex + 1) % product.images.length
+            );
+        }
+    };
+
+    const handlePrevImage = () => {
+        if (product && product.images) {
+            setCurrentImageIndex((prevIndex) => 
+                (prevIndex - 1 + product.images.length) % product.images.length
+            );
+        }
+    };
 
     if (loading) {
         return <div>Loading...</div>;
@@ -117,51 +131,69 @@ const ProductDetails = () => {
         <Container className="product-details-container">
             <Grid container spacing={2}>
                 <Grid item xs={12} md={6}>
-                    <div className="product-images">
-                        <img src={product.image} alt={product.name} className="main-image" />
+                    <div className="product-image-container">
+                        <IconButton onClick={handlePrevImage} className="arrow-button">
+                            <ArrowBackIosIcon />
+                        </IconButton>
+                        <img 
+                            src={`http://192.168.0.5:999${product.images[currentImageIndex]}`}
+                            alt={product.names && product.names.length > 0 
+                                ? `${product.names[0].title} - ${currentImageIndex + 1}` 
+                                : `Product Image ${currentImageIndex + 1}`} 
+                            className="product-image main-image" 
+                        />
+                        <IconButton onClick={handleNextImage} className="arrow-button">
+                            <ArrowForwardIosIcon />
+                        </IconButton>
                     </div>
                 </Grid>
                 <Grid item xs={12} md={6}>
                     <div className="product-info">
-                        <Typography variant="h4" component="h1" style={{ color: 'black' }}>{product.name}</Typography>
-                        <Typography variant="h6" component="p" className="product-price" style={{ color: 'black' }}>
+                        <Typography variant="h4" component="h1">
+                            {product.names && product.names.length > 0 ? product.names[0].title : 'Название не указано'}
+                        </Typography>
+                        <Typography variant="h6" component="p" className="product-price">
                             {product.price ? `${product.price} ₽` : 'Цена не указана'}
                         </Typography>
                         <div className="product-color">
-                            <Typography variant="body1" style={{ color: 'black' }}>Colour: {product.color || 'Not specified'}</Typography>
+                            <Typography variant="body1">Colour: {product.color || 'Not specified'}</Typography>
                         </div>
                         <div className="product-category">
-                            <Typography variant="body1" style={{ color: 'black' }}>Category: {product.category || 'Not specified'}</Typography>
+                            <Typography variant="body1">
+                                Category: {product.category && product.category.names && product.category.names.length > 0 ? product.category.names[0].title : 'Not specified'}
+                            </Typography>
                         </div>
                         <div className="product-season">
-                            <Typography variant="body1" style={{ color: 'black' }}>Season: {product.season || 'Not specified'}</Typography>
+                            <Typography variant="body1">Season: {product.season || 'Not specified'}</Typography>
                         </div>
                         <div className="product-code">
-                            <Typography variant="body1" style={{ color: 'black' }}>Code: {product.code || 'Not specified'}</Typography>
+                            <Typography variant="body1">Code: {product.code || 'Not specified'}</Typography>
                         </div>
                         <div className="product-discount-price">
-                            <Typography variant="body1" style={{ color: 'black' }}>Discount Price: {product.discountPrice || 'Not specified'}</Typography>
+                            <Typography variant="body1">Discount Price: {product.discountPrice || 'Not specified'}</Typography>
                         </div>
                         <div className="product-description">
-                            <Typography variant="body1" style={{ color: 'black' }}>Description: {product.description || 'No description available'}</Typography>
+                            <Typography variant="body1">
+                                Description: {product.descriptions && product.descriptions.length > 0 ? product.descriptions[0].title : 'No description available'}
+                            </Typography>
                         </div>
                         <div className="product-size">
-                        <Typography variant="body1" component="label" htmlFor="size-select" style={{ color: 'black' }}>
-                            Size
-                        </Typography>
-                        <Select
-                            id="size-select"
-                            value={selectedSize}
-                            onChange={(e) => setSelectedSize(e.target.value)}
-                        >
-                            <MenuItem value=""><em>Please select</em></MenuItem>
-                            {product.sizes && product.sizes.map((size, index) => (
-                                <MenuItem key={index} value={size.sizeId}>{size.size}</MenuItem>
-                            ))}
-                        </Select>
-                    </div>
+                            <Typography variant="body1" component="label" htmlFor="size-select">
+                                Size
+                            </Typography>
+                            <Select
+                                id="size-select"
+                                value={selectedSize}
+                                onChange={(e) => setSelectedSize(e.target.value)}
+                            >
+                                <MenuItem value=""><em>Please select</em></MenuItem>
+                                {product.sizes && product.sizes.map((size, index) => (
+                                    <MenuItem key={index} value={size.sizeId}>{size.size}</MenuItem>
+                                ))}
+                            </Select>
+                        </div>
                         <div className="product-quantity">
-                            <Typography variant="body1" component="label" htmlFor="quantity-select" style={{ color: 'black' }}>
+                            <Typography variant="body1" component="label" htmlFor="quantity-select">
                                 Quantity
                             </Typography>
                             <Select
@@ -175,29 +207,24 @@ const ProductDetails = () => {
                             </Select>
                         </div>
                         <Box mt={2}>
-                            <Button
-                                variant="contained"
-                                color="primary"
-                                className="add-to-cart"
-                                onClick={handleAddToCart}
-                            >
-                                Add to Bag
-                            </Button>
-                            <IconButton className="wishlist-button" aria-label="add to favorites"
-                            onClick={handleAddToWishlist}>
-                                <FavoriteIcon fontSize="large" />
+                            <IconButton className="add-to-cart" aria-label="add to favorites" onClick={handleAddToCart}>
+                                <AddShoppingCartIcon fontSize="large" />
                             </IconButton>
+                            <IconButton className="wishlist-button" aria-label="add to favorites" onClick={handleAddToWishlist}>
+    <FavoriteIcon fontSize="large" style={{ color: 'black' }} />
+</IconButton>
+
                         </Box>
                         <div className="product-care">
-                            <Typography variant="h6" component="h2" style={{ color: 'black' }}>Look After Me</Typography>
-                            <Typography variant="body1" style={{ color: 'black' }}>Machine wash according to instructions on care label.</Typography>
+                            <Typography variant="h6" component="h2">Look After Me</Typography>
+                            <Typography variant="body1">Machine wash according to instructions on care label.</Typography>
                         </div>
                         <div className="product-about">
-                            <Typography variant="h6" component="h2" style={{ color: 'black' }}>About Me</Typography>
-                            <Typography variant="body1" style={{ color: 'black' }}>{product.material || 'Material information not available.'}</Typography>
+                            <Typography variant="h6" component="h2">About Me</Typography>
+                            <Typography variant="body1">{product.material || 'Material information not available.'}</Typography>
                         </div>
                         <Box mt={5}>
-                            <Reviews productId={id} /> {/* Используем компонент отзывов */}
+                            <Reviews productId={id} />
                         </Box>
                     </div>
                 </Grid>

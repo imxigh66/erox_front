@@ -3,14 +3,11 @@
     border-radius: 4px;
     overflow: hidden;
     margin: 16px;
-    box-shadow: 0 2px 4px rgba(255, 247, 247, 0.53);
-    transition: box-shadow 0.3s ease;
+   
     width: 200px; /* Уменьшите ширину карточки */
 }
 
-.product-card:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
+
 
 .product-image {
     width: 100%;
@@ -42,6 +39,7 @@
 
 .detail-link {
     text-decoration: none;
+    
 }
 
 .more-colors {
@@ -58,10 +56,9 @@
     background-color: #444;
 }
 
-.love-button {
-    background: none;
-    border: none;
-    color: rgb(4, 4, 4);
-    font-size: 1.25rem; /* Уменьшите размер иконки */
-    cursor: pointer;
+
+/* ProductCard.css */
+.product-card-link {
+    text-decoration: none; /* Убираем подчеркивание текста */
+    color: inherit; /* Наследуем цвет текста */
 }

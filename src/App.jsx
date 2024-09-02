@@ -21,7 +21,9 @@ const App = () => {
 
   return (
     <div className="app">
-      {(location.pathname === '/' || location.pathname === '/signin' || location.pathname === '/shopping-listing' || location.pathname === '/signup' || location.pathname === '/checkout' || location.pathname === '/about-us' || location.pathname === '/account' || location.pathname === '/saved-items') && (
+      {(location.pathname === '/' || location.pathname === '/signin' 
+       || location.pathname === '/product/:id'|| location.pathname === '/signup' || location.pathname === '/checkout' 
+       || location.pathname === '/about-us' || location.pathname === '/account' || location.pathname === '/saved-items') && (
         <div className="app-background"></div>
       )}
       {/* Условие для отображения Navbar на всех страницах, кроме админки */}

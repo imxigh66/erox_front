@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Drawer from '@mui/material/Drawer';
 import { Container, Box, Typography, Button, List, ListItem, ListItemText, IconButton } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+
 import DeleteIcon from '@mui/icons-material/Delete'; // Импортируем иконку удаления
 import { GetProductsToCard, DeleteProductToCard } from '../../../Api/cartApi'; // Импортируем метод DeleteProductToCard
 import './cart.css';
@@ -86,24 +86,49 @@ const Cart = ({ isOpen, onClose }) => {
               Ваша корзина пуста
             </Typography>
           )}
-          <List>
-            {cartItems.map((item, index) => {
-              const sizeText = item.sizes && item.sizes.length > 0 ? item.sizes[0].size : 'N/A';
-              const sizeId = item.sizes && item.sizes.length > 0 ? item.sizes[0].sizeId : null;
+         <List>
+    {cartItems.map((item, index) => {
+        const productName = item.names && item.names.length > 0 ? item.names[0].title : 'Название не указано';
+        const sizeText = item.sizes && item.sizes.length > 0 ? item.sizes[0].size : 'N/A';
+        const sizeId = item.sizes && item.sizes.length > 0 ? item.sizes[0].sizeId : null;
+        
+        return (
+          <ListItem key={index} data-sizeid={sizeId} alignItems="flex-start">
+        <img 
+    src={`http://192.168.0.5:999${item.images[0]}`} 
+    alt={productName} 
+    style={{ width: '60px', height: '60px', objectFit: 'cover', marginRight: '16px', borderRadius: '8px' }} 
+/>
 
-              return (
-                <ListItem key={index} data-sizeid={sizeId}>
-                  <ListItemText
-                    primary={`Продукт: ${item.productId}`}
-                    secondary={`Количество: ${item.quantity}, Цвет: ${item.color}, Размер: ${sizeText}`}
-                  />
-                  <IconButton edge="end" aria-label="delete" onClick={() => handleDelete(item.productId)}>
-                    <DeleteIcon />
-                  </IconButton>
-                </ListItem>
-              );
-            })}
-          </List>
+          <ListItemText
+            primary={`Продукт: ${productName}`}
+            secondary={
+              <>
+                <Typography component="span" variant="body2" color="textPrimary">
+                  Количество: {item.quantity}
+                </Typography>
+                <br />
+                <Typography component="span" variant="body2" color="textPrimary">
+                  Размер: {sizeText}
+                </Typography>
+                <br />
+                <Typography component="span" variant="body2" color="textPrimary">
+                  Цена: {item.price} ₽
+                </Typography>
+                <br />
+                <Typography component="span" variant="body2" color="textPrimary">
+                  Артикул: {item.code}
+                </Typography>
+              </>
+            }
+          />
+          <IconButton edge="end" aria-label="delete" onClick={() => handleDelete(item.productId)}>
+            <DeleteIcon />
+          </IconButton>
+        </ListItem>
+      );
+    })}
+  </List>
           {isLoggedIn && cartItems.length > 0 && (
             <Box mt={3}>
               <Button

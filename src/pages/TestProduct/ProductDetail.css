@@ -1,38 +1,72 @@
 .product-details-container {
-    width: 100%; /* Устанавливаем ширину контейнера на 100% */
+    width: 100%;
+    max-width: 1500px; /* Устанавливаем максимальную ширину */
     padding: 50px;
-    box-sizing: border-box; /* Гарантирует, что padding не будет увеличивать ширину контейнера */
-    color: black; /* Устанавливаем черный цвет текста для всего контейнера */
-    margin-top: -400px; /* Контейнер будет ближе к верхней части страницы */
+    box-sizing: border-box;
+    color: white; /* Белый цвет текста */
+    margin: -300px auto; /* Центрируем контейнер и уменьшаем верхний отступ */
+    background-color: #121212; /* Темный фон для всей страницы */
 }
 
-.product-images {
+
+.product-image-container {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 20px;
+    background-color: none; /* Темный фон для контейнера изображения */
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: none;
 }
 
-.main-image {
+.product-image {
     max-width: 100%;
     height: auto;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8); /* Более темная тень для изображения */
+}
+
+.arrow-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.2); /* Полупрозрачный фон для стрелок */
+    border-radius: 50%;
+    color: #f5f5f5; /* Светлый цвет стрелок */
+    z-index: 2;
+}
+
+.arrow-button:hover {
+    background-color: rgba(255, 255, 255, 0.3); /* Увеличение прозрачности при наведении */
+    color: white; /* Белый цвет стрелок при наведении */
+}
+
+.arrow-button:active {
+    background-color: #ffffff; /* Полный белый цвет при нажатии */
+}
+
+.arrow-button:first-of-type {
+    left: 10px;
+}
+
+.arrow-button:last-of-type {
+    right: 10px;
 }
 
 .product-info {
     padding: 20px;
-    background-color: #f9f9f9; /* Светло-серый фон */
+    background-color: #1e1e1e; /* Темный фон для информации о продукте */
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 100%; /* Увеличиваем ширину блока информации */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+    width: 100%;
 }
 
 .product-price {
     margin-top: 10px;
-    font-size: 1.2em;
+    font-size: 1.5em;
     font-weight: bold;
-    color: black;
+    color: #080808; /* Жёлтый цвет для цены */
 }
 
 .product-color,
@@ -42,40 +76,19 @@
 .product-discount-price,
 .product-description,
 .product-size {
-    margin-top: 10px;
-    font-size: 1em;
-    color: black;
-}
-
-.product-size label {
-    margin-right: 10px;
-}
-
-.product-details h2,
-.product-care h2,
-.product-about h2 {
-    margin-top: 20px;
-    margin-bottom: 10px;
-    font-size: 1.5em;
-    font-weight: bold;
-    color: black;
-}
-
-.product-details p,
-.product-care p,
-.product-about p {
-    font-size: 1em;
-    color: black;
+    margin-top: 15px;
+    font-size: 1.2em;
+    color: white; /* Белый цвет текста */
 }
 
 .add-to-cart {
     margin-right: 10px;
     background-color: #007bff;
-    color: white;
+    color: white; /* Белый цвет иконки корзины */
 }
 
 .wishlist-button {
-    color: red;
+    color: red; /* Красный цвет для иконки избранного */
 }
 
 @media (max-width: 768px) {
@@ -83,8 +96,16 @@
         padding: 10px;
     }
 
-    .main-image {
+    .product-image {
         width: 100%;
         height: auto;
+    }
+
+    .arrow-button:first-of-type {
+        left: 5px;
+    }
+
+    .arrow-button:last-of-type {
+        right: 5px;
     }
 }
