@@ -88,7 +88,7 @@ const SavedItems = () => {
         <List>
           {wishlist.map((item) => {
             const productName = item.names && item.names.length > 0 ? item.names[0].title : 'Название не указано';
-            const imageUrl = item.images && item.images.length > 0 ? `http://192.168.0.5:999${item.images[0]}` : 'path/to/default-image.jpg';
+            const imageUrl = item.images && item.images.length > 0 ? `http://172.20.10.2:999${item.images[0]}` : 'path/to/default-image.jpg';
             const finalPrice = item.discountPrice || item.price;
 
             return (

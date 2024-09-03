@@ -133,17 +133,17 @@ const ProductDetails = () => {
                 <Grid item xs={12} md={6}>
                     <div className="product-image-container">
                         <IconButton onClick={handlePrevImage} className="arrow-button">
-                            <ArrowBackIosIcon />
+                            <ArrowBackIosIcon style={{ color: 'black' }}/>
                         </IconButton>
                         <img 
-                            src={`http://192.168.0.5:999${product.images[currentImageIndex]}`}
+                            src={`http://172.20.10.2:999/${product.images[currentImageIndex]}`}
                             alt={product.names && product.names.length > 0 
                                 ? `${product.names[0].title} - ${currentImageIndex + 1}` 
                                 : `Product Image ${currentImageIndex + 1}`} 
                             className="product-image main-image" 
                         />
                         <IconButton onClick={handleNextImage} className="arrow-button">
-                            <ArrowForwardIosIcon />
+                            <ArrowForwardIosIcon style={{ color: 'black' }}/>
                         </IconButton>
                     </div>
                 </Grid>
@@ -153,7 +153,7 @@ const ProductDetails = () => {
                             {product.names && product.names.length > 0 ? product.names[0].title : 'Название не указано'}
                         </Typography>
                         <Typography variant="h6" component="p" className="product-price">
-                            {product.price ? `${product.price} ₽` : 'Цена не указана'}
+                            {product.price ? `${product.price} L` : 'Цена не указана'}
                         </Typography>
                         <div className="product-color">
                             <Typography variant="body1">Colour: {product.color || 'Not specified'}</Typography>
@@ -208,7 +208,7 @@ const ProductDetails = () => {
                         </div>
                         <Box mt={2}>
                             <IconButton className="add-to-cart" aria-label="add to favorites" onClick={handleAddToCart}>
-                                <AddShoppingCartIcon fontSize="large" />
+                                <AddShoppingCartIcon fontSize="large" style={{ color: 'black' }}/>
                             </IconButton>
                             <IconButton className="wishlist-button" aria-label="add to favorites" onClick={handleAddToWishlist}>
     <FavoriteIcon fontSize="large" style={{ color: 'black' }} />

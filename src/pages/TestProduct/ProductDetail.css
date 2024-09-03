@@ -1,20 +1,20 @@
 .product-details-container {
     width: 100%;
     max-width: 1500px; /* Устанавливаем максимальную ширину */
-    padding: 50px;
+    padding: 20px;
     box-sizing: border-box;
-    color: white; /* Белый цвет текста */
-    margin: -300px auto; /* Центрируем контейнер и уменьшаем верхний отступ */
-    background-color: #121212; /* Темный фон для всей страницы */
+    color: black; /* Черный цвет текста */
+    margin: 0 auto; /* Убираем отрицательное значение для подъема контейнера */
+    padding-top: 50px; /* Добавляем отступ сверху */
+    background-color: white; /* Белый фон для всей страницы */
 }
-
 
 .product-image-container {
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: none; /* Темный фон для контейнера изображения */
+    background-color: none; /* Убираем фон для контейнера изображения */
     border-radius: 8px;
     padding: 20px;
     box-shadow: none;
@@ -24,26 +24,26 @@
     max-width: 100%;
     height: auto;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8); /* Более темная тень для изображения */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Легкая тень для изображения */
 }
 
 .arrow-button {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(255, 255, 255, 0.2); /* Полупрозрачный фон для стрелок */
+    background-color: rgba(0, 0, 0, 0.1); /* Полупрозрачный черный фон для стрелок */
     border-radius: 50%;
-    color: #f5f5f5; /* Светлый цвет стрелок */
+    color: #333; /* Темный цвет стрелок */
     z-index: 2;
 }
 
 .arrow-button:hover {
-    background-color: rgba(255, 255, 255, 0.3); /* Увеличение прозрачности при наведении */
-    color: white; /* Белый цвет стрелок при наведении */
+    background-color: rgba(0, 0, 0, 0.2); /* Увеличение прозрачности при наведении */
+    color: black; /* Черный цвет стрелок при наведении */
 }
 
 .arrow-button:active {
-    background-color: #ffffff; /* Полный белый цвет при нажатии */
+    background-color: #000000; /* Полный черный цвет при нажатии */
 }
 
 .arrow-button:first-of-type {
@@ -56,9 +56,9 @@
 
 .product-info {
     padding: 20px;
-    background-color: #1e1e1e; /* Темный фон для информации о продукте */
+    background-color: #f9f9f9; /* Светлый фон для информации о продукте */
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     width: 100%;
 }
 
@@ -66,7 +66,7 @@
     margin-top: 10px;
     font-size: 1.5em;
     font-weight: bold;
-    color: #080808; /* Жёлтый цвет для цены */
+    color: #131212; /* Жёлтый цвет для цены */
 }
 
 .product-color,
@@ -78,7 +78,7 @@
 .product-size {
     margin-top: 15px;
     font-size: 1.2em;
-    color: white; /* Белый цвет текста */
+    color: black; /* Черный цвет текста */
 }
 
 .add-to-cart {

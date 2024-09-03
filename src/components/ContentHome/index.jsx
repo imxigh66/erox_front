@@ -9,110 +9,11 @@ import dama1 from './image/dama1.jpg';
 import dama2 from './image/dama2.jpg';
 import dama3 from './image/dama3.jpg';
 import dama4 from './image/dama4.jpg';
-import newImage from './image/banner000.png';
+import newImage from './image/man.jpg';
 
 const Content = () => {
   const products = [
-    {
-      id: 1,
-      name: "Sandals",
-      price: "$120",
-      size: "M",
-      material: "Leather",
-      color: "Black",
-      category: "Shoes",
-      image: shoseim // Замените URL на ваше изображение
-    },
-    {
-      id: 2,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: dama1 // Замените URL на ваше изображение
-    },
-    {
-      id: 3,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: dama2 // Замените URL на ваше изображение
-    },
-    {
-      id: 4,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: dama3 // Замените URL на ваше изображение
-    },
-    {
-      id: 5,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: dama4 // Замените URL на ваше изображение
-    },
-    {
-      id: 6,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: shoseim // Замените URL на ваше изображение
-    },
-    {
-      id: 7,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: shoseim // Замените URL на ваше изображение
-    },
-    {
-      id:8,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: shoseim // Замените URL на ваше изображение
-    },
-    {
-      id: 9,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: shoseim // Замените URL на ваше изображение
-    },
-    {
-      id: 10,
-      name: "Sandals",
-      price: "$150",
-      size: "L",
-      material: "Suede",
-      color: "Gray",
-      category: "Boots",
-      image: shoseim // Замените URL на ваше изображение
-    },
+    // Ваш массив продуктов
   ];
 
   return (
@@ -141,11 +42,17 @@ const Content = () => {
             </a>
           </div>
         </div>
-        <div className="content full-width">
-          <h1>Special Collection</h1>
-          <div className="single-image-container">
-            <img src={newImage} alt="Special Collection" className="single-image" />
+        <div className="content full-width special-section">
+          <img src={newImage} alt="Special Collection" className="special-image" />
+          <div className="special-text-container">
+            <h1>EROX</h1>
+            <h2>Традиция. Качество. Элегантность.</h2>
+            <p>
+              Мужская коллекция  продолжает свою традицию ,когда фабрика Erox производила исключительно мужскую обувь. Сохраняя те же ценности, коллекция адресована мужчинам с сильной индивидуальностью, которые ценят обувь исключительного качества и носят ее с непринужденной элегантностью.
+            </p>
+            <p>Коллекция производится на фабрике Erox, Молдова.</p>
           </div>
+        </div>
         <div className="content full-width">
           <h1>New Arrivals</h1>
           <div className="products">
@@ -161,7 +68,6 @@ const Content = () => {
           </Link>
         </div>
       </div>
-    </div>
     </div>
   );
 };

@@ -121,3 +121,36 @@ html, body {
 .load-more-button:hover {
   background-color: #333; /* Темно-серый фон при наведении */
 }
+
+.special-section {
+  display: flex;
+  align-items: center;
+  background-color: #000; /* Темный фон */
+  color: #fff; /* Белый текст */
+  padding: 20px;
+}
+
+.special-image {
+  max-width: 40%; /* Ограничение ширины изображения */
+  height: auto;
+  margin-right: 20px;
+}
+
+.special-text-container {
+  max-width: 60%; /* Ограничение ширины контейнера с текстом */
+}
+
+.special-text-container h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.special-text-container h2 {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+.special-text-container p {
+  font-size: 1.2em;
+  line-height: 1.5;
+}

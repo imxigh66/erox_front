@@ -95,7 +95,7 @@ const Cart = ({ isOpen, onClose }) => {
         return (
           <ListItem key={index} data-sizeid={sizeId} alignItems="flex-start">
         <img 
-    src={`http://192.168.0.5:999${item.images[0]}`} 
+    src={`http://172.20.10.2:999${item.images[0]}`} 
     alt={productName} 
     style={{ width: '60px', height: '60px', objectFit: 'cover', marginRight: '16px', borderRadius: '8px' }} 
 />

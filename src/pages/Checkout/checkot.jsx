@@ -134,7 +134,7 @@ const Checkout = () => {
             const product = products[item.productId];
             const productName = item.names && item.names.length > 0 ? item.names[0].title : 'Название не указано';
             const sizeText = item.sizes && item.sizes.length > 0 ? item.sizes[0].size : 'N/A';
-            const imageUrl = item.images && item.images.length > 0 ? `http://192.168.0.5:999${item.images[0]}` : 'path/to/default-image.jpg';
+            const imageUrl = item.images && item.images.length > 0 ? `http://172.20.10.2:999${item.images[0]}` : 'path/to/default-image.jpg';
             return (
               <ListItem key={index}>
                 {product && (
