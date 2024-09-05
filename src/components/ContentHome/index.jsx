@@ -2,14 +2,11 @@ import React from 'react';
 import './Content.css'; // Импорт стилей
 import ProductCard from '../../pages/TestProduct/ProductCard.jsx';
 import { Link } from 'react-router-dom';
-import fashionImage from './image/model.jpg'; // Обновите путь к изображению
-import beautyImage from './image/men.jpg'; // Обновите путь к изображению
-import shoseim from './image/san1.png';
-import dama1 from './image/dama1.jpg';
-import dama2 from './image/dama2.jpg';
-import dama3 from './image/dama3.jpg';
-import dama4 from './image/dama4.jpg';
-import newImage from './image/man.jpg';
+import fashionImage from './image/ManCategory2.jpg'; // Обновите путь к изображению
+import beautyImage from './image/womanCategory.jpg'; // Обновите путь к изображению
+import newImage from './image/pantofi.jpg';
+import Banner from './Banner'; // Импортируем баннер
+import Collection from './Collection';
 
 const Content = () => {
   const products = [
@@ -27,17 +24,21 @@ const Content = () => {
           <Link to="/shopping-listing">
             <button className="shop-now-button">Shop Now</button>
           </Link>
+          
+          {/* Вставляем баннер после кнопки "Shop Now" */}
+          <Banner />
+
           <div className="image-container">
             <a href="/fashion-accessories" className="image-link">
               <img src={fashionImage} alt="Fashion & Accessories" className="clickable-image" />
               <div className="overlay">
-                <div className="overlay-text">Summer</div>
+                <div className="overlay-text">Man</div>
               </div>
             </a>
             <a href="/fragrance-beauty" className="image-link">
               <img src={beautyImage} alt="Fragrance & Beauty" className="clickable-image" />
               <div className="overlay">
-                <div className="overlay-text">New</div>
+                <div className="overlay-text">Woman</div>
               </div>
             </a>
           </div>
@@ -53,20 +54,8 @@ const Content = () => {
             <p>Коллекция производится на фабрике Erox, Молдова.</p>
           </div>
         </div>
-        <div className="content full-width">
-          <h1>New Arrivals</h1>
-          <div className="products">
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-              />
-            ))}
-          </div>
-          <Link to="/product-listing">
-            <button className="load-more-button">Load more</button>
-          </Link>
-        </div>
+       
+        <Collection />
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ body, html {
 .app {
   display: flex;
   flex-direction: column;
-  height: 100%; /* Убедитесь, что высота ограничена 100% */
+  height: 100%; /* Высота ограничена 100% */
   width: 100%;
 }
 
@@ -25,25 +25,56 @@ body, html {
 }
 
 .navbar {
-  height: 1000px; /* Adjust based on your navbar's actual height */
+  height: 100px; /* Уменьшена высота для более компактного вида */
 }
 
 .content-and-footer {
-  flex: 1; /* Fill the remaining space */
+  flex: 1;
   display: flex;
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 500px; /* Adjust based on your navbar's actual height */
+  margin-top: 1600px; /* Отступ для контента снизу навбара */
   
 }
+
 .content {
-  flex: 1; /* Allow content to grow */
-  padding: 3px; /* Еще больше уменьшены внутренние отступы */
-  font-size: 0.7rem; /* Еще уменьшен размер шрифта */
-  margin-left: -30px; /* Еще уменьшен левый отступ */
-  
- 
+  flex: 1;
+  padding: 10px; /* Общий отступ для всех устройств */
+  font-size: 1rem; /* Стандартный размер шрифта */
+  margin: 0; /* Убираем отрицательный отступ */
+  margin-right: 60px;
 }
 
+/* Адаптация для экранов шириной до 768px (планшеты) */
+@media (max-width: 768px) {
+  .navbar {
+    height: 80px; /* Уменьшаем высоту навбара для планшетов */
+  }
 
+  .content-and-footer {
+    margin-top: 80px; /* Корректируем отступ для планшетов */
+  }
+
+  .content {
+    padding: 8px; /* Уменьшаем внутренние отступы */
+    font-size: 0.9rem; /* Немного уменьшаем размер шрифта */
+    margin-right: 70px;
+  }
+}
+
+/* Адаптация для экранов шириной до 480px (мобильные устройства) */
+@media (max-width: 480px) {
+  .navbar {
+    height: 60px; /* Еще больше уменьшаем высоту навбара для мобильных */
+  }
+
+  .content-and-footer {
+    margin-top: 60px; /* Корректируем отступ для мобильных устройств */
+  }
+
+  .content {
+    padding: 5px; /* Уменьшаем внутренние отступы на мобильных */
+    font-size: 0.8rem; /* Еще немного уменьшаем размер шрифта для мобильных */
+  }
+}

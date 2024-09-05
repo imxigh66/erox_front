@@ -52,6 +52,7 @@ html, body {
 .shop-now-button {
   margin-top: 1.5rem;
   padding: 0.75rem 1.5rem;
+  margin-bottom: 2rem;
   font-size: 1.25rem;
   color: #fff;
   background-color: #000; /* Black background */
