@@ -1,0 +1,18 @@
+.navbar-dark {
+    background-color: black !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+
+
+.MuiDrawer-paper {
+    background-color: rgba(0, 0, 0, 0.8) !important; /* Добавляем полупрозрачный фон */
+    color: #fff; /* Убедитесь, что текст белый и контрастирует с фоном */
+  }
+  

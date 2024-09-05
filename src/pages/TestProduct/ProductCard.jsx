@@ -19,7 +19,7 @@ const ProductCard = ({ product }) => {
         ? product.names[0].title 
         : 'Название не указано';
         const productImage = product.images && product.images.length > 0 
-        ? `http://172.20.10.2:999${product.images[0]}` 
+        ? `http://localhost:999${product.images[0]}` 
         : 'path/to/default-image.jpg';
 
     

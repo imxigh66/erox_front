@@ -9,12 +9,12 @@ body, html {
 .app {
   display: flex;
   flex-direction: column;
-  max-height: 1200vh; /* Ensures full viewport height */
+  height: 100%; /* Убедитесь, что высота ограничена 100% */
   width: 100%;
 }
 
 .app-background {
-  background: url('src/assets/bn1.jpg') no-repeat center center fixed;
+  background: none;
   background-size: cover;
   position: fixed;
   top: 0;
@@ -25,7 +25,7 @@ body, html {
 }
 
 .navbar {
-  height: 50px; /* Adjust based on your navbar's actual height */
+  height: 1000px; /* Adjust based on your navbar's actual height */
 }
 
 .content-and-footer {
@@ -34,7 +34,7 @@ body, html {
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 700px; /* Adjust based on your navbar's actual height */
+  margin-top: 500px; /* Adjust based on your navbar's actual height */
   
 }
 .content {

@@ -136,7 +136,7 @@ const ProductDetails = () => {
                             <ArrowBackIosIcon style={{ color: 'black' }}/>
                         </IconButton>
                         <img 
-                            src={`http://172.20.10.2:999/${product.images[currentImageIndex]}`}
+                            src={`http://localhost:999/${product.images[currentImageIndex]}`}
                             alt={product.names && product.names.length > 0 
                                 ? `${product.names[0].title} - ${currentImageIndex + 1}` 
                                 : `Product Image ${currentImageIndex + 1}`} 

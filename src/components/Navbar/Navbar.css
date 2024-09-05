@@ -1,52 +1,66 @@
+/* Стили для NavbarMain */
 .navbar-dark {
-  background-color: transparent !important;
-  width: 100%;
+  background-color: black !important; /* Основной цвет для навбара */
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000;
-  padding: 1.5rem 3rem;
+  z-index: 1000; /* Обеспечивает отображение над другими элементами */
+  padding: 0.5rem 1rem;
+  height: 70px;
   transition: background-color 0.3s ease;
 }
 
 .navbar-dark.sticky {
-  background-color: #000 !important; /* Черный цвет фона при добавлении класса sticky */
-  padding: 1rem 2rem;
+  background-color: #000 !important; /* Черный цвет фона, когда навбар становится липким */
+  padding: 1rem 2rem; /* Уменьшенный padding для липкого состояния */
 }
 
 .navbar-black {
-  background-color: #000 !important; /* Always black background for other pages */
-  padding: 1rem 2rem; /* Стандартный padding для черного фона */
+  background-color: #000 !important; /* Всегда черный фон для других страниц */
+  padding: 1rem 2rem;
+}
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Расстояние между иконками */
+  
 }
 
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-right: 50px;
+}
 .navbar-container {
   display: flex;
-  justify-content: space-between;
+  justify-content: center; /* Центрирование элементов */
   align-items: center;
+  gap: 1rem; /* Промежуток между кнопками */
   width: 100%;
+  height: 30px;
 }
-
-.navbar-logo {
-  display: flex;
-  align-items: center;
-}
-
-.navbar-logo-image {
-  height: 40px; /* Высота логотипа */
-  width: auto;
-  margin-right: auto; /* Отодвинуть логотип влево */
+.navbar-title {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: white;
+  text-align: center;
+  margin: 0 auto; /* Центрируем надпись */
+  flex-grow: 1;
 }
 
 .navbar-links-icons {
   display: flex;
-  gap: 1rem; /* Промежуток между ссылками и иконками */
-  align-items: center; /* Центрирование элементов по вертикали */
+  gap: 1rem;
+  align-items: center;
 }
 
 .language-icon {
   cursor: pointer;
   color: white;
-  font-size: 1.5rem; /* Размер иконки */
+  font-size: 1.5rem;
+  
 }
 
 .search {
@@ -55,12 +69,13 @@
   background-color: rgba(255, 255, 255, 0.15);
   border-radius: 5px;
   padding: 0.5rem;
-  max-width: 600px; /* Увеличенная ширина для поиска */
+  max-width: 600px;
+  margin-left: -20px;
 }
 
 .search-icon {
   margin-right: 0.5rem;
-  font-size: 1.25rem; /* Уменьшенный размер иконки поиска */
+  font-size: 1.25rem;
 }
 
 .styled-input-base {
@@ -71,56 +86,119 @@
 }
 
 .MuiInputBase-root {
-  color: white; /* Белый цвет текста в поиске */
+  color: white;
 }
 
 .MuiSvgIcon-root {
-  color: white; /* Белый цвет иконок */
-  font-size: 1.5rem; /* Увеличенный размер иконок */
+  color: white;
+  font-size: 1.5rem;
 }
 
+/* Стили для Dropdown */
 .dropdown-box {
   display: flex;
   justify-content: space-around;
-  background-color: #f9f9f9; /* Серый фон */
+  background-color: #f9f9f9;
   padding: 1rem;
   position: absolute;
-  top: 74px; /* Позиционирование ниже навбара */
-  left: 0; /* Позиционирование слева */
+  top: 74px;
+  left: 0;
   width: 100%;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  z-index: 999; /* Поверх всех элементов */
-  margin-top: 10px; /* Отступ сверху */
-}
-
-.dropdown-box a {
-  color: black;
-  text-decoration: none;
-  font-size: 16px; /* Матч размеру текста */
-}
-
-.navbar-title {
-  font-family: 'Roboto', sans-serif; /* Ensure consistency */
-  font-weight: 600; /* Assuming from your image */
-}
-
-.dropdown-button {
-  background: none;
-  border: none;
-  color: inherit;
-  font-size: 16px; /* Матч размеру текста */
-  cursor: pointer;
-  padding: 0;
-  margin: 0;
-  text-transform: uppercase;
+  z-index: 999; /* Обеспечиваем отображение поверх других элементов */
+  margin-top: 10px;
 }
 
 .dropdown-link {
-  display: block; /* Ссылка занимает всю ширину блока */
-  padding: 0.5rem 1rem; /* Padding для каждой ссылки */
-  width: auto;
+  color: black;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 0.5rem 1rem;
+  display: block;
 }
 
 .dropdown-link:hover {
-  background-color: rgba(0,0,0,0.1); /* Подсветка при наведении */
+  background-color: rgba(0,0,0,0.1);
 }
+
+/* Стили для NavbarSections */
+.navbar-sections {
+  background-color: #000; /* Черный фон */
+  position: fixed;
+  top: 60px; /* Убедитесь, что этот отступ корректен относительно NavbarMain */
+  left: 0;
+  width: 100%;
+  padding: 1rem 1rem;
+  z-index: 999;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.navbar-sections.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.navbar-sections .dropdown-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px; /* Размер шрифта для кнопок в секциях */
+  cursor: pointer;
+  padding: 10px 15px; /* Уменьшенные отступы для кнопок */
+  font-family: Georgia, serif; /* Шрифт для кнопок */
+  text-transform: uppercase; /* Верхний регистр */
+  text-decoration: none; /* Убираем подчеркивание */
+}
+
+.navbar-sections .dropdown-button:hover {
+  border-bottom: 2px solid white; /* Подчеркивание при наведении */
+  text-decoration: none; /* Убираем подчеркивание */
+}
+.navbar-sections .dropdown-button:focus {
+  outline: none; /* Убираем рамку при фокусе */
+}
+
+.navbar-sections .dropdown-box {
+  display: flex;
+  justify-content: space-around;
+  background-color: #f9f9f9;
+  padding: 20px;
+  position: absolute;
+  top: 74px;
+  left: 0;
+  width: 100%;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 999;
+  margin-top: 10px;
+  
+}
+
+.navbar-sections .dropdown-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.navbar-sections .dropdown-box ul li {
+  padding: 5px 0;
+  font-size: 16px; /* Размер шрифта для элементов меню */
+  font-family: Georgia, serif;
+  color: #333; /* Цвет текста */
+}
+
+.navbar-sections .dropdown-box ul li a {
+  color: #333;
+  text-decoration: none;
+}
+
+.navbar-sections .dropdown-box ul li a:hover {
+  text-decoration: underline; /* Подчеркивание при наведении */
+}
+
+.categories-with-image {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
