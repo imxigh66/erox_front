@@ -1,0 +1,36 @@
+.review-dialog {
+    padding: 20px;
+    width: 100%;
+}
+
+.review-dialog .MuiDialogTitle-root {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.review-dialog .MuiDialogContent-root {
+    margin-bottom: 20px;
+}
+
+.review-dialog .MuiFormControlLabel-root {
+    margin-right: 10px;
+}
+
+.review-dialog .MuiDialogActions-root {
+    justify-content: center;
+}
+
+.review-dialog .MuiButton-contained {
+    background-color: black;
+    color: white;
+    font-weight: bold;
+}
+
+.review-dialog .MuiButton-contained:hover {
+    background-color: #333;
+}
+
+.MuiTextField-root {
+    margin-bottom: 20px;
+}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getReview, addReview } from '../../../../Api/reviewApi'; // Импорт API функций
-import ReviewList from './ReviewList'; // Импорт компонента списка отзывов
+
 import ReviewForm from './ReviewForm'; // Импорт компонента формы добавления отзыва
 
 const Reviews = ({ productId }) => {
@@ -47,7 +47,7 @@ const Reviews = ({ productId }) => {
 
     return (
         <>
-            <ReviewList reviews={reviews} />
+           
             <ReviewForm productId={productId} onSubmit={handleAddReview} /> {/* Передаем productId в ReviewForm */}
         </>
     );

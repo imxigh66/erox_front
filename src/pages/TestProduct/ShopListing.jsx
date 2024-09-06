@@ -9,8 +9,9 @@ const ShoppingListing = () => {
     const [products, setProducts] = useState([]);
     const [filters, setFilters] = useState({});
     const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
     const [errorMessage, setErrorMessage] = useState(null);
-    const productsPerPage = 20;
+    const productsPerPage = 20; // Количество продуктов на одной странице
 
     const location = useLocation();
 
@@ -33,14 +34,14 @@ const ShoppingListing = () => {
         try {
             const queryParams = new URLSearchParams(filters).toString();
             const response = await getProductbyFilter(queryParams ? `?${queryParams}` : '');
-            
+
             if (response.data.length === 0) {
                 setErrorMessage("Таких продуктов нет.");
             } else {
                 setErrorMessage(null); // Сбрасываем ошибку, если есть продукты
+                setProducts(response.data);
+                setTotalPages(Math.ceil(response.data.length / productsPerPage)); // Рассчитываем общее количество страниц
             }
-
-            setProducts(response.data);
         } catch (error) {
             console.error("Ошибка при загрузке продуктов", error);
             setErrorMessage("Произошла ошибка при загрузке продуктов.");
@@ -55,8 +56,8 @@ const ShoppingListing = () => {
         setCurrentPage(1); // Сброс на первую страницу при выборе фильтра
     };
 
-    const loadMoreProducts = () => {
-        setCurrentPage(currentPage + 1);
+    const handlePageChange = (pageNumber) => {
+        setCurrentPage(pageNumber);
     };
 
     return (
@@ -66,13 +67,25 @@ const ShoppingListing = () => {
                 <div className="error-message">{errorMessage}</div>
             ) : (
                 <div className="shopping-listing">
-                    {products.slice(0, currentPage * productsPerPage).map((product, index) => (
-                        <ProductCard key={index} product={product} />
-                    ))}
+                    {products
+                        .slice((currentPage - 1) * productsPerPage, currentPage * productsPerPage)
+                        .map((product, index) => (
+                            <ProductCard key={index} product={product} />
+                        ))}
                 </div>
             )}
-            {!errorMessage && products.length > currentPage * productsPerPage && (
-                <button className="load-more-button" onClick={loadMoreProducts}>Смотреть еще</button>
+            {!errorMessage && totalPages > 1 && (
+                <div className="pagination">
+                    {Array.from({ length: totalPages }, (_, index) => (
+                        <button
+                            key={index + 1}
+                            className={`pagination-button ${currentPage === index + 1 ? 'active' : ''}`}
+                            onClick={() => handlePageChange(index + 1)}
+                        >
+                            {index + 1}
+                        </button>
+                    ))}
+                </div>
             )}
         </div>
     );

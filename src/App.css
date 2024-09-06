@@ -28,17 +28,29 @@ body, html {
   height: 100px; /* Уменьшена высота для более компактного вида */
 }
 
-.content-and-footer {
+/* Для главной страницы */
+.content-and-footer-home {
   flex: 1;
   display: flex;
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 1700px; /* Отступ для контента снизу навбара */
-  
+  margin-top: 1700px; /* Отступ для главной страницы */
 }
 
+.content-and-footer {
+  max-width: 1800px !important; /* Убираем ограничение на максимальную ширину */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%; /* Устанавливаем 100% ширину */
+  background-color: transparent;
+  margin-top: 300px; /* Измените этот отступ в зависимости от страницы */
+}
+
+
 .content {
+  
   flex: 1;
   padding: 10px; /* Общий отступ для всех устройств */
   font-size: 1rem; /* Стандартный размер шрифта */

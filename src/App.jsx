@@ -29,9 +29,10 @@ const App = () => {
       {/* Условие для отображения Navbar на всех страницах, кроме админки */}
       {!location.pathname.startsWith('/admin')  && <NavbarDark onCartClick={handleCartOpen}/>}
       <Cart isOpen={cartOpen} onClose={handleCartClose} />
-      <div className="content-and-footer">
-        <RoutesConfig handleCartOpen={handleCartOpen} />
-      </div>
+      <div className={location.pathname.startsWith('/product/') ? "content-and-footer" : "content-and-footer-home"}>
+    <RoutesConfig handleCartOpen={handleCartOpen} />
+</div>
+
       
       {/* Условие для отображения Footer на всех страницах, кроме signin, signup и админки */}
       {!['/signin', '/signup'].includes(location.pathname) && !location.pathname.startsWith('/admin') && <Footer />}

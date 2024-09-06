@@ -1,126 +1,46 @@
-/* ShopListing.css */
 .shopping-listing-container {
     padding: 20px;
-    max-width: 1200px; /* Ограничение максимальной ширины контейнера */
-    margin: 0 auto; /* Центровка контейнера */
+    max-width: 1500px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
+
 .product-filter-container {
-    position: -webkit-sticky; /* Для поддержки в старых версиях Safari */
-    position: sticky;
-    top: 0; /* Установите 0, чтобы фильтр "прилипал" к верхней части экрана */
     width: 100%;
-    z-index: 500; /* Убедитесь, что фильтр выше остального контента */
-    background-color: none;
-    padding: 1px; /* Уменьшаем padding для уменьшения высоты */
-    box-shadow:none;
-    margin-bottom: 600px; /* Создаем отступ между фильтрами и контентом */
+    margin-bottom: 20px; /* Отступ снизу после фильтра */
 }
-
-.product-filter {
-    display: flex;
-    flex-wrap: wrap;
-    background-color: transparent;
-    padding: 10px; /* Уменьшаем padding внутри фильтров */
-    gap: 10px;
-    border-radius: 5px;
-    width: 80%; /* Регулируйте ширину по необходимости */
-    justify-content: center;
-}
-
 
 .shopping-listing {
     display: grid;
-    grid-template-columns: repeat(5, 1fr); /* Пять равных колонок */
-    gap: 20px;
+    grid-template-columns: repeat(4, 1fr); /* Четыре колонки для карточек продуктов */
+    gap: 20px; /* Расстояние между карточками */
     width: 100%;
-    margin-top: -600px; /* Отступ сверху, чтобы продукты начинались ниже фильтров */
-    margin-right: 300px;
+    margin-top: 20px; /* Отступ от фильтра */
 }
 
-.product-card {
-    padding: 30px;
-    border: 1px solid #ddd; /* Optional: Add border for better visibility */
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Light shadow for depth */
-    transition: transform 0.3s;
-    cursor: pointer;
-    position: relative; /* For absolute positioning of the love-button */
-    background-color: #fff; /* Ensure background is white */
-   
-}
-
-.product-card:hover {
-    transform: scale(1.05);
-}
-
-.product-image {
-    width: 100%;
-    height: auto;
-    object-fit: cover; /* Ensure images cover the available space */
-}
-
-.product-details {
-    text-align: center;
-    margin-top: 10px; /* Adjust the margin for spacing */
-}
-
-.product-name {
-    font-size: 16px;
-    color: #333;
-    margin-top: 10px;
-}
-
-.product-price {
-    font-size: 18px;
-    font-weight: bold;
-    color: #000;
-}
-
-.product-size {
-    font-size: 14px;
-    color: #666;
-}
-
-.product-actions {
+.pagination {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 10px;
-}
-
-.more-colors, .love-button {
-    background: transparent;
-    border: none;
-    color: #0056b3;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.selling-fast {
-    font-size: 14px;
-    color: #c00;
-}
-
-.love-button {
-    font-size: 30px;
-    color: #070303;
-    background: none;
-    border: none;
-    position: absolute;
-    top: 20px; /* Adjust this value to move it higher or lower */
-    right: 20px; /* Adjust this value to move it left or right */
-}
-
-.load-more-button {
-    padding: 10px 20px;
-    font-size: 16px;
-    color: #fff;
-    background-color: #000;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+    justify-content: center;
     margin-top: 20px;
+}
+
+.pagination-button {
+    padding: 10px 15px;
+    margin: 0 5px;
+    border: 1px solid #ccc;
+    background-color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pagination-button.active {
+    background-color: #000;
+    color: white;
+    border-color: #000;
+}
+
+.pagination-button:hover {
+    background-color: #f0f0f0;
 }
