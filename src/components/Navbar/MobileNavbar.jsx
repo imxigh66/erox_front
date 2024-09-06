@@ -148,6 +148,17 @@ const MobileNavbar = ({ onCartClick }) => {
             }} 
           />
         </ListItem>
+        <ListItem button component={Link} to="/about-us">
+          <ListItemText 
+            primary="Gift card" 
+            style={{ 
+              fontFamily: '"Georgia", serif', 
+              color: 'white', 
+              fontSize: '18px',
+              textTransform: 'uppercase'
+            }} 
+          />
+        </ListItem>
       </List>
     </Box>
   );

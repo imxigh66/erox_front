@@ -101,12 +101,12 @@
   background-color: #f9f9f9;
   padding: 1rem;
   position: absolute;
-  top: 74px;
+  top: 80px;
   left: 0;
   width: 100%;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 999; /* Обеспечиваем отображение поверх других элементов */
-  margin-top: 10px;
+  margin-top: 20px;
 }
 
 .dropdown-link {
@@ -171,7 +171,7 @@
   width: 100%;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 999;
-  margin-top: 10px;
+  margin-top: -15px;
   
 }
 
@@ -198,7 +198,23 @@
 
 .categories-with-image {
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
 }
+.category-image {
+  margin-left: 20px;
+  width: 200px;
+  height: auto;
+}
+.category-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: 40px;
+}
 
+.category-title {
+  font-family: Georgia, serif;
+ color: #000;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}

@@ -4,7 +4,7 @@
   padding: 20px 0; /* Padding для внутреннего отступа */
   text-align: center;
   width: 100%;
-  border-radius: 15px 15px 15px 15px; /* Скругленные верхние углы футера */
+  border-radius: 15px 15px 15px 15px; /* Скругленные углы футера */
 }
 
 .footer-content {
@@ -12,8 +12,9 @@
   justify-content: space-between; /* Равномерное распределение элементов */
   align-items: center;
   max-width: 1000px;
-  margin: 0 auto; /* Центрировать контент */
-  padding: 10px; /* Padding для внутреннего отступа */
+  margin: 0 auto; /* Центрирование контента */
+  padding: 10px; /* Padding */
+  flex-wrap: wrap; /* Для адаптивности на маленьких экранах */
 }
 
 .footer-section {
@@ -39,5 +40,14 @@
 
 .footer-section ul li {
   margin-bottom: 0.5rem;
-  color: #bbb; /* Цвет текста */
+}
+
+.footer-section ul li a {
+  color: #bbb; /* Цвет ссылок */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: #fff; /* Изменение цвета при наведении */
 }

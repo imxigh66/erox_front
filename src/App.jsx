@@ -27,7 +27,7 @@ const App = () => {
         <div className="app-background"></div>
       )}
       {/* Условие для отображения Navbar на всех страницах, кроме админки */}
-      {!location.pathname.startsWith('/admin') && <NavbarDark onCartClick={handleCartOpen}/>}
+      {!location.pathname.startsWith('/admin')  && <NavbarDark onCartClick={handleCartOpen}/>}
       <Cart isOpen={cartOpen} onClose={handleCartClose} />
       <div className="content-and-footer">
         <RoutesConfig handleCartOpen={handleCartOpen} />

@@ -1,34 +1,91 @@
+/* Основной стиль страницы */
 .about-us {
-    width: 100%;
+  width: 100vw; /* Полная ширина экрана */
+  background-color: #f5f5f5;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  font-family: 'Merriweather', serif; /* Используем шрифт Merriweather */
+}
+
+/* Верхняя секция с заголовком */
+.about-us-banner {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: #fff;
+  background-image: url('../../assets/IMG_1024.JPEG'); /* Добавьте изображение здесь */
+  background-size: cover;
+  background-position: center;
+  height: 80vh; /* Высота баннера */
+  position: relative;
+}
+
+/* Текст в верхней секции */
+.hero-text {
+  position: absolute;
+  left: 5%; /* Расположим текст ближе к левому краю */
+  bottom: 20%; /* Расположим текст выше нижнего края */
+  color: #000;
+}
+
+.hero-title {
+  font-size: 4rem !important;
+  font-family: 'Playfair Display', serif !important;
+}
+
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-family: 'Merriweather', 'Times New Roman', serif !important; /* Добавляем Times New Roman как резервный шрифт */
+}
+
+/* Контент для каждой секции */
+.about-us-content {
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  margin-bottom: 40px;
+  width: 100vw; /* Полная ширина */
+  box-sizing: border-box; /* Учитываем padding в ширине */
+}
+
+.about-us-content div {
+  padding: 40px 0;
+}
+
+.about-us-content h4 {
+  margin-bottom: 20px;
+  color: #333;
+  font-weight: bold;
+  font-family: 'Playfair Display', serif; /* Элегантный шрифт для заголовков секций */
+}
+
+/* Смещение вверх для экранов больше 1024px */
+@media (min-width: 1024px) {
+  .about-us {
+    margin-top: -630px; /* Поднимаем секцию */
   }
-  
-  .about-us-banner {
-    position: relative;
-    width: 100%;
-    height: 400px; /* Вы можете изменить высоту баннера по своему усмотрению */
-    overflow: hidden;
+}
+
+/* Для мобильных устройств */
+@media (max-width: 768px) {
+  .about-us {
+    margin-top: 900px; /* Поднимаем секцию */
+    margin-right: 50px;
   }
-  
-  .about-us-banner-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .hero-text {
+    left: 10%;
+    bottom: 10%;
   }
-  
-  .about-us-banner-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    text-align: center;
+
+  .hero-title {
+    font-size: 2rem;
   }
-  
-  .about-us-content {
-    margin-top: 40px;
-    padding: 20px;
-    max-width: 800px; /* Вы можете изменить ширину контента по своему усмотрению */
-    margin: 0 auto; /* Центрирование контейнера */
+
+  .hero-subtitle {
+    font-size: 1.2rem;
   }
-  
+}

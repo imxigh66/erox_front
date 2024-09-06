@@ -34,7 +34,7 @@ body, html {
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 1600px; /* Отступ для контента снизу навбара */
+  margin-top: 1700px; /* Отступ для контента снизу навбара */
   
 }
 

@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Box } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import './Navbar.css';
-import MenShose from '../ContentHome/image/men.jpg'
-import WShose from '../ContentHome/image/adidasi.jpg'
+import MenShose from '../ContentHome/image/men.jpg';
+import WShose from '../ContentHome/image/adidasi.jpg';
 
 const NavbarSections = () => {
   const [visible, setVisible] = useState(false);
@@ -11,14 +11,20 @@ const NavbarSections = () => {
   const [showMenCategories, setShowMenCategories] = useState(false);
   const navigate = useNavigate();
 
-  const womenCategories = [
-    "Pantofi eleganti", "Pantofi casual", "Ghete", "Botine", "Cizme", 
-    "Pantofi sport", "Sandale cu toc", "Sandale", "Saboti", "Balerini"
+  // Женские категории по сезонам
+  const womenSpringSummerCategories = [
+    "Pantofi", "Stiletto", "Adidași", "Loaferi", "Sandale", "Șlapi"
+  ];
+  const womenFallWinterCategories = [
+    "Cizme", "Botine"
   ];
 
-  const menCategories = [
-    "Pantofi eleganti", "Pantofi casual", "Ghete", "Botine", "Cizme", 
-    "Pantofi sport", "Sandale cu toc", "Sandale", "Saboti", "Balerini"
+  // Мужские категории по сезонам
+  const menSpringSummerCategories = [
+    "Pantofi", "Stiletto", "Adidași", "Loaferi", "Sandale", "Șlapi"
+  ];
+  const menFallWinterCategories = [
+    "Cizme", "Botine"
   ];
 
   const handleCategoryClick = (category) => {
@@ -64,40 +70,70 @@ const NavbarSections = () => {
           <Link to="/about-us" className="dropdown-button" style={{ textDecoration: 'none' }}>
             About Us
           </Link>
+          <Link to="/gift-card" className="dropdown-button" style={{ textDecoration: 'none' }}>
+            Gift Card
+          </Link>
         </div>
       </div>
 
+      {/* Категории для женщин */}
       {showWomenCategories && (
         <Box className="dropdown-box">
           <Box className="categories-with-image">
-            <ul>
-              {womenCategories.map((item) => (
-                <li key={item}>
-                  <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
-                </li>
-              ))}
-            </ul>
-            <img src={WShose} alt="Women Category" className="category-image" style={{ width: '200px', height: 'auto' }}  />
+            <div className="category-list">
+              <span className="category-title">PRIMAVARA-VARA</span>
+              <ul>
+                {womenSpringSummerCategories.map((item) => (
+                  <li key={item}>
+                    <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="category-list">
+              <span className="category-title">TOAMNA-IARNA</span>
+              <ul>
+                {womenFallWinterCategories.map((item) => (
+                  <li key={item}>
+                    <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <img src={WShose} alt="Women Category" className="category-image" />
           </Box>
         </Box>
       )}
 
+      {/* Категории для мужчин */}
       {showMenCategories && (
         <Box className="dropdown-box">
           <Box className="categories-with-image">
-            <ul>
-              {menCategories.map((item) => (
-                <li key={item}>
-                  <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
-                </li>
-              ))}
-            </ul>
-            <img 
-  src={MenShose} 
-  alt="Men Category" 
-  className="category-image" 
-  style={{ width: '200px', height: 'auto' }}  /* Инлайн-стили для управления размером изображения */
-/>
+            <div className="category-list">
+              <span className="category-title">PRIMAVARA-VARA</span>
+              <ul>
+                {menSpringSummerCategories.map((item) => (
+                  <li key={item}>
+                    <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="category-list">
+              <span className="category-title">TOAMNA-IARNA</span>
+              <ul>
+                {menFallWinterCategories.map((item) => (
+                  <li key={item}>
+                    <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <img src={MenShose} alt="Men Category" className="category-image" />
           </Box>
         </Box>
       )}

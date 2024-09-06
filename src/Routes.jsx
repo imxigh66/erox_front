@@ -13,6 +13,9 @@ import DashboardPage from './admin/pages/Dashboard/dashboard.jsx';
 import manageUPage from './admin/pages/Managment/manageUser/manageUPage.jsx';
 import AboutUsPage from './pages/AboutUs/aboutUs.jsx';
 import Checkout from './pages/Checkout/checkot.jsx';
+import Shop from './pages/AboutUs/Company/shop.jsx';
+import Delivery from './pages/AboutUs/Asist/delivery.jsx';
+import Garanty from './pages/AboutUs/Asist/garanty.jsx';
 
 const MainContent = () => (
   <div >
@@ -31,6 +34,9 @@ const RoutesConfig = () => (
     <Route path="/checkout" element={<Checkout/>} />
     
     <Route path="/about-us" element={<AboutUsPage />} />
+    <Route path="/shop" element={<Shop />} />
+    <Route path="/delivery" element={<Delivery />} />
+    <Route path="/garanty" element={<Garanty />} />
     <Route path="/account" element={<UserAccount />} />
     <Route path="/admin/*" element={<DashboardPage />} />
     <Route path="/" element={<MainContent />} />
