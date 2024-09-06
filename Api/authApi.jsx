@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = 'http://172.20.10.2:999/api/v1/Identity'; // Временно жестко закодируйте URL для тестирования
+const BASE_URL = 'http://localhost:999/api/v1/Identity'; // Временно жестко закодируйте URL для тестирования
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
