@@ -44,7 +44,7 @@ body, html {
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 200px; /* Настройки для страницы продукта */
+  margin-top: 2000px; /* Настройки для страницы продукта */
 }
 
 .content-and-footer-checkout {
@@ -74,7 +74,7 @@ body, html {
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 600px; /* Настройки для страницы аккаунта */
+  margin-top: 170px; /* Настройки для страницы аккаунта */
 }
 
 .content-and-footer-signin {

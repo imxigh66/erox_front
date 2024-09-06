@@ -1,24 +1,81 @@
 .user-profile-container {
-  width: 100%;
-  margin: 20px;
-  margin-top: -400px;
-  padding: 0;
+  background-color: #ffffff;
+  text-align: center;
+  padding: 20px;
 }
 
-.user-profile-paper {
-  padding: 16px;
-  margin: 0 auto; /* Центрирование на странице */
-  width: 95%; /* Увеличенная ширина */
-  background-color: rgba(29, 29, 29, 0.351); /* Добавлена прозрачность */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.016); /* Легкая тень */
+.user-profile-title {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
 }
 
-.user-profile-section {
-  width: 100%;
-  margin: 0;
+.icon-style {
+  font-size: 2rem;
+  color: black;
 }
 
-.user-profile-tabs {
-  background-color: rgba(29, 29, 29, 0.8); /* Прозрачность для вкладок */
-  border-radius: 4px; /* Скругленные углы */
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 20px; /* Отступ между элементами в десктопной версии */
+}
+
+.MuiListItemIcon-root {
+  display: flex;
+  justify-content: center;
+}
+
+
+/* Мобильная версия */
+@media (max-width: 600px) {
+  .user-profile-container {
+    flex-direction: column; /* Вертикальное расположение элементов */
+    padding: 10px; /* Уменьшаем отступы для мобильной версии */
+  }
+
+  .user-profile-nav {
+    width: 100%; /* Делаем навигацию на всю ширину экрана */
+    border-right: none; /* Убираем правую границу */
+    border-bottom: 1px solid #ddd; /* Добавляем нижнюю границу для разделения */
+    padding: 10px 0; /* Уменьшаем отступы */
+  }
+
+  .user-profile-nav .MuiListItemIcon-root {
+    justify-content: flex-start; /* Иконки будут располагаться в начале */
+  }
+
+  .user-profile-nav .MuiListItem-root {
+    padding-left: 10px; /* Добавляем отступ слева для кнопок */
+  }
+
+  .MuiAvatar-root {
+    width: 60px; /* Уменьшаем размер аватара */
+    height: 60px;
+  }
+
+  .user-profile-title {
+    font-size: 1.5rem; /* Уменьшаем размер заголовка */
+    margin-bottom: 10px;
+  }
+
+  .nav-item {
+    margin-bottom: 10px; /* Уменьшаем отступы между элементами навигации */
+  }
+
+  .MuiListItemIcon-root {
+    font-size: 1.5rem; /* Уменьшаем размер иконок */
+  }
+
+  .user-profile-paper {
+    padding: 10px; /* Уменьшаем отступы внутри бумаги */
+  }
+
+  .user-profile-section {
+    padding: 10px; /* Уменьшаем отступы внутри секций */
+  }
 }

@@ -1,0 +1,54 @@
+.security-settings-container {
+    padding: 20px;
+  }
+  
+  .security-settings-paper {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .custom-input .MuiOutlinedInput-root {
+    border-radius: 4px;
+    border-color: #cccccc;
+  }
+  
+  .custom-input .MuiOutlinedInput-notchedOutline {
+    border-color: #cccccc; /* Серый цвет для границы */
+  }
+  
+  .custom-input .MuiInputBase-input {
+    color: #000000; /* Черный текст */
+  }
+  
+  .custom-input .MuiFormLabel-root {
+    color: #888888; /* Серый цвет для текста меток */
+  }
+  
+  .custom-input .MuiFormLabel-root.Mui-focused {
+    color: #000000; /* Черный текст метки при фокусе */
+  }
+  
+  .custom-input .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #90caf9; /* Голубая граница при фокусе */
+  }
+  
+  .custom-button {
+    background-color: #040404;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    text-transform: none; /* Убираем заглавные буквы */
+    padding: 10px 20px;
+  }
+  
+  .custom-button:hover {
+    background-color: #030303; /* Темный оттенок при наведении */
+  }
+  
+  .MuiTypography-root {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+  }
+  

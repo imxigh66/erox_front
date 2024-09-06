@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Grid, Typography, TextField, Button } from '@mui/material';
-import { getCurrentUser ,UpdateCurrentUser} from '../../Api/authApi';
-import  {apiClient}  from '../../Api/authApi'; // Импортируем функцию для получения данных пользователя
- 
+import { getCurrentUser, UpdateCurrentUser } from '../../Api/authApi';
+import './editAccountDetails.css'; // Импортируем стили для полей
+
 const EditAccountDetails = () => {
   const [userData, setUserData] = useState({
     firstName: '',
@@ -51,8 +51,6 @@ const EditAccountDetails = () => {
         currentCity: userData.city
       });
       alert('User details updated successfully');
-      
-     
     } catch (error) {
       console.error("Error updating user details", error);
     }
@@ -60,65 +58,94 @@ const EditAccountDetails = () => {
 
   return (
     <>
-      <Typography variant="h6" gutterBottom>Edit Account Details</Typography>
+    
       <Grid container spacing={2}>
         <Grid item xs={12} sm={6}>
           <TextField
-            label="FirstName"
+            label="Prenume"
             name="firstName"
             value={userData.firstName}
             onChange={handleChange}
             fullWidth
+            variant="outlined"
+            className="custom-input"
           />
         </Grid>
         <Grid item xs={12} sm={6}>
           <TextField
-            label="Email address"
-            name="email"
-            value={userData.email}
-            onChange={handleChange}
-            fullWidth
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            label="LastName"
+            label="Nume"
             name="lastName"
             value={userData.lastName}
             onChange={handleChange}
             fullWidth
+            variant="outlined"
+            className="custom-input"
           />
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12}>
           <TextField
-            label="City"
-            name="city"
-            value={userData.city}
+            label="Nume de afișat"
+            name="displayName"
+            value={userData.displayName || 'vlada'}
+            fullWidth
+            InputProps={{
+              readOnly: true,
+            }}
+            variant="outlined"
+            className="custom-input"
+          />
+        </Grid>
+        <Grid item xs={12}>
+          <TextField
+            label="Adresă email"
+            name="email"
+            value={userData.email}
             onChange={handleChange}
             fullWidth
+            variant="outlined"
+            className="custom-input"
           />
         </Grid>
         <Grid item xs={12} sm={6}>
           <TextField
-            label="Phone number"
+            label="Număr de telefon"
             name="phoneNumber"
             value={userData.phoneNumber}
             onChange={handleChange}
             fullWidth
+            variant="outlined"
+            className="custom-input"
           />
         </Grid>
         <Grid item xs={12} sm={6}>
           <TextField
-            label="Birthday"
+            label="Oraș"
+            name="city"
+            value={userData.city}
+            onChange={handleChange}
+            fullWidth
+            variant="outlined"
+            className="custom-input"
+          />
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <TextField
+            label="Data nașterii"
             name="birthday"
+            type="date"
             value={userData.birthday}
             onChange={handleChange}
             fullWidth
+            variant="outlined"
+            InputLabelProps={{
+              shrink: true,
+            }}
+            className="custom-input"
           />
         </Grid>
         <Grid item xs={12}>
           <Button variant="contained" color="primary" onClick={handleSubmit}>
-            Change Details
+            Modifică detaliile
           </Button>
         </Grid>
       </Grid>

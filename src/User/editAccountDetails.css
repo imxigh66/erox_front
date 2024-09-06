@@ -1,0 +1,29 @@
+.custom-input .MuiOutlinedInput-root {
+    border-radius: 4px;
+    border-color: #cccccc;
+  }
+  
+  .custom-input .MuiOutlinedInput-notchedOutline {
+    border-color: #cccccc; /* Серый цвет для границы */
+  }
+  
+  .custom-input .MuiInputBase-input {
+    color: #000000; /* Черный текст */
+  }
+  
+  .custom-input .MuiFormLabel-root {
+    color: #888888; /* Серый цвет для текста меток (labels) */
+  }
+  
+  .custom-input .MuiFormLabel-root.Mui-focused {
+    color: #000000; /* Черный текст метки при фокусе */
+  }
+  
+  .custom-input .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #070707; /* Голубая граница при фокусе */
+  }
+  
+  .custom-input {
+    margin-bottom: 16px;
+  }
+  

@@ -1,0 +1,33 @@
+.details-btn {
+    background-color: #90caf9;
+    color: white;
+    margin-top: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    text-transform: none; /* Убираем заглавные буквы */
+  }
+  
+  .details-btn:hover {
+    background-color: #5ba9d8; /* Более темный оттенок при наведении */
+  }
+  
+  .MuiTableCell-root {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    padding: 12px;
+  }
+  
+  .MuiTypography-body2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+  }
+  
+  .MuiTableRow-root:hover {
+    background-color: #f5f5f5; /* Легкий серый фон при наведении */
+  }
+  
+  .MuiTableHead-root .MuiTableCell-root {
+    font-weight: bold;
+    font-size: 1rem;
+  }
+  
