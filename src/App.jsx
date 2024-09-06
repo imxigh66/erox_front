@@ -17,23 +17,43 @@ const App = () => {
   const handleCartClose = () => {
     setCartOpen(false);
   };
-  
+
+  // Функция для определения класса content-and-footer на основе текущего пути
+  const getContentAndFooterClass = () => {
+    switch (location.pathname) {
+      case '/':
+        return 'content-and-footer-home';
+      case '/product/:id':
+        return 'content-and-footer-product';
+      case '/checkout':
+        return 'content-and-footer-checkout';
+      case '/about-us':
+        return 'content-and-footer-about';
+      case '/account':
+        return 'content-and-footer-account';
+      case '/signin':
+        return 'content-and-footer-signin';
+      default:
+        return 'content-and-footer';
+    }
+  };
 
   return (
     <div className="app">
       {(location.pathname === '/' || location.pathname === '/signin' 
-       || location.pathname === '/product/:id'|| location.pathname === '/signup' || location.pathname === '/checkout' 
+       || location.pathname === '/product/:id' || location.pathname === '/signup' || location.pathname === '/checkout' 
        || location.pathname === '/about-us' || location.pathname === '/account' || location.pathname === '/saved-items') && (
         <div className="app-background"></div>
       )}
       {/* Условие для отображения Navbar на всех страницах, кроме админки */}
-      {!location.pathname.startsWith('/admin')  && <NavbarDark onCartClick={handleCartOpen}/>}
+      {!location.pathname.startsWith('/admin') && <NavbarDark onCartClick={handleCartOpen} />}
       <Cart isOpen={cartOpen} onClose={handleCartClose} />
-      <div className={location.pathname.startsWith('/product/') ? "content-and-footer" : "content-and-footer-home"}>
-    <RoutesConfig handleCartOpen={handleCartOpen} />
-</div>
 
-      
+      {/* Применяем разные классы для каждой страницы */}
+      <div className={getContentAndFooterClass()}>
+        <RoutesConfig handleCartOpen={handleCartOpen} />
+      </div>
+
       {/* Условие для отображения Footer на всех страницах, кроме signin, signup и админки */}
       {!['/signin', '/signup'].includes(location.pathname) && !location.pathname.startsWith('/admin') && <Footer />}
     </div>

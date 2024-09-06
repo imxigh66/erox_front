@@ -27,36 +27,87 @@ body, html {
 .navbar {
   height: 100px; /* Уменьшена высота для более компактного вида */
 }
-
-/* Для главной страницы */
 .content-and-footer-home {
+  max-width: 1800px;
   flex: 1;
   display: flex;
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 1700px; /* Отступ для главной страницы */
+  margin-top: -1300px; /* Настройки для главной страницы */
 }
 
-.content-and-footer {
-  max-width: 1800px !important; /* Убираем ограничение на максимальную ширину */
+.content-and-footer-product {
+  max-width: 1800px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  width: 100%; /* Устанавливаем 100% ширину */
+  width: 100%;
   background-color: transparent;
-  margin-top: 300px; /* Измените этот отступ в зависимости от страницы */
+  margin-top: 200px; /* Настройки для страницы продукта */
 }
 
+.content-and-footer-checkout {
+  max-width: 1800px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: transparent;
+  margin-top: 150px; /* Настройки для страницы оформления заказа */
+}
+
+.content-and-footer-about {
+  max-width: 1800px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: transparent;
+  margin-top: 700px; /* Настройки для страницы "О нас" */
+}
+
+.content-and-footer-account {
+  max-width: 1800px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: transparent;
+  margin-top: 350px; /* Настройки для страницы аккаунта */
+}
+
+.content-and-footer-signin {
+  max-width: 1600px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: transparent;
+  margin-top: 1700px; /* Настройки для страницы сохранённых товаров */
+}
+
+.content-and-footer{
+  max-width: 1600px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: transparent;
+  margin-top: 1200px; /* Настройки для страницы сохранённых товаров */
+}
 
 .content {
   
-  flex: 1;
-  padding: 10px; /* Общий отступ для всех устройств */
-  font-size: 1rem; /* Стандартный размер шрифта */
-  margin: 0; /* Убираем отрицательный отступ */
-  margin-right: 60px;
-}
+  max-width: 1800px;
+  
+   padding: 10px; /* Общий отступ для всех устройств */
+   font-size: 1rem; /* Стандартный размер шрифта */
+   margin: 0; /* Убираем отрицательный отступ */
+   margin-right: 60px;
+   
+ }
+ 
 
 /* Адаптация для экранов шириной до 768px (планшеты) */
 @media (max-width: 768px) {

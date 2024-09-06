@@ -1,103 +1,84 @@
-import React, { useState } from 'react';
-import { Container, Box, Avatar, Typography, TextField, FormControlLabel, Checkbox, Button, Link, Grid } from '@mui/material';
-import { LockOutlined as LockOutlinedIcon, Facebook as FacebookIcon, GitHub as GitHubIcon, Google as GoogleIcon } from '@mui/icons-material';
-import { Link as RouterLink } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
 import './SignIn.css';
-import { loginUser, getRoleByUser } from '../../../Api/authApi'; 
-import { useNavigate } from 'react-router-dom';
-import Cookies from 'js-cookie';
 
+const SignIn = () => {
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [showText, setShowText] = useState(false);
 
-function SignIn() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const navigate = useNavigate();
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await loginUser({ username: email, password });
-      const token = response.data.token;
-      Cookies.set('AuthToken', token, { expires: 7 });
-
-      // Запрашиваем роль пользователя
-      const roleResponse = await getRoleByUser(email);
-      const roles = roleResponse.data.roles;
-
-      // Проверяем, является ли пользователь администратором
-      if (roles.includes('Admin')) {
-        navigate('/admin');
-      } else {
-        navigate('/account');
-      }
-    } catch (err) {
-      setError('Login failed. Please check your credentials.');
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
+  // Функция для переключения форм с анимацией
+  const toggleForm = () => {
+    setShowText(false); // Сначала убираем текст
+    setTimeout(() => {
+      setIsSignUp(!isSignUp); // Меняем форму через 300 мс
+      setShowText(true); // Показываем текст заново с анимацией
+    }, 300);
   };
 
+  // Плавное появление текста при монтировании компонента
+  useEffect(() => {
+    setTimeout(() => {
+      setShowText(true);
+    }, 100); // Задержка перед появлением текста
+  }, []);
+
   return (
-    <Container component="main" maxWidth="xs" className="MuiContainer-root" sx={{ mt: -80 }}>
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
-          <LockOutlinedIcon />
-        </Avatar>
-        <Typography component="h1" variant="h5" className="signin-title">
-          Sign in
-        </Typography>
-        <Box component="form" noValidate onSubmit={handleSubmit} sx={{ mt: 1 }}>
-          <TextField
-            margin="normal"
-            required
-            fullWidth
-            id="email"
-            label="Email Address"
-            name="email"
-            autoComplete="email"
-            autoFocus
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <TextField
-            margin="normal"
-            required
-            fullWidth
-            name="password"
-            label="Password"
-            type="password"
-            id="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <FormControlLabel control={<Checkbox value="remember" color="primary" />} label="Remember me" />
-          <Button type="submit" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }} disabled={loading}>
-            {loading ? 'Signing In...' : 'Sign In'}
-          </Button>
-          <Grid container>
-            <Grid item xs>
-              <Link href="#" variant="body2">
-                Forgot password?
-              </Link>
-            </Grid>
-            <Grid item>
-              <Link component={RouterLink} to="/signup" variant="body2">
-                {"Don't have an account? Sign Up"}
-              </Link>
-            </Grid>
-            
-          </Grid>
-        </Box>
-      </Box>
-    </Container>
+    <div className={`login-container ${isSignUp ? 'sign-up-mode' : ''} ${showText ? 'show-text' : ''}`}>
+      <div className="login-box">
+        {/* Левая сторона - Панель приветствия */}
+        <div className="login-left">
+          <h2 className="welcome-title">WELCOME BACK!</h2>
+          <p className="welcome-text">
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Deleniti?
+          </p>
+        </div>
+
+        {/* Правая сторона - Формы */}
+        <div className="login-right">
+          {!isSignUp ? (
+            <div className="form-container">
+              <h2 className="form-title">Login</h2>
+              <form className="login-form">
+                <div className="input-group">
+                  <i className="fas fa-user"></i>
+                  <input type="text" placeholder="Username" required />
+                </div>
+                <div className="input-group">
+                  <i className="fas fa-lock"></i>
+                  <input type="password" placeholder="Password" required />
+                </div>
+                <button type="submit" className="login-btn">Login</button>
+                <p className="toggle-text">
+                  Don't have an account? <span onClick={toggleForm} className="toggle-link">Sign Up</span>
+                </p>
+              </form>
+            </div>
+          ) : (
+            <div className="form-container">
+              <h2 className="form-title">Sign Up</h2>
+              <form className="signup-form">
+                <div className="input-group">
+                  <i className="fas fa-user"></i>
+                  <input type="text" placeholder="Username" required />
+                </div>
+                <div className="input-group">
+                  <i className="fas fa-envelope"></i>
+                  <input type="email" placeholder="Email" required />
+                </div>
+                <div className="input-group">
+                  <i className="fas fa-lock"></i>
+                  <input type="password" placeholder="Password" required />
+                </div>
+                <button type="submit" className="login-btn">Sign Up</button>
+                <p className="toggle-text">
+                  Already have an account? <span onClick={toggleForm} className="toggle-link">Login</span>
+                </p>
+              </form>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
   );
-}
+};
 
 export default SignIn;

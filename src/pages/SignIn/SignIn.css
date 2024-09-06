@@ -1,66 +1,116 @@
-body, html {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  font-family: Arial, sans-serif;
+
+.login-container {
+  margin-top: -1600px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #1a1a1a;
+  height: 100vh;
+  background-color: #ffffff;
+  transition: 0.5s;
 }
 
-.MuiContainer-root {
-  background: rgba(255, 255, 255, 0.1); /* Полупрозрачный фон */
+.login-container.sign-up-mode .login-left {
+  order: 2; /* Flip the panel */
+}
+
+.login-box {
+  width: 1600px;
+  height: 800px;
+  display: flex;
+  position: relative;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  padding: 20px;
-  color: white;
+  overflow: hidden;
+  transition: transform 1s ease-in-out;
 }
 
-.signin-title {
-  color: white;
+.login-left {
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  text-align: center;
+  transition: transform 1s ease-in-out;
 }
 
-.signin-input .MuiInputBase-input {
-  color: white;
+.login-right {
+  background-color: #fff;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 50%;
+  transition: transform 1s ease-in-out;
 }
 
-.signin-input .MuiInputLabel-root {
-  color: white;
+.welcome-title, .welcome-text {
+  opacity: 0;
+  transform: translateY(20px); /* Текст появится, поднимаясь вверх */
+  transition: opacity 0.9s ease, transform 0.9s ease; /* Плавный переход */
 }
 
-.signin-input .MuiOutlinedInput-root {
-  border-radius: 30px;
-  background-color: rgba(0, 0, 0, 0.5); /* Темные круглые инпуты */
+.login-container.show-text .welcome-title,
+.login-container.show-text .welcome-text {
+  opacity: 1;
+  transform: translateY(0); /* Текст возвращается на исходное место */
 }
 
-.signin-checkbox .MuiFormControlLabel-label {
-  color: white;
-}
 
-.signin-button {
-  background-color: white;
-  color: black;
+.form-title {
+  font-size: 24px;
   font-weight: bold;
+  margin-bottom: 20px;
 }
 
-.signin-button:hover {
-  background-color: #ddd;
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
 }
 
-.signin-admin-button {
-  color: white;
-  border: 1px solid white;
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #aaa;
 }
 
-.signin-admin-button:hover {
-  background-color: #444;
+.input-group input {
+  width: 90%;
+  padding: 12px 40px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
 }
 
-.signin-link {
-  color: white;
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
 }
 
-.signin-link:hover {
-  color: #ddd;
+.login-btn:hover {
+  background-color: #333;
+}
+
+.toggle-text {
+  font-size: 14px;
+  text-align: center;
+}
+
+.toggle-link {
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-container.sign-up-mode .login-right {
+  order: 1; /* Flip form */
 }
