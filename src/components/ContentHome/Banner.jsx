@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import './Banner.css'; // Стили для баннера
-import bannerImage1 from './image/sale.JPEG'; // Замените путь к изображениям
+ // Замените путь к изображениям
 import bannerImage2 from './image/bannerNew2.JPEG';
+import bannerImage3 from '../../assets/autumn(1)(1).png';
 
 const Banner = () => {
   const [currentImage, setCurrentImage] = useState(0);
-  const images = [bannerImage1, bannerImage2];
+  const images = [ bannerImage2,bannerImage3];
 
   // Меняем изображение каждые 5 секунд
   useEffect(() => {
