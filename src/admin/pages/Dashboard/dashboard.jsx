@@ -6,7 +6,8 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import './dashboard.css'; // Импорт файла CSS
 
-const DashboardPage = lazy(() => import('../../components/Dashboard/dashboard.jsx'));
+import DashboardPage from '../../components/Dashboard/homePageAdmin.jsx';
+
 const ManageUPage = lazy(() => import('../Managment/manageUser/manageUPage.jsx'));
 const ManageProducts = lazy(() => import('../Managment/manageProduct/productPage.jsx'));
 const ManageOrders = lazy(() => import('../Managment/mangeOrders/orderPage.jsx'));

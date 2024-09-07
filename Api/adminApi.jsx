@@ -1,0 +1,22 @@
+import axios from 'axios';
+
+// Используем базовый URL для всех запросов
+const apiClient = axios.create({
+    baseURL: 'http://localhost:999/api/v1/Admin',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    withCredentials: true,
+});
+
+// Функция для получения данных по продажам с параметрами
+export const TotalSales = () => {
+    return apiClient.get('/TotalSales', {
+        params: {
+            getTodayCount: true,
+            getThisWeekCount: true,
+            getThisMonthCount: true,
+            getTotalCount: true
+        }
+    });
+};

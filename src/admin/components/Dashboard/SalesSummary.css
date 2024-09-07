@@ -1,0 +1,87 @@
+/* Основной контейнер для карточек и диаграммы */
+.sales-summary {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Контейнер для карточек (в два столбца) */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Карточки будут занимать как минимум 250px, но адаптируются к ширине экрана */
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* Общие стили для каждой карточки */
+.sales-card {
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.sales-card h1 {
+  font-size: 3em;
+  margin: 10px 0;
+}
+
+.sales-card h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.sales-card p {
+  font-size: 1.2em;
+  color: #6c757d;
+}
+
+.sales-card:hover {
+  transform: scale(1.05);
+}
+
+/* Цвета карточек */
+.today-sales {
+  background-color: #007bff;
+  color: white;
+}
+
+.weekly-sales {
+  background-color: #ffc107;
+  color: white;
+}
+
+.monthly-sales {
+  background-color: #28a745;
+  color: white;
+}
+
+.total-sales {
+  background-color: #17a2b8;
+  color: white;
+}
+
+/* Диаграмма */
+.chart-container {
+  margin-top: 30px;
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 1200px;
+  height: 500px;
+}
+
+/* Адаптивный дизайн для мобильных устройств */
+@media (max-width: 768px) {
+  .sales-card {
+    flex-basis: 100%; /* Карточки на всю ширину для мобильных устройств */
+  }
+
+  .chart-container {
+    width: 100%;
+    height: 300px; /* Высота диаграммы на мобильных устройствах */
+  }
+}

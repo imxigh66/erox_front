@@ -1,0 +1,18 @@
+/* Основной контейнер для главной страницы */
+.home-page-content {
+  background-color: rgba(251, 251, 251, 0.9); /* Прозрачный белый фон */
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 50px; /* Отступ сверху */
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Легкая тень для всей страницы */
+}
+
+/* Адаптивные стили для главной страницы */
+@media (max-width: 768px) {
+  .home-page-content {
+    flex-direction: column;
+  }
+}
