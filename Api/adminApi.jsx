@@ -20,3 +20,18 @@ export const TotalSales = () => {
         }
     });
 };
+export const Topselling = () => {
+    return apiClient.get('/top-selling-products', {
+        params: {
+            topCount:10
+        }
+    });
+};
+
+export const RevenueByPeriod = (periodType) => {
+    return apiClient.get('/revenue-by-period', {
+        params: {
+            periodType, // Параметр для типа периода (день, неделя, месяц, всё время)
+        },
+    });
+};
