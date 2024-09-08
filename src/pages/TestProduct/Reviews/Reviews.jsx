@@ -1,25 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { getReview, addReview } from '../../../../Api/reviewApi'; // Импорт API функций
+import {  addReview } from '../../../../Api/reviewApi'; // Импорт API функций
 
 import ReviewForm from './ReviewForm'; // Импорт компонента формы добавления отзыва
 
 const Reviews = ({ productId }) => {
     const [reviews, setReviews] = useState([]);
 
-    useEffect(() => {
-        const fetchReviews = async () => {
-            try {
-                const response = await getReview(productId);
-                console.log("Полученные отзывы:", response.data); // Логирование полученных отзывов
-                setReviews(response.data);
-            } catch (error) {
-                console.error('Ошибка при получении отзывов:', error);
-            }
-        };
-
-        fetchReviews();
-    }, [productId]);
-
+   
     // Функция отправки отзыва на сервер
     const handleAddReview = async (review) => {
         try {

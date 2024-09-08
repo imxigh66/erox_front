@@ -19,20 +19,7 @@ const ReviewPage = () => {
           onChange={(e) => setSearch(e.target.value)}
           fullWidth
         />
-        <Box>
-          <IconButton>
-            <CopyAll />
-          </IconButton>
-          <IconButton>
-            <Print />
-          </IconButton>
-          <IconButton>
-            <FilterList />
-          </IconButton>
-          <IconButton sx={{ color: 'black' }}>
-            <Add />
-          </IconButton>
-        </Box>
+       
       </Box>
       <ReviewTable search={search} />
     </Box>

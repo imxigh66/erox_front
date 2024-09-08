@@ -93,12 +93,7 @@ function DashboardLayout() {
                 </ListItemIcon>
                 {isSidebarOpen && <ListItemText primary="Manage Orders" />}
               </ListItem>
-              <ListItem button>
-                <ListItemIcon>
-                  <Assignment />
-                </ListItemIcon>
-                {isSidebarOpen && <ListItemText primary="Manage Role" />}
-              </ListItem>
+              
               <ListItem button component={Link} to="/admin/manageReviews">
                 <ListItemIcon>
                   <RateReview />

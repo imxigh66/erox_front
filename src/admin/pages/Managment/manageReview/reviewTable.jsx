@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Table,
   TableBody,
@@ -10,34 +10,90 @@ import {
   TablePagination,
 } from '@mui/material';
 import { Visibility, Edit } from '@mui/icons-material';
-import EditReviewDialog from './editReviewDialog'; // Импортируем компонент EditReviewDialog
+
+import { getReview,deleteReview } from '../../../../../Api/reviewApi'; // Ваш API для отзывов и пользователей
+import { getUserById } from '../../../../../Api/UserApi';
+import { Delete } from '@mui/icons-material'; // Импортируем иконку для удаления
+
+
 
 const columns = [
   { id: 'productName', label: 'Product Name' },
+  { id: 'productCode', label: 'Product Code' },
   { id: 'author', label: 'Author' },
   { id: 'review', label: 'Review' },
-  { id: 'rating', label: 'Rating' },
+
   { id: 'date', label: 'Date' },
-  { id: 'status', label: 'Status' },
+ 
   { id: 'action', label: 'Action' },
 ];
 
-const createData = (productName, author, review, rating, date, status) => {
-  return { productName, author, review, rating, date, status };
-};
+// Функция для получения отзывов с информацией о пользователе и продукте
+const fetchReviewsWithUserInfo = async () => {
+  try {
+    const reviewResponse = await getReview(); // Получаем отзывы с сервера
+    const reviews = reviewResponse.data;
 
-const initialRows = [
-  createData('Apple Watch Series 1', 'Joseph William', 'The Series 4 is a significant step up...', 4, '12.07.2018', 'Complete'),
-  createData('Apple X2 2', 'Anshan Handgun', 'The Series 4 is a significant step up...', 5, '12.07.2018', 'Processing'),
-  createData('Apple Watch Series 3', 'Larry Doe', 'The Series 4 is a significant step up...', 4, '12.07.2018', 'Processing'),
-  createData('Apple Watch Series 4', 'Joseph William', 'The Series 4 is a significant step up...', 3, '12.07.2018', 'Confirm'),
-  createData('Apple X2 5', 'Anshan Handgun', 'The Series 4 is a significant step up...', 2, '12.07.2018', 'Processing'),
-];
+    const reviewsWithUserDetails = await Promise.all(
+      reviews.map(async (review) => {
+        try {
+          const userResponse = await getUserById(review.userId);
+          const user = userResponse.data;
+    
+          // Корректируем доступ к данным пользователя, чтобы учитывать структуру объекта basicinfo
+          return {
+            ...review,
+            user: {
+              name: `${user.basicinfo?.firstname || 'Имя не указано'} ${user.basicinfo?.lastname || ''}`,
+              email: user.basicinfo?.emailAddress || 'Email не указан',
+              phoneNumber: user.basicinfo?.phone || 'Телефон не указан',
+            },
+            product: {
+              name: review.names.length ? review.names[0].title : 'Unknown',
+              code: review.code || 'No Code',
+              
+            },
+          };
+        } catch (error) {
+          console.error(`Error fetching user for review ${review.reviewId}:`, error);
+          return {
+            ...review,
+            user: {
+              name: 'Имя не указано',
+              email: 'Email не указан',
+              phoneNumber: 'Телефон не указан',
+            },
+            product: {
+              name: review.names.length ? review.names[0].title : 'Unknown',
+              code: review.code || 'No Code',
+              productId:review.productId
+            },
+          };
+        }
+      })
+    );
+    
+
+    return reviewsWithUserDetails;
+  } catch (error) {
+    console.error('Error fetching reviews:', error);
+  }
+};
 
 const ReviewTable = ({ search }) => {
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [page, setPage] = useState(0);
+  const [reviews, setReviews] = useState([]);
   const [selectedReview, setSelectedReview] = useState(null);
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      const fetchedReviews = await fetchReviewsWithUserInfo();
+      setReviews(fetchedReviews);
+    };
+
+    fetchReviews();
+  }, []);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -48,23 +104,44 @@ const ReviewTable = ({ search }) => {
     setPage(0);
   };
 
-  const handleEditClick = (review) => {
-    setSelectedReview(review);
-  };
 
   const handleCloseDialog = () => {
     setSelectedReview(null);
   };
 
   const handleSave = (editedReview) => {
-    // Логика сохранения изменений
     console.log('Edited Review:', editedReview);
     handleCloseDialog();
   };
 
-  const filteredRows = initialRows.filter((row) =>
-    row.productName.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredRows = reviews.filter((row) => {
+    // Проверяем, что объект row и необходимые поля определены
+    if (row && row.product && row.product.name && search) {
+      // Дополнительная проверка, чтобы product.name был строкой перед вызовом toLowerCase
+      return typeof row.product.name === 'string' && row.product.name.toLowerCase().includes(search.toLowerCase());
+    }
+  
+    // Если поисковая строка отсутствует, возвращаем строки с определённым именем продукта
+    return row && row.product && typeof row.product.name === 'string';
+  });
+  
+  console.log(reviews);
+
+  const handleDeleteClick = async (productId, reviewId) => {
+    try {
+      console.log('Удаление отзыва с productId:', productId, 'и reviewId:', reviewId); // Логируем productId и reviewId
+      if (!productId || !reviewId) {
+        console.error('Ошибка: productId или reviewId не определены');
+        return;
+      }
+      await deleteReview(productId, reviewId);
+      alert('Отзыв удалён');
+    } catch (error) {
+      console.error('Ошибка при удалении отзыва:', error);
+    }
+  };
+  
+  
 
   return (
     <>
@@ -79,34 +156,27 @@ const ReviewTable = ({ search }) => {
           </TableHead>
           <TableBody>
             {filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => (
-              <TableRow key={row.productName}>
-                {columns.map((column) => {
-                  const value = row[column.id];
-                  return (
-                    <TableCell key={column.id}>
-                      {column.id === 'status' ? (
-                        <span className={`status ${value.toLowerCase()}`}>{value}</span>
-                      ) : column.id === 'rating' ? (
-                        Array.from({ length: 5 }, (_, i) => (
-                          <span key={i} style={{ color: i < value ? '#ffc107' : '#e4e5e9' }}>
-                            ★
-                          </span>
-                        ))
-                      ) : column.id === 'action' ? (
-                        <>
-                          <IconButton>
-                            <Visibility />
-                          </IconButton>
-                          <IconButton onClick={() => handleEditClick(row)}>
-                            <Edit />
-                          </IconButton>
-                        </>
-                      ) : (
-                        value
-                      )}
-                    </TableCell>
-                  );
-                })}
+              <TableRow key={row.reviewId}>
+                <TableCell>{row.product.name}</TableCell>
+                <TableCell>{row.product.code}</TableCell>
+                <TableCell>
+                  <p>{row.user.name}</p>
+                  <p>{row.user.email}</p>
+                  <p>{row.user.phoneNumber}</p>
+                </TableCell>
+                <TableCell>{row.text}</TableCell>
+                
+                <TableCell>{row.createdDate ? new Date(row.createdDate).toLocaleDateString() : 'Дата не указана'}</TableCell>
+
+                
+             
+                 
+                <TableCell>
+    <IconButton onClick={() => handleDeleteClick(row.productId, row.reviewId)}>
+      <Delete />
+    </IconButton>
+  </TableCell>
+               
               </TableRow>
             ))}
           </TableBody>
@@ -121,14 +191,7 @@ const ReviewTable = ({ search }) => {
         onPageChange={handleChangePage}
         onRowsPerPageChange={handleChangeRowsPerPage}
       />
-      {selectedReview && (
-        <EditReviewDialog
-          open={Boolean(selectedReview)}
-          onClose={handleCloseDialog}
-          review={selectedReview}
-          onSave={handleSave}
-        />
-      )}
+      
     </>
   );
 };
