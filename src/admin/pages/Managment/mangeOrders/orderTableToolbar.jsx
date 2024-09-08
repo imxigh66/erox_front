@@ -6,7 +6,7 @@ const OrderTableToolbar = () => {
   return (
     <Toolbar>
       <Typography variant="h6" component="div" style={{ flex: '1 1 100%' }}>
-        Order List
+      
       </Typography>
       <IconButton color="primary">
         <FileCopy />

@@ -32,7 +32,7 @@ const columns = [
   { id: 'season', label: 'Season' },
   { id: 'code', label: 'Code' },
   { id: 'images', label: 'Images' },
-  { id: 'actions', label: 'Действия' },
+ 
 ];
 
 const ProductTable = ({ search }) => {

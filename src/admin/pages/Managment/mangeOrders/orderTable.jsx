@@ -1,112 +1,111 @@
 import React, { useEffect, useState } from 'react';
 import { GetAllOrders, UpdateOrder } from '../../../../../Api/orderApi';
-import { getUserById } from '../../../../../Api/UserApi';
-import { getProductbyFilter } from '../../../../../Api/productApi';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Button, Drawer, TextField, Grid } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Button, Drawer, Grid, IconButton, TextField, Select, MenuItem, Pagination } from '@mui/material';
+import VisibilityIcon from '@mui/icons-material/Visibility'; // Для иконки просмотра
+import EditIcon from '@mui/icons-material/Edit'; // Для иконки редактирования
+
+// Определяем соответствия для перечислений
+const paymentMethodMap = {
+  0: 'Card',
+  1: 'Cash'
+};
+
+const shippingMethodMap = {
+  0: 'Courier Delivery',
+  1: 'Pickup'
+};
+
+const statusMap = {
+  0: 'Created',
+  1: 'Processing',
+  2: 'Delivered',
+  3: 'Cancelled'
+};
 
 const OrdersTable = () => {
   const [orders, setOrders] = useState([]);
-  const [userCache, setUserCache] = useState({});
-  const [productCache, setProductCache] = useState({});
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [currentOrder, setCurrentOrder] = useState({
-    status: '', // Initialize all fields that are used
-    paymentMethod: '',
-    shippingMethod: '',
-    sum: '',
-    address: '',
-    items: []
-  });
+  const [isEditMode, setIsEditMode] = useState(false); // Флаг для режима редактирования
+  const [currentOrder, setCurrentOrder] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1); // Текущая страница
+  const [rowsPerPage] = useState(10); // Количество заказов на одной странице
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
         const response = await GetAllOrders();
         const orders = response.data;
+        console.log(orders);
 
-        // Sort orders by creation date, newest first
+        // Сортируем заказы по дате создания, от самого нового
         orders.sort((a, b) => new Date(b.createdDate) - new Date(a.createdDate));
-
-        // Load user and product data
-        const userIds = [...new Set(orders.map(order => order.userId))];
-        const userPromises = userIds.map(id => getUserById(id));
-        const users = await Promise.all(userPromises);
-        const usersMap = users.reduce((acc, user) => ({ ...acc, [user.data.userId]: user.data }), {});
-
-        const productIds = [...new Set(orders.flatMap(order => order.items.map(item => item.productId)))];
-        const productPromises = productIds.map(id => getProductbyFilter(`?productId=${id}`));
-        const products = await Promise.all(productPromises);
-        const productsMap = products.reduce((acc, product) => ({ ...acc, [product.data[0].productId]: product.data[0] }), {});
-
-        setUserCache(usersMap);
-        setProductCache(productsMap);
         setOrders(orders);
       } catch (error) {
-        console.error('Error fetching orders:', error);
+        console.error('Ошибка при загрузке заказов:', error);
       }
     };
 
     fetchOrders();
   }, []);
 
-  const handleOpenDrawer = (order) => {
+  const handleOpenDrawer = (order, editMode = false) => {
     setCurrentOrder(order);
+    setIsEditMode(editMode); // Устанавливаем режим редактирования, если это необходимо
     setIsDrawerOpen(true);
   };
 
   const handleCloseDrawer = () => {
     setIsDrawerOpen(false);
-    setCurrentOrder({
-      status: '',
-      paymentMethod: '',
-      shippingMethod: '',
-      sum: '',
-      address: '',
-      items: []
-    });
+    setCurrentOrder(null);
+    setIsEditMode(false); // Выключаем режим редактирования при закрытии
   };
 
-  const handleOrderChange = (field, value) => {
+  const handleInputChange = (field, value) => {
     setCurrentOrder({
       ...currentOrder,
-      [field]: field === 'status' || field === 'paymentMethod' || field === 'shippingMethod' || field === 'sum' 
-        ? value 
-        : value,
+      [field]: value
     });
   };
 
-  const handleUpdateOrder = async () => {
+  const handleOrderUpdate = async () => {
     try {
-      // Prepare the data for update
-      const orderUpdateData = {
+      const updatedOrder = {
         items: currentOrder.items.map(item => ({
-          orderItemId: item.orderItemId.replace(/"/g, ''), // Remove unnecessary quotes
+          orderItemId: item.orderItemId,
           productId: item.productId,
-          sizeId: item.sizeId,
-          color: item.color,
-          quantity: item.quantity,
+          sizeId: item.size.sizeId,
+          quantity: item.quantity
         })),
-        status: currentOrder.status,
+        status: parseInt(currentOrder.status, 10),
         sum: parseFloat(currentOrder.sum),
-        paymentMethod: currentOrder.paymentMethod,
+        paymentMethod: currentOrder.paymentMethod, // Убедитесь, что это правильное поле
         shippingMethod: currentOrder.shippingMethod,
-        address: currentOrder.address,
+        address: currentOrder.address
       };
-
-      console.log('Sending Data:', orderUpdateData);
-
-      // Send the update request
-      await UpdateOrder(currentOrder.orderId, orderUpdateData);
-
+  
+      // Отладочный вывод перед отправкой данных
+      console.log('Updated Order:', updatedOrder);
+  
+      await UpdateOrder(currentOrder.orderId, updatedOrder);
+  
       alert('Order updated successfully!');
       handleCloseDrawer();
       const response = await GetAllOrders();
       setOrders(response.data);
     } catch (error) {
-      console.error('Error updating order:', error);
-      alert('Failed to update order.');
+      console.error('Ошибка при обновлении заказа:', error);
+      alert('Не удалось обновить заказ.');
     }
   };
+
+  // Логика для отображения заказов с учетом пагинации
+  const handlePageChange = (event, newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const indexOfLastOrder = currentPage * rowsPerPage;
+  const indexOfFirstOrder = indexOfLastOrder - rowsPerPage;
+  const currentOrders = orders.slice(indexOfFirstOrder, indexOfLastOrder); // Показываем только заказы на текущей странице
 
   return (
     <div>
@@ -114,77 +113,50 @@ const OrdersTable = () => {
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell>Order ID</TableCell>
-              <TableCell>User Info</TableCell>
-              <TableCell>Status</TableCell>
+              <TableCell>Order</TableCell>
               <TableCell>Payment Method</TableCell>
-              <TableCell>Shipping Method</TableCell>
-              <TableCell>Sum</TableCell>
-              <TableCell>Address</TableCell>
-              <TableCell>Created Date</TableCell>
-              <TableCell>Last Modified</TableCell>
-              <TableCell>Items</TableCell>
+              <TableCell>Customer</TableCell>
+              <TableCell>Status</TableCell>
               <TableCell>Actions</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {orders.map(order => (
+            {currentOrders.map((order) => (
               <TableRow key={order.orderId}>
-                <TableCell>{order.orderId}</TableCell>
                 <TableCell>
-                  {userCache[order.userId] ? (
-                    <div>
-                      <p>{userCache[order.userId]?.basicinfo.firstname} {userCache[order.userId]?.basicinfo.lastname}</p>
-                      <p>{userCache[order.userId]?.basicinfo.emailAddress}</p>
-                      <p>{userCache[order.userId]?.basicinfo.phone}</p>
-                    </div>
-                  ) : 'Loading...'}
-                </TableCell>
-                <TableCell>{order.status}</TableCell>
-                <TableCell>{order.paymentMethod}</TableCell>
-                <TableCell>{order.shippingMethod}</TableCell>
-                <TableCell>{order.sum}</TableCell>
-                <TableCell>{order.address}</TableCell>
-                <TableCell>{new Date(order.createdDate).toLocaleDateString()}</TableCell>
-                <TableCell>{new Date(order.lastModified).toLocaleDateString()}</TableCell>
-                <TableCell>
-                  <Table>
-                    <TableHead>
-                      <TableRow>
-                        <TableCell>Order Item ID</TableCell>
-                        <TableCell>Product Info</TableCell>
-                        <TableCell>Size ID</TableCell>
-                        <TableCell>Color</TableCell>
-                        <TableCell>Quantity</TableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {order.items.map(item => (
-                        <TableRow key={item.orderItemId}>
-                          <TableCell>{item.orderItemId}</TableCell>
-                          <TableCell>
-                            {productCache[item.productId] ? (
-                              <div>
-                                <p>Name: {productCache[item.productId]?.name}</p>
-                                <p>Price: {productCache[item.productId]?.price}</p>
-                                <p>Discount: {productCache[item.productId]?.discountPrice}</p>
-                                <p>Code: {productCache[item.productId]?.code}</p>
-                                <img src={productCache[item.productId]?.image} alt="Product" style={{ width: '50px', height: '50px' }} />
-                              </div>
-                            ) : 'Loading...'}
-                          </TableCell>
-                          <TableCell>{item.sizeId}</TableCell>
-                          <TableCell>{item.color}</TableCell>
-                          <TableCell>{item.quantity}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+                  <div>
+                    <p><b>ORD-{order.orderId.slice(0, 5)}</b></p>
+                    <p>{order.items.length} products • {order.sum} MDL</p>
+                    <p>{new Date(order.createdDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</p>
+                  </div>
                 </TableCell>
                 <TableCell>
-                  <Button variant="contained" color="primary" onClick={() => handleOpenDrawer(order)}>
-                    Update
-                  </Button>
+                  <div>
+                  <p>{order.paymenentMethod !== undefined ? paymentMethodMap[order.paymenentMethod] : 'Unknown'}</p>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div>
+                    <img
+                      src={order.user.avatar || 'https://via.placeholder.com/50'} // Placeholder для аватара
+                      alt={order.user.firstName}
+                      style={{ width: '50px', height: '50px', borderRadius: '50%' }}
+                    />
+                    <p>{order.user.firstName} {order.user.lastName}</p>
+                    <p>{order.user.email}</p>
+                    <p>{order.user.phoneNumber}</p> {/* Отображаем номер телефона */}
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <span>{statusMap[order.status]}</span> {/* Отображаем соответствующее значение статуса */}
+                </TableCell>
+                <TableCell>
+                  <IconButton onClick={() => handleOpenDrawer(order)}>
+                    <VisibilityIcon />
+                  </IconButton>
+                  <IconButton onClick={() => handleOpenDrawer(order, true)}> {/* Кнопка для редактирования */}
+                    <EditIcon />
+                  </IconButton>
                 </TableCell>
               </TableRow>
             ))}
@@ -192,56 +164,96 @@ const OrdersTable = () => {
         </Table>
       </TableContainer>
 
+      {/* Добавляем компонент Pagination */}
+      <Pagination
+        count={Math.ceil(orders.length / rowsPerPage)} // Количество страниц
+        page={currentPage}
+        onChange={handlePageChange}
+        color="primary"
+        style={{ marginTop: '20px', display: 'flex', justifyContent: 'center' }}
+      />
+
+      {/* Drawer для показа/редактирования заказа */}
       <Drawer anchor="right" open={isDrawerOpen} onClose={handleCloseDrawer}>
         <div style={{ width: '400px', padding: '20px' }}>
-          <h3>Edit Order</h3>
+          <h3>{isEditMode ? 'Edit Order' : 'Order Details'}</h3>
           {currentOrder && (
             <Grid container spacing={2}>
-              <Grid item xs={12}>
-                <TextField
-                  label="Status"
-                  fullWidth
-                  value={currentOrder.status !== undefined ? currentOrder.status : ''}
-                  onChange={(e) => handleOrderChange('status', e.target.value)}
-                />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField
-                  label="Payment Method"
-                  fullWidth
-                  value={currentOrder.paymentMethod !== undefined ? currentOrder.paymentMethod : ''}
-                  onChange={(e) => handleOrderChange('paymentMethod', e.target.value)}
-                />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField
-                  label="Shipping Method"
-                  fullWidth
-                  value={currentOrder.shippingMethod !== undefined ? currentOrder.shippingMethod : ''}
-                  onChange={(e) => handleOrderChange('shippingMethod', e.target.value)}
-                />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField
-                  label="Sum"
-                  fullWidth
-                  value={currentOrder.sum !== undefined ? currentOrder.sum : ''}
-                  onChange={(e) => handleOrderChange('sum', e.target.value)}
-                />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField
-                  label="Address"
-                  fullWidth
-                  value={currentOrder.address !== undefined ? currentOrder.address : ''}
-                  onChange={(e) => handleOrderChange('address', e.target.value)}
-                />
-              </Grid>
-              <Grid item xs={12}>
-                <Button variant="contained" color="primary" onClick={handleUpdateOrder}>
-                  Save Changes
-                </Button>
-              </Grid>
+              {/* Поля только для просмотра */}
+              {!isEditMode && (
+                <>
+                  <Grid item xs={12}>
+                    <p><b>Order ID:</b> {currentOrder.orderId}</p>
+                    <p><b>Status:</b> {statusMap[currentOrder.status]}</p>
+                    <p><b>Sum:</b>  {currentOrder.sum} MDL</p>
+                    <p><b>Address:</b> {currentOrder.address}</p>
+                    <p><b>Payment Method:</b> {paymentMethodMap[currentOrder.paymenentMethod]}</p>
+                    <p><b>Shipping Method:</b> {shippingMethodMap[currentOrder.shippingMethod]}</p>
+                    <p><b>Customer Name:</b> {currentOrder.user.firstName} {currentOrder.user.lastName}</p>
+                    <p><b>Email:</b> {currentOrder.user.email}</p>
+                    <p><b>Phone:</b> {currentOrder.user.phoneNumber}</p>
+                  </Grid>
+                  <Grid item xs={12}>
+                    <h4>Items</h4>
+                    {currentOrder.items.map((item) => (
+                      <div key={item.orderItemId} style={{ marginBottom: '15px' }}>
+                        <p><b>Product Name:</b> {item.names[0]?.title || 'No Name'}</p>
+                        <p><b>Price:</b> {item.price} MDL</p>
+                        <p><b>DiscountPrice:</b> {item.discountPrice} MDL</p>
+                        <p><b>Code:</b> {item.code}</p>
+                        <p><b>Quantity:</b> {item.quantity}</p>
+                        <p><b>Size:</b> {item.size.size}</p>
+                        <img 
+                          src={`http://localhost:999/${item.images[0]}`} 
+                          alt="Product" 
+                          style={{ width: '100px', height: '100px' }} 
+                        />
+                      </div>
+                    ))}
+                  </Grid>
+                </>
+              )}
+
+              {/* Поля только для редактирования */}
+              {isEditMode && (
+                <>
+                  <Grid item xs={12}>
+                    <Select
+                      label="Status"
+                      fullWidth
+                      value={currentOrder.status}
+                      onChange={(e) => handleInputChange('status', e.target.value)}
+                    >
+                      {Object.keys(statusMap).map(key => (
+                        <MenuItem key={key} value={key}>
+                          {statusMap[key]}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </Grid>
+                  <Grid item xs={12}>
+                    <TextField
+                      label="Sum"
+                      fullWidth
+                      value={currentOrder.sum}
+                      onChange={(e) => handleInputChange('sum', e.target.value)}
+                    />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <TextField
+                      label="Address"
+                      fullWidth
+                      value={currentOrder.address}
+                      onChange={(e) => handleInputChange('address', e.target.value)}
+                    />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <Button variant="contained" color="primary" onClick={handleOrderUpdate}>
+                      Update Order
+                    </Button>
+                  </Grid>
+                </>
+              )}
             </Grid>
           )}
         </div>

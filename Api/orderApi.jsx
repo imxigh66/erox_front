@@ -25,9 +25,7 @@ export const addOrder = (Data) => {
   export const UpdateOrder = (id, updateData) => {
     return apiClient.patch(`/${id}`, updateData, {
       headers: {
-        'Content-Type': 'application/json', // Убедитесь, что это действительно нужно
-        // Добавьте токен авторизации, если это необходимо
+        'Content-Type': 'application/json',
       },
     });
   };
-  
