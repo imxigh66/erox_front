@@ -1,0 +1,128 @@
+.top-clients-container {
+    margin-left: 100px;
+    width: 700px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 60px;
+}
+
+.client-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.client-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.client-item:last-child {
+    border-bottom: none;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-icon {
+    font-size: 3rem;
+    color: #888;
+    margin-right: 15px;
+}
+
+.client-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.client-name {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.client-email,
+.client-phone,
+.client-city,
+.client-orders {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 2px;
+}
+
+.client-sum {
+    text-align: right;
+}
+
+.total-sum {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.client-rank {
+    background: #f0f0f0;
+    border-radius: 12px;
+    padding: 5px 10px;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Стили для мобильных устройств */
+@media (max-width: 768px) {
+    .top-clients-container {
+        margin-left: 20px;
+        width: auto;
+        padding: 15px;
+        margin-top: 30px;
+    }
+
+    .client-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 0;
+    }
+
+    .user-icon {
+        font-size: 2rem;
+        margin-right: 10px;
+    }
+
+    .client-details {
+        margin-top: 10px;
+    }
+
+    .client-name {
+        font-size: 1rem;
+    }
+
+    .client-email,
+    .client-phone,
+    .client-city,
+    .client-orders {
+        font-size: 0.8rem;
+        color: #666;
+    }
+
+    .client-sum {
+        margin-top: 10px;
+        text-align: left;
+    }
+
+    .total-sum {
+        font-size: 1.1rem;
+    }
+
+    .client-rank {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+    }
+}

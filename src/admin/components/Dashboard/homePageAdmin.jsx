@@ -4,6 +4,8 @@ import SalesSummary from './SalesSummary.jsx';
 import TopSelling from './TopSellingProducts.jsx';
 import './homePageAdmin.css';
 import RevenueStats from './RevenueStats';
+import CntUsers from './CntUsers.jsx';
+import TopClients from './TopClientsComponent.jsx';
 
 function HomePageAdmin() {
   return (
@@ -12,6 +14,8 @@ function HomePageAdmin() {
       <SalesSummary />
       <TopSelling/>
       <RevenueStats />
+      <CntUsers/>
+      <TopClients/>
     </Grid>
   );
 }

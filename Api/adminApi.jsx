@@ -35,3 +35,17 @@ export const RevenueByPeriod = (periodType) => {
         },
     });
 };
+
+export const CntUsers = () => {
+    return apiClient.get('/countUser'
+);
+};
+
+
+export const TopClients = () => {
+    return apiClient.get('/top-clients', {
+        params: {
+            topCount:10
+        }
+    });
+};
