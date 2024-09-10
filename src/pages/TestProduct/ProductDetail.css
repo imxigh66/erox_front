@@ -61,6 +61,7 @@
 
 .product-price.discount {
     color: #e60000; /* Для скидочной цены можно выбрать более яркий оттенок */
+    margin-right: 260px !important;
 }
 
 

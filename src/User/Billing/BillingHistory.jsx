@@ -1,7 +1,25 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography, Paper, Button } from '@mui/material';
+import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography, Paper } from '@mui/material';
 import { GetCurrentOrder } from '../../../Api/orderApi';
 import './billingHistory.css'; // Для кастомных стилей кнопок
+
+// Маппинг значений перечислений на текстовые значения
+const statusEnum = {
+  0: 'Created',
+  1: 'Processing',
+  2: 'Delivered',
+  3: 'Cancelled'
+};
+
+const paymentMethodEnum = {
+  0: 'Card',
+  1: 'Cash'
+};
+
+const shippingMethodEnum = {
+  0: 'Courier Delivery',
+  1: 'Pickup'
+};
 
 const BillingHistory = () => {
   const [orders, setOrders] = useState([]);
@@ -44,25 +62,40 @@ const BillingHistory = () => {
             <TableBody>
               {orders.map((order) => (
                 <TableRow key={order.orderId}>
-                  <TableCell>{order.orderId}</TableCell>
+                  {/* Изменение отображения ID заказа */}
+                  <TableCell>
+                    <p><b>ORD-{order.orderId.slice(0, 5)}</b></p>
+                  </TableCell>
                   <TableCell>{new Date(order.createdDate).toLocaleString()}</TableCell>
                   <TableCell>${order.sum}</TableCell>
-                  <TableCell>{order.status === 1 ? 'Ожидает оплаты' : 'Оплачено'}</TableCell>
-                  <TableCell>{order.paymentMethod}</TableCell>
-                  <TableCell>{order.shippingMethod}</TableCell>
+                  {/* Используем маппинг для отображения текстовых значений */}
+                  <TableCell>{statusEnum[order.status]}</TableCell>
+                  <TableCell>{paymentMethodEnum[order.paymenentMethod]}</TableCell>
+                  <TableCell>{shippingMethodEnum[order.shippingMethod]}</TableCell>
                   <TableCell>{order.address}</TableCell>
                   <TableCell>
                     {order.items.map((item) => (
                       <Box key={item.orderItemId} sx={{ marginBottom: '10px' }}>
-                        <Typography variant="body2">Product ID: {item.productId}</Typography>
-                        <Typography variant="body2">Size ID: {item.sizeId}</Typography>
-                        <Typography variant="body2">Color: {item.color}</Typography>
-                        <Typography variant="body2">Quantity: {item.quantity}</Typography>
+                        <Typography variant="body2"><strong>Товар:</strong> {item.names[0]?.title || 'Без названия'}</Typography>
+                        <Typography variant="body2"><strong>Код товара:</strong> {item.code}</Typography>
+                        <Typography variant="body2"><strong>Цена:</strong> {item.price} MDL.</Typography>
+                        <Typography variant="body2"><strong>Размер:</strong> {item.size.size}</Typography>
+                        <Typography variant="body2"><strong>Количество:</strong> {item.quantity}</Typography>
+                       
+                        <Box sx={{ display: 'flex', gap: 2 }}>
+                        
+                        {item.images && item.images.length > 0 && (
+                          <Box sx={{ display: 'flex', gap: 2 }}>
+                            <img 
+                              src={`http://localhost:999/${item.images[0]}`} 
+                              alt="Product" 
+                              width="80" 
+                            />
+                          </Box>
+                        )}
+                        </Box>
                       </Box>
                     ))}
-                    <Button variant="contained" color="primary" className="details-btn">
-                      Детали
-                    </Button>
                   </TableCell>
                 </TableRow>
               ))}

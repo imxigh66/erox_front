@@ -35,6 +35,7 @@ body, html {
   width: 100%;
   background-color: transparent;
   margin-top: -1300px; /* Настройки для главной страницы */
+  margin-left: 50px;
 }
 
 .content-and-footer-product {
@@ -44,7 +45,8 @@ body, html {
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 2000px; /* Настройки для страницы продукта */
+  margin-top: 1000px; /* Настройки для страницы продукта */
+  margin-right: 200px;
 }
 
 .content-and-footer-checkout {
@@ -75,6 +77,7 @@ body, html {
   width: 100%;
   background-color: transparent;
   margin-top: 170px; /* Настройки для страницы аккаунта */
+  
 }
 
 .content-and-footer-signin {
@@ -94,7 +97,8 @@ body, html {
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 1200px; /* Настройки для страницы сохранённых товаров */
+  margin-top: 200px; /* Настройки для страницы сохранённых товаров */
+
 }
 
 .content {
@@ -114,15 +118,18 @@ body, html {
   .navbar {
     height: 80px; /* Уменьшаем высоту навбара для планшетов */
   }
-
+ 
   .content-and-footer {
     margin-top: 80px; /* Корректируем отступ для планшетов */
+  }
+  .content-and-footer-about {
+    margin-top: -1100px;
   }
 
   .content {
     padding: 8px; /* Уменьшаем внутренние отступы */
     font-size: 0.9rem; /* Немного уменьшаем размер шрифта */
-    margin-right: 70px;
+    margin-right: 160px;
   }
 }
 
