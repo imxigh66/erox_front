@@ -35,7 +35,7 @@ body, html {
   width: 100%;
   background-color: transparent;
   margin-top: -1300px; /* Настройки для главной страницы */
-  margin-left: 50px;
+  margin-left:60px;
 }
 
 .content-and-footer-product {
@@ -69,6 +69,16 @@ body, html {
   margin-top: 700px; /* Настройки для страницы "О нас" */
 }
 
+.content-and-footer-shop{
+
+  max-width: 1800px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: transparent;
+  margin-top: 1700px; /* Настройки для страницы "О нас" */
+}
 .content-and-footer-account {
   max-width: 1800px;
   flex: 1;
@@ -81,13 +91,15 @@ body, html {
 }
 
 .content-and-footer-signin {
-  max-width: 1600px;
+  max-width: 1800px;
   flex: 1;
   display: flex;
   flex-direction: column;
   width: 100%;
   background-color: transparent;
-  margin-top: 1700px; /* Настройки для страницы сохранённых товаров */
+ /* Настройки для страницы сохранённых товаров */
+ 
+
 }
 
 .content-and-footer{

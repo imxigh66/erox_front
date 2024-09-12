@@ -4,35 +4,37 @@ import {
   Box,
   Typography,
   Button,
-  IconButton,
 } from '@mui/material';
 import { UploadProductImages } from '../../../../../Api/productApi'; // Убедитесь, что путь правильный
 
 const ImageUploadDrawer = ({ open, onClose, productId }) => {
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [selectedFiles, setSelectedFiles] = useState([]); // Состояние для нескольких файлов
   const [uploading, setUploading] = useState(false);
 
   const handleFileChange = (event) => {
-    setSelectedFile(event.target.files[0]);
+    const newFiles = Array.from(event.target.files);
+    setSelectedFiles((prevFiles) => prevFiles.concat(newFiles)); // Объединяем старые и новые файлы
   };
 
   const handleUpload = async () => {
-    if (!selectedFile) return;
-    
+    if (selectedFiles.length === 0) return;
+
     setUploading(true);
 
     const formData = new FormData();
-    formData.append('files', selectedFile);
+    selectedFiles.forEach((file) => {
+      formData.append('files', file); // Добавляем все файлы в formData
+    });
 
     try {
       await UploadProductImages(productId, formData);
-      alert('Изображение успешно загружено!');
+      alert('Изображения успешно загружены!');
     } catch (error) {
-      console.error('Ошибка при загрузке изображения:', error);
-      alert('Ошибка при загрузке изображения.');
+      console.error('Ошибка при загрузке изображений:', error);
+      alert('Ошибка при загрузке изображений.');
     } finally {
       setUploading(false);
-      setSelectedFile(null);
+      setSelectedFiles([]); // Очищаем выбранные файлы после успешной загрузки
       onClose(); // Закрываем Drawer после загрузки
     }
   };
@@ -41,11 +43,12 @@ const ImageUploadDrawer = ({ open, onClose, productId }) => {
     <Drawer anchor="right" open={open} onClose={onClose}>
       <Box sx={{ width: 400, padding: '16px' }}>
         <Typography variant="h6" gutterBottom>
-          Загрузить изображение
+          Загрузить изображения
         </Typography>
         <input
           type="file"
           accept="image/*"
+          multiple // Позволяем выбирать несколько файлов
           onChange={handleFileChange}
           style={{ marginBottom: '10px' }}
         />
@@ -53,9 +56,9 @@ const ImageUploadDrawer = ({ open, onClose, productId }) => {
           variant="contained"
           color="primary"
           onClick={handleUpload}
-          disabled={!selectedFile || uploading}
+          disabled={selectedFiles.length === 0 || uploading}
         >
-          {uploading ? 'Загрузка...' : 'Загрузить изображение'}
+          {uploading ? 'Загрузка...' : 'Загрузить изображения'}
         </Button>
       </Box>
     </Drawer>

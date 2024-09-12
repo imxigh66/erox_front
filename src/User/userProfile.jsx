@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, Grid, Paper, Tabs, Tab, Typography, Button, List, ListItem, ListItemText, Avatar, ListItemIcon } from '@mui/material';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import EditAccountDetails from './editAccountDetails';
@@ -10,6 +10,7 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import SecurityIcon from '@mui/icons-material/Security';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import './userProfile.css';
+import { getCurrentUser } from '../../Api/authApi';
 
 const customTheme = createTheme({
   palette: {
@@ -39,8 +40,22 @@ const customTheme = createTheme({
 
 const UserProfile = () => {
   const [value, setValue] = React.useState(0);
+  const [userName, setUserName] = useState('');
   
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await getCurrentUser(); // Предположим, что это API возвращает данные пользователя
+        if (response.data) {
+          setUserName(response.data.firstname || 'User'); // Извлекаем имя пользователя
+        }
+      } catch (error) {
+        console.error("Error fetching user data", error);
+      }
+    };
 
+    fetchUserData();
+  }, []);
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -54,9 +69,9 @@ const UserProfile = () => {
       <Box sx={{ display: 'flex', width: '100%' }} className="user-profile-container">
         {/* Sidebar */}
         <Box sx={{ width: '300px', bgcolor: 'background.paper', borderRight: '1px solid #ddd', padding: '20px' }} className="user-profile-nav">
-          <Avatar sx={{ width: 80, height: 80, marginBottom: 2 }}>V</Avatar>
+          <Avatar sx={{ width: 80, height: 80, marginBottom: 2 }}>{userName.charAt(0)}</Avatar> {/* Первая буква имени */}
           <Typography variant="h6" gutterBottom>
-            Bună, vlada
+            Bună, {userName} {/* Здесь отображается имя пользователя */}
           </Typography>
           <List component="nav">
             <ListItem 

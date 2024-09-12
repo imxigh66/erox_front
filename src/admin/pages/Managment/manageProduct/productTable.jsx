@@ -15,11 +15,11 @@ import {
   Grid,
   Typography
 } from '@mui/material';
-import { Edit, Delete, AddPhotoAlternate, AddCircle } from '@mui/icons-material'; // Импортируем иконку AddCircle для кнопки добавления размеров
+import { Edit, Delete, AddPhotoAlternate, AddCircle } from '@mui/icons-material';
 import ProductTablePagination from './productTablePagination';
 import { getProduct, updateProduct, deleteProduct } from '../../../../../Api/productApi';
 import ImageUploadDrawer from './ImageUpload';
-import SizeAddDrawer from './SizeAddDrawer'; // Импортируем компонент для добавления размеров
+import SizeAddDrawer from './SizeAddDrawer';
 
 const columns = [
   { id: 'productId', label: 'Product ID' },
@@ -32,7 +32,6 @@ const columns = [
   { id: 'season', label: 'Season' },
   { id: 'code', label: 'Code' },
   { id: 'images', label: 'Images' },
- 
 ];
 
 const ProductTable = ({ search }) => {
@@ -42,7 +41,7 @@ const ProductTable = ({ search }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [imageDrawerOpen, setImageDrawerOpen] = useState(false);
-  const [sizeDrawerOpen, setSizeDrawerOpen] = useState(false); // Добавляем состояние для открытия панели добавления размеров
+  const [sizeDrawerOpen, setSizeDrawerOpen] = useState(false);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -73,7 +72,7 @@ const ProductTable = ({ search }) => {
   const handleDelete = async (id) => {
     try {
       await deleteProduct(id);
-      setRows(rows.filter(row => row.productId !== id)); // Обновляем таблицу после удаления
+      setRows(rows.filter(row => row.productId !== id));
     } catch (error) {
       console.error('Failed to delete product:', error);
     }
@@ -81,17 +80,17 @@ const ProductTable = ({ search }) => {
 
   const handleUpdate = (product) => {
     setSelectedProduct(product);
-    setDrawerOpen(true); // Открываем панель для редактирования
+    setDrawerOpen(true);
   };
 
   const handleImageUploadOpen = (productId) => {
-    setSelectedProduct({ productId }); // Сохраняем выбранный продукт
-    setImageDrawerOpen(true); // Открываем панель для загрузки изображений
+    setSelectedProduct({ productId });
+    setImageDrawerOpen(true);
   };
 
   const handleSizeAddOpen = (productId) => {
-    setSelectedProduct({ productId }); // Сохраняем выбранный продукт
-    setSizeDrawerOpen(true); // Открываем панель для добавления размеров
+    setSelectedProduct({ productId });
+    setSizeDrawerOpen(true);
   };
 
   const handleDrawerClose = () => {
@@ -114,7 +113,6 @@ const ProductTable = ({ search }) => {
       await updateProduct(selectedProduct.productId, selectedProduct);
       setDrawerOpen(false);
       setSelectedProduct(null);
-      // Обновляем данные после успешного обновления
       const response = await getProduct();
       setRows(response.data);
     } catch (error) {
@@ -132,22 +130,11 @@ const ProductTable = ({ search }) => {
   return (
     <>
       <TableContainer component={Paper} sx={{ maxWidth: '100%', height: '100%', padding: '10px' }}>
-        <Table
-          aria-label="product table"
-          sx={{
-            fontSize: '1.5rem',
-            '& .MuiTableCell-root': {
-              padding: '16px',
-            },
-          }}
-        >
+        <Table aria-label="product table" sx={{ fontSize: '1.5rem', '& .MuiTableCell-root': { padding: '16px' } }}>
           <TableHead>
             <TableRow>
               {columns.map((column) => (
-                <TableCell
-                  key={column.id}
-                  sx={{ fontWeight: 'bold', fontSize: '1.3rem', padding: '16px' }}
-                >
+                <TableCell key={column.id} sx={{ fontWeight: 'bold', fontSize: '1.3rem', padding: '16px' }}>
                   {column.label}
                 </TableCell>
               ))}
@@ -210,42 +197,38 @@ const ProductTable = ({ search }) => {
           </Typography>
           {selectedProduct && (
             <Grid container spacing={2}>
-              <Grid item xs={12}>
-                <TextField
-                  label="Product Name"
-                  name="names"
-                  value={selectedProduct?.names?.[0]?.title || ''}
-                  onChange={(e) => {
-                    const updatedNames = selectedProduct?.names ? [...selectedProduct.names] : [];
-                    if (updatedNames.length > 0) {
-                      updatedNames[0].title = e.target.value;
-                    } else {
-                      updatedNames.push({ title: e.target.value });
-                    }
-                    handleFieldChange({ target: { name: 'names', value: updatedNames } });
-                  }}
-                  fullWidth
-                  variant="outlined"
-                />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField
-                  label="Description"
-                  name="descriptions"
-                  value={selectedProduct?.descriptions?.[0]?.title || ''}
-                  onChange={(e) => {
-                    const updatedDescriptions = selectedProduct?.descriptions ? [...selectedProduct.descriptions] : [];
-                    if (updatedDescriptions.length > 0) {
-                      updatedDescriptions[0].title = e.target.value;
-                    } else {
-                      updatedDescriptions.push({ title: e.target.value });
-                    }
-                    handleFieldChange({ target: { name: 'descriptions', value: updatedDescriptions } });
-                  }}
-                  fullWidth
-                  variant="outlined"
-                />
-              </Grid>
+              {[0, 1, 2, 3].map((langIdx) => (
+                <Grid item xs={12} key={`name-${langIdx}`}>
+                  <TextField
+                    label={`Product Name (Language ${langIdx + 1})`}
+                    name={`names_${langIdx}`}
+                    value={selectedProduct?.names?.[langIdx]?.title || ''}
+                    onChange={(e) => {
+                      const updatedNames = selectedProduct?.names ? [...selectedProduct.names] : [];
+                      updatedNames[langIdx] = { ...updatedNames[langIdx], title: e.target.value };
+                      handleFieldChange({ target: { name: 'names', value: updatedNames } });
+                    }}
+                    fullWidth
+                    variant="outlined"
+                  />
+                </Grid>
+              ))}
+              {[0, 1, 2, 3].map((langIdx) => (
+                <Grid item xs={12} key={`description-${langIdx}`}>
+                  <TextField
+                    label={`Description (Language ${langIdx + 1})`}
+                    name={`descriptions_${langIdx}`}
+                    value={selectedProduct?.descriptions?.[langIdx]?.title || ''}
+                    onChange={(e) => {
+                      const updatedDescriptions = selectedProduct?.descriptions ? [...selectedProduct.descriptions] : [];
+                      updatedDescriptions[langIdx] = { ...updatedDescriptions[langIdx], title: e.target.value };
+                      handleFieldChange({ target: { name: 'descriptions', value: updatedDescriptions } });
+                    }}
+                    fullWidth
+                    variant="outlined"
+                  />
+                </Grid>
+              ))}
               <Grid item xs={12}>
                 <TextField
                   label="Price"
@@ -268,24 +251,6 @@ const ProductTable = ({ search }) => {
               </Grid>
               <Grid item xs={12}>
                 <TextField
-                  label="Category"
-                  name="category"
-                  value={selectedProduct?.category?.names?.[0]?.title || ''}
-                  onChange={(e) => {
-                    const updatedCategory = { ...selectedProduct.category };
-                    if (!updatedCategory.names) {
-                      updatedCategory.names = [];
-                    }
-                    updatedCategory.names[0] = { ...updatedCategory.names[0], title: e.target.value };
-                    handleFieldChange({ target: { name: 'category', value: updatedCategory } });
-                  }}
-                  fullWidth
-                  variant="outlined"
-                />
-              </Grid>
-              
-              <Grid item xs={12}>
-                <TextField
                   label="Season"
                   name="season"
                   value={selectedProduct.season}
@@ -304,7 +269,12 @@ const ProductTable = ({ search }) => {
                   variant="outlined"
                 />
               </Grid>
-              
+              {/* Кнопка "Обновить" */}
+              <Grid item xs={12}>
+                <Button variant="contained" color="primary" onClick={handleUpdateSubmit}>
+                  Обновить
+                </Button>
+              </Grid>
             </Grid>
           )}
         </Box>
