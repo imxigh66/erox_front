@@ -82,19 +82,7 @@ const EditAccountDetails = () => {
             className="custom-input"
           />
         </Grid>
-        <Grid item xs={12}>
-          <TextField
-            label="Nume de afișat"
-            name="displayName"
-            value={userData.displayName || 'vlada'}
-            fullWidth
-            InputProps={{
-              readOnly: true,
-            }}
-            variant="outlined"
-            className="custom-input"
-          />
-        </Grid>
+        
         <Grid item xs={12}>
           <TextField
             label="Adresă email"

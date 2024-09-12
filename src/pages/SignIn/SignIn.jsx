@@ -3,6 +3,7 @@ import { loginUser, getRoleByUser, registerUser } from '../../../Api/authApi';
 import Cookies from 'js-cookie';
 import { useNavigate } from 'react-router-dom'; // For navigation
 import './SignIn.css';
+import { useTranslation } from 'react-i18next';
 
 const SignIn = () => {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -17,6 +18,7 @@ const SignIn = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const navigate = useNavigate(); // Initialize useNavigate
+  const { t } = useTranslation();
 
   const toggleForm = () => {
     setShowText(false);
@@ -52,7 +54,7 @@ const SignIn = () => {
         navigate('/account');
       }
     } catch (err) {
-      setError('Login failed. Please check your credentials.');
+      setError(t('errorLogin'));
       console.error(err);
     } finally {
       setLoading(false);
@@ -77,11 +79,10 @@ const SignIn = () => {
 
     try {
       await registerUser(userData);
-      // После успешной регистрации перенаправляем на страницу входа
       setIsSignUp(false);
-      setError('Registration successful. Please log in.');
+      setError(t('registrationSuccess'));
     } catch (err) {
-      setError('Registration failed. Please check your details.');
+      setError(t('errorRegistration'));
       console.error(err);
     } finally {
       setLoading(false);
@@ -92,23 +93,23 @@ const SignIn = () => {
     <div className={`login-container ${isSignUp ? 'sign-up-mode' : ''} ${showText ? 'show-text' : ''}`}>
       <div className="login-box">
         <div className="login-left">
-          <h2 className="welcome-title">WELCOME BACK!</h2>
+          <h2 className="welcome-title">{t('welcomeTitle')}</h2>
           <p className="welcome-text">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Deleniti?
+            {t('welcomeText')}
           </p>
         </div>
 
         <div className="login-right">
           {!isSignUp ? (
             <div className="form-container">
-              <h2 className="form-title">Login</h2>
+              <h2 className="form-title">{t('loginTitle')}</h2>
               {error && <p className="error-message">{error}</p>}
               <form className="login-form" onSubmit={handleLogin}>
                 <div className="input-group">
                   <i className="fas fa-envelope"></i>
                   <input
                     type="email"
-                    placeholder="Email"
+                    placeholder={t('emailPlaceholder')}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -118,30 +119,30 @@ const SignIn = () => {
                   <i className="fas fa-lock"></i>
                   <input
                     type="password"
-                    placeholder="Password"
+                    placeholder={t('passwordPlaceholder')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                   />
                 </div>
                 <button type="submit" className="login-btn" disabled={loading}>
-                  {loading ? 'Logging in...' : 'Login'}
+                  {loading ? 'Logging in...' : t('loginButton')}
                 </button>
                 <p className="toggle-text">
-                  Don't have an account? <span onClick={toggleForm} className="toggle-link">Sign Up</span>
+                  {t('signupText')} <span onClick={toggleForm} className="toggle-link">{t('signupLink')}</span>
                 </p>
               </form>
             </div>
           ) : (
             <div className="form-container">
-              <h2 className="form-title">Sign Up</h2>
+              <h2 className="form-title">{t('signupTitle')}</h2>
               {error && <p className="error-message">{error}</p>}
               <form className="signup-form" onSubmit={handleSignUp}>
                 <div className="input-group">
                   <i className="fas fa-user"></i>
                   <input
                     type="text"
-                    placeholder="First Name"
+                    placeholder={t('firstNamePlaceholder')}
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     required
@@ -151,7 +152,7 @@ const SignIn = () => {
                   <i className="fas fa-user"></i>
                   <input
                     type="text"
-                    placeholder="Last Name"
+                    placeholder={t('lastNamePlaceholder')}
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     required
@@ -161,7 +162,7 @@ const SignIn = () => {
                   <i className="fas fa-calendar"></i>
                   <input
                     type="date"
-                    placeholder="Date of Birth"
+                    placeholder={t('dobPlaceholder')}
                     value={dateOfBirth}
                     onChange={(e) => setDateOfBirth(e.target.value)}
                     required
@@ -171,7 +172,7 @@ const SignIn = () => {
                   <i className="fas fa-phone"></i>
                   <input
                     type="tel"
-                    placeholder="Phone"
+                    placeholder={t('phonePlaceholder')}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required
@@ -181,7 +182,7 @@ const SignIn = () => {
                   <i className="fas fa-map-marker-alt"></i>
                   <input
                     type="text"
-                    placeholder="Current City"
+                    placeholder={t('cityPlaceholder')}
                     value={currentCity}
                     onChange={(e) => setCurrentCity(e.target.value)}
                     required
@@ -191,7 +192,7 @@ const SignIn = () => {
                   <i className="fas fa-envelope"></i>
                   <input
                     type="email"
-                    placeholder="Email"
+                    placeholder={t('emailPlaceholder')}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -201,17 +202,17 @@ const SignIn = () => {
                   <i className="fas fa-lock"></i>
                   <input
                     type="password"
-                    placeholder="Password"
+                    placeholder={t('passwordPlaceholder')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                   />
                 </div>
                 <button type="submit" className="login-btn" disabled={loading}>
-                  {loading ? 'Signing up...' : 'Sign Up'}
+                  {loading ? 'Signing up...' : t('signupButton')}
                 </button>
                 <p className="toggle-text">
-                  Already have an account? <span onClick={toggleForm} className="toggle-link">Login</span>
+                 {t('loginText')}<span onClick={toggleForm} className="toggle-link">{t('loginLink')}</span>
                 </p>
               </form>
             </div>

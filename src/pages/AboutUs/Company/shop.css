@@ -2,10 +2,11 @@
 .shop-container {
     padding: 20px;
     max-width: 1500px;
-    margin: -1000px auto 0; /* Отрицательный верхний отступ */
+    /* Отрицательный верхний отступ */
     text-align: center;
     background-color: #f9f9f9;
     border-radius: 8px;
+    margin-left:180px;
     
 }
 

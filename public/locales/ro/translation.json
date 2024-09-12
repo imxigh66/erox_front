@@ -1,0 +1,83 @@
+{
+    "search": "Căutare…",
+    "account": "Cont",
+    "signIn": "Autentificare",
+    "savedItems": "Articole salvate",
+    "home": "Acasă",
+
+    "women": "Femei",
+  "men": "Bărbați",
+  "aboutUs": "Despre noi",
+  "giftCard": "Card cadou",
+  "springSummer": "PRIMĂVARA-VARA",
+  "fallWinter": "TOAMNA-IARNA",
+  "pantofi": "Pantofi",
+  "stiletto": "Tocuri",
+  "adidasi": "Adidași",
+  "loaferi": "Mocasini",
+  "sandale": "Sandale",
+  "slapi": "Șlapi",
+  "cizme": "Cizme",
+  "botine": "Botine",
+
+  "title_key":"Pășiți în eleganța moldovenească",
+  "text_key":"Din inima Moldovei, vă aducem pantofi din piele care reflectă frumusețea meșteșugului atemporal. Mersul dvs. va fi confortabil și încrezător, știind că încălțămintea dvs. este construită să dureze.",
+  "shop_now":"Cumpără acum",
+  "tradision_title":"Moda masculină modernă este o combinație de curaj și rafinament.",
+    "tradision_text":"Colecția Erox este creată pentru cei care apreciază stilul, confortul și durabilitatea. Fiecare element al încălțămintei este proiectat în conformitate cu tendințele actuale, păstrând totodată fidelitatea față de standardele clasice de calitate. Fii sigur la fiecare pas, alegând produse care reflectă personalitatea ta și respectul pentru tradiții.",
+    "tradition_footer":"Încălțămintea Erox — alegerea bărbaților adevărați.",
+    "discover":"Descoperă colecția Toamnă-Iarnă 2024-2025",
+    "discover_text":"Descoperă noua noastră colecție de pantofi din piele, unde stilul se întâlnește cu confortul de neegalat. Fiecare pereche este creată cu accent pe durabilitate și eleganță, pentru a sublinia ținuta ta în orice sezon. Siluetele moderne cu elemente clasice fac din această colecție alegerea perfectă pentru cei care apreciază rafinamentul și calitatea în fiecare detaliu.",
+    "w_fashion": "Modă pentru femei",
+"m_fashion": "Modă pentru bărbați",
+"d_collection": "Descoperă colecția",
+
+
+    "Companie": "Companie",
+    "DespreNoi": "Despre Noi",
+    "Magazine": "Magazine",
+    "Asistență": "Asistență",
+    "Livrare": "Livrare",
+    "Retur": "Retur",
+    "Contact": "Contact",
+    "Follow Us": "Urmărește-ne",
+    "Luni-Simbata": "Luni-Sâmbătă",
+    "Duminica": "Duminică",
+  
+  
+    "AboutUsTitle": "Hai să ne cunoaștem",
+"AboutUsText":"Magazinul tău de emoții și încălțăminte.",
+
+"aboutCompany": {
+    "paragraph1": "Povestea casei noastre, Erox, începe în 1989, iar în cei 31 de ani de activitate de succes, am reușit să parcurgem un drum creativ bogat și să devenim un etalon în moda masculină și feminină. Casa Erox joacă un rol esențial în producția locală datorită evoluției sale continue și respectului față de moștenire.",
+    "paragraph2": "Prin intermediul execuției tradiționale și a inovațiilor, combinația necesară pentru o producție de înaltă calitate, am reușit să creăm propriul nostru stil inconfundabil. Măiestria înaltă a meșteșugului lucrului manual al specialiștilor noștri talentați se reflectă în fiecare detaliu.",
+    "paragraph3": "Casa Erox prezintă linii de încălțăminte pentru bărbați și femei, disponibile pe tot teritoriul Republicii Moldova. Încălțămintea Erox este destinată celor care apreciază luxul exclusiv al pielii naturale de înaltă calitate, eleganța și confortul.",
+    "paragraph4": "Fiecare creație a noastră este inspirată de bărbatul puternic, masculin și modern, care duce o viață dinamică, precum și de femeia încrezătoare și stilată, care apreciază calitatea și rafinamentul. Colecțiile noastre cu croieli elegante și tonuri discrete permit păstrarea stilului și încrederii în orice circumstanțe.",
+    "paragraph5": "Bărbatul în încălțăminte Erox este un bărbat cu un stil și gust rafinat, care preferă pielea naturală de înaltă calitate. El este dinamic și are nevoie de încălțăminte rezistentă, care să reziste la provocările unei zile de muncă lungi. Garderoba sa este completată de o colecție de design, creată de directorul creativ al casei Erox. Bărbatul în încălțăminte Erox este polivalent și va rămâne mereu irezistibil, chiar și la un eveniment oficial.",
+    "paragraph6": "Femeia în încălțăminte Erox este întruchiparea eleganței și rafinamentului. Ea apreciază calitatea superioară și confortul, alegând încălțăminte care se potrivește perfect cu stilul său de viață activ. Femeia în încălțăminte Erox emană încredere și stil în orice situație, fie că este vorba de o întâlnire de afaceri, o plimbare prin oraș sau un eveniment festiv.",
+    "paragraph7": "Istoria bogată, inspirația continuă și execuția estetică superioară permit casei Erox să rămână un erou național în lumea modei."
+  },
+
+
+  "welcomeTitle": "BINE AȚI REVENIT!",
+    "welcomeText": "Conectați-vă la contul dvs. pentru a accesa ofertele noastre exclusive, pentru a urmări comenzile și pentru a salva articolele preferate.",
+    "loginTitle": "Autentificare",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Parolă",
+    "loginButton": "Autentificare",
+    "signupText": "Nu aveți un cont?",
+    "signupLink": "Înregistrați-vă",
+    "signupTitle": "Înregistrare",
+    "firstNamePlaceholder": "Prenume",
+    "lastNamePlaceholder": "Nume de familie",
+    "dobPlaceholder": "Data nașterii",
+    "phonePlaceholder": "Telefon",
+    "cityPlaceholder": "Orașul curent",
+    "signupButton": "Înregistrare",
+    "loginText": "Aveți deja un cont?",
+    "loginLink": "Autentificare",
+    "errorLogin": "Autentificarea a eșuat. Vă rugăm să verificați datele.",
+    "errorRegistration": "Înregistrarea a eșuat. Vă rugăm să verificați detaliile.",
+    "registrationSuccess": "Înregistrare reușită. Vă rugăm să vă autentificați."
+    
+}

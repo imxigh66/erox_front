@@ -1,0 +1,83 @@
+{
+    
+    "women": "Women",
+    "men": "Men",
+    "aboutUs": "About Us",
+    "giftCard": "Gift Card",
+    "springSummer": "SPRING-SUMMER",
+    "fallWinter": "FALL-WINTER",
+    "pantofi": "Shoes",
+    "stiletto": "Stiletto",
+    "adidasi": "Sneakers",
+    "loaferi": "Loafers",
+    "sandale": "Sandals",
+    "slapi": "Flip-flops",
+    "cizme": "Boots",
+    "botine": "Ankle boots",
+
+    "search": "Search…",
+    "account": "Account",
+    "signIn": "Sign In",
+    "savedItems": "Saved Items",
+    "home": "Home",
+
+    "title_key":"Step into Moldovan Elegance",
+    "text_key":"From the heart of Moldova, we bring you leather shoes that reflect the beauty of timeless craftsmanship. Walk in comfort and confidence, knowing your footwear is built to last.",
+    "shop_now":"Shop Now",
+    "tradision_title":"Modern men's fashion is a blend of boldness and refinement.",
+    "tradision_text":"The Erox collection is designed for those who value style, comfort, and durability. Every piece of footwear is crafted with modern trends in mind while staying true to classic quality standards. Be confident in every step, choosing products that reflect your individuality and respect for tradition.",
+    "tradition_footer":"Erox shoes — the choice of real men.",
+
+    "discover":"Discover the Autumn-Winter 2024-2025 Collection",
+    "discover_text":"Discover our new leather footwear collection, where style meets unmatched comfort. Each pair is crafted with an emphasis on durability and elegance, to enhance your look throughout the year. Modern silhouettes with classic elements make this collection the perfect choice for those who value sophistication and quality in every detail.",
+    "w_fashion":"Women's Fashion",
+    "m_fashion":"Men's Fashion",
+    "d_collection":"Discover the collection",
+
+    "Companie": "Company",
+  "DespreNoi": "About Us",
+  "Magazine": "Stores",
+  "Asistență": "Support",
+  "Livrare": "Delivery",
+  "Retur": "Return",
+  "Contact": "Contact",
+  "FollowUs": "Follow Us",
+  "Luni-Simbata": "Monday-Saturday",
+  "Duminica": "Sunday",
+
+  "AboutUsTitle": "Let's get to know each other",
+"AboutUsText": " Your store of emotions and footwear.",
+
+"aboutCompany": {
+    "paragraph1": "The story of our house, Erox, begins in 1989, and over 31 years of successful activity, we have traveled a rich creative path and become a standard in men's and women's fashion. The Erox house plays an essential role in local production due to its continuous evolution and respect for heritage.",
+    "paragraph2": "Through traditional execution and innovations, the necessary combination for high-quality production, we have managed to create our own unmistakable style. The high craftsmanship of our talented specialists' manual labor is reflected in every detail.",
+    "paragraph3": "The Erox house presents lines of footwear for men and women, available throughout the Republic of Moldova. Erox footwear is designed for those who appreciate the exclusive luxury of high-quality natural leather, elegance, and comfort.",
+    "paragraph4": "Each of our creations is inspired by the strong, masculine, and modern man who leads a dynamic life, as well as by the confident and stylish woman who appreciates quality and refinement. Our collections, with elegant cuts and discreet tones, allow for the preservation of style and confidence in any circumstance.",
+    "paragraph5": "The man in Erox shoes is a man of refined style and taste, who prefers high-quality natural leather. He is dynamic and needs durable footwear that can withstand the challenges of a long workday. His wardrobe is complemented by a design collection created by the creative director of the Erox house. The man in Erox shoes is versatile and will always remain irresistible, even at an official event.",
+    "paragraph6": "The woman in Erox shoes is the embodiment of elegance and refinement. She values superior quality and comfort, choosing footwear that perfectly matches her active lifestyle. The woman in Erox shoes exudes confidence and style in any situation, whether it is a business meeting, a walk in the city, or a festive event.",
+    "paragraph7": "The rich history, continuous inspiration, and superior aesthetic execution allow the Erox house to remain a national hero in the world of fashion."
+  },
+
+
+  "welcomeTitle": "WELCOME BACK!",
+  "welcomeText": "Sign in to your account to access our exclusive offers, track orders, and save your favorite items.",
+  "loginTitle": "Login",
+  "emailPlaceholder": "Email",
+  "passwordPlaceholder": "Password",
+  "loginButton": "Login",
+  "signupText": "Don't have an account?",
+  "signupLink": "Sign Up",
+  "signupTitle": "Sign Up",
+  "firstNamePlaceholder": "First Name",
+  "lastNamePlaceholder": "Last Name",
+  "dobPlaceholder": "Date of Birth",
+  "phonePlaceholder": "Phone",
+  "cityPlaceholder": "Current City",
+  "signupButton": "Sign Up",
+  "loginText": "Already have an account?",
+  "loginLink": "Login",
+  "errorLogin": "Login failed. Please check your credentials.",
+  "errorRegistration": "Registration failed. Please check your details.",
+  "registrationSuccess": "Registration successful. Please log in."
+
+  }

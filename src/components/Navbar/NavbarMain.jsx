@@ -10,6 +10,7 @@ import LanguageIcon from '@mui/icons-material/Language';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Flag from 'react-world-flags';
 import { getCurrentUser } from '../../../Api/authApi'; 
+import { useTranslation } from 'react-i18next'; // Добавляем useTranslation
 import './Navbar.css';
 
 const Search = styled('div')(({ theme, expanded }) => ({
@@ -48,16 +49,17 @@ const NavbarMain = ({ onCartClick }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
   const [searchExpanded, setSearchExpanded] = useState(false);
+  const { t, i18n } = useTranslation(); // Используем хук для работы с переводами
   const navigate = useNavigate();
   const location = useLocation();
 
   const isHomeOrSignIn = location.pathname === '/' || location.pathname === '/signin';
 
   const languages = [
-    { code: 'EN', name: 'English', flag: 'GB' },
-    { code: 'IT', name: 'Italian', flag: 'IT' },
-    { code: 'RU', name: 'Russian', flag: 'RU' },
-    { code: 'RO', name: 'Romanian', flag: 'RO' }
+    { code: 'en', name: 'English', flag: 'GB' },
+    { code: 'it', name: 'Italian', flag: 'IT' },
+    { code: 'ru', name: 'Russian', flag: 'RU' },
+    { code: 'ro', name: 'Romanian', flag: 'RO' }
   ];
 
   useEffect(() => {
@@ -89,6 +91,12 @@ const NavbarMain = ({ onCartClick }) => {
   const handleLanguageClose = () => {
     setAnchorEl(null);
   };
+  const handleLanguageChange = (languageCode) => {
+    console.log(`Changing language to: ${languageCode}`); // Убедитесь, что выводите нужный язык
+    i18n.changeLanguage(languageCode); // Меняем язык
+    setAnchorEl(null); // Закрываем меню
+  };
+  
 
   const toggleSearchExpand = () => {
     setSearchExpanded((prev) => !prev);
@@ -96,67 +104,68 @@ const NavbarMain = ({ onCartClick }) => {
 
   return (
     <AppBar position="fixed" className="navbar-dark" elevation={0} style={{ zIndex: 1000 }}>
+      <Toolbar className="navbar-container">
+        <div className="left-section">
+          <LanguageIcon className="language-icon" onClick={handleLanguageClick} />
+          <Menu
+            anchorEl={anchorEl}
+            open={Boolean(anchorEl)}
+            onClose={handleLanguageClose}
+          >
+            {languages.map((language) => (
+              <MenuItem 
+                key={language.code} 
+                onClick={() => handleLanguageChange(language.code)} // Изменение языка при нажатии
+              >
+                <Flag code={language.flag} height="16" /> {language.name}
+              </MenuItem>
+            ))}
+          </Menu>
+       
 
-<Toolbar className="navbar-container">
-  <div className="left-section">
-    <LanguageIcon className="language-icon" onClick={handleLanguageClick} />
-    <Menu
-      anchorEl={anchorEl}
-      open={Boolean(anchorEl)}
-      onClose={handleLanguageClose}
-    >
-      {languages.map((language) => (
-        <MenuItem key={language.code} onClick={handleLanguageClose}>
-          <Flag code={language.flag} height="16" /> {language.name}
-        </MenuItem>
-      ))}
-    </Menu>
+          <Search expanded={searchExpanded} onClick={toggleSearchExpand}>
+            <SearchIconWrapper className="search-icon">
+              <SearchIcon />
+            </SearchIconWrapper>
+            {searchExpanded && (
+              <StyledInputBase
+                className="styled-input-base"
+                placeholder={t('search')} // Используем перевод для поиска
+                inputProps={{ 'aria-label': 'search' }}
+              />
+            )}
+          </Search>
+        </div>
 
-    <Search expanded={searchExpanded} onClick={toggleSearchExpand}>
-      <SearchIconWrapper className="search-icon">
-        <SearchIcon />
-      </SearchIconWrapper>
-      {searchExpanded && (
-        <StyledInputBase
-          className="styled-input-base"
-          placeholder="Search…"
-          inputProps={{ 'aria-label': 'search' }}
-        />
-      )}
-    </Search>
-  </div>
+        <MuiLink 
+          component={Link} 
+          to="/" 
+          className="navbar-title"
+          style={{ 
+            fontFamily: '"Playfair Display", serif', 
+            fontSize: '25px', 
+            color: 'white', 
+            textDecoration: 'none', 
+            textTransform: 'uppercase',
+            textAlign: 'center',
+            flexGrow: 1,
+          }}
+        >
+          Erox
+        </MuiLink>
 
-  <MuiLink 
-    component={Link} 
-    to="/" 
-    className="navbar-title"
-    style={{ 
-      fontFamily: '"Playfair Display", serif', 
-      fontSize: '25px', 
-      color: 'white', 
-      textDecoration: 'none', 
-      textTransform: 'uppercase',
-      textAlign: 'center',
-      flexGrow: 1, // Центрирование и фиксация на месте
-      
-    }}
-  >
-    Erox
-  </MuiLink>
-
-  <div className="right-section">
-    <MuiLink href="#" color="inherit" underline="none" onClick={handleSignInOrAccountClick}>
-      <PersonIcon />
-    </MuiLink>
-    <MuiLink component={Link} to="/saved-items" color="inherit" underline="none">
-      <FavoriteIcon />
-    </MuiLink>
-    <IconButton edge="end" color="inherit" onClick={onCartClick}>
-      <ShoppingCartIcon />
-    </IconButton>
-  </div>
-</Toolbar>
-
+        <div className="right-section">
+          <MuiLink href="#" color="inherit" underline="none" onClick={handleSignInOrAccountClick}>
+            <PersonIcon />
+          </MuiLink>
+          <MuiLink component={Link} to="/saved-items" color="inherit" underline="none">
+            <FavoriteIcon />
+          </MuiLink>
+          <IconButton edge="end" color="inherit" onClick={onCartClick}>
+            <ShoppingCartIcon />
+          </IconButton>
+        </div>
+      </Toolbar>
     </AppBar>
   );
 };

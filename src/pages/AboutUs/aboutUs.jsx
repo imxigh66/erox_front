@@ -8,8 +8,13 @@ import { Container, Box, Typography, Button } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Link } from 'react-router-dom';
 import './aboutus.css';
-
+import { useTranslation } from 'react-i18next';
 const AboutUs = () => {
+  const { t } = useTranslation();
+
+  const AboutUsTitle_="AboutUsTitle";
+  const AboutUsText_="AboutUsText";
+  const DespreNoi_="DespreNoi";
   return (
     <div className="about-us">
       {/* Верхняя секция с заголовком */}
@@ -18,10 +23,10 @@ const AboutUs = () => {
 
         <div className="hero-text">
           <Typography variant="h2" className="hero-title">
-            Hai să ne cunoaștem
+            {t(AboutUsTitle_)}
           </Typography>
           <Typography variant="body1" className="hero-subtitle">
-            Magazinul tău de emoții și încălțăminte.
+            {t(AboutUsText_)}
           </Typography>
         </div>
       </div>
@@ -32,7 +37,7 @@ const AboutUs = () => {
       <Container maxWidth={false} disableGutters>
         <Box className="about-us-content">
           <div id="despre-noi">
-            <Typography variant="h4">Despre Noi</Typography>
+            <Typography variant="h4">{t(DespreNoi_)}</Typography>
             <DespreNoi />
           </div>
 

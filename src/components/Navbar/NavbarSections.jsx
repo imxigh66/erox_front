@@ -1,30 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { Box } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next'; // Импортируем хук для переводов
 import './Navbar.css';
 import MenShose from '../ContentHome/image/men.jpg';
 import WShose from '../ContentHome/image/adidasi.jpg';
 
 const NavbarSections = () => {
+  const { t } = useTranslation(); // Используем хук для работы с переводами
   const [visible, setVisible] = useState(false);
   const [showWomenCategories, setShowWomenCategories] = useState(false);
   const [showMenCategories, setShowMenCategories] = useState(false);
   const navigate = useNavigate();
 
-  // Женские категории по сезонам
+  // Категории
   const womenSpringSummerCategories = [
-    "Pantofi", "Stiletto", "Adidași", "Loaferi", "Sandale", "Șlapi"
+    t("pantofi"), t("stiletto"), t("adidasi"), t("loaferi"), t("sandale"), t("slapi")
   ];
   const womenFallWinterCategories = [
-    "Cizme", "Botine"
+    t("cizme"), t("botine")
   ];
 
-  // Мужские категории по сезонам
   const menSpringSummerCategories = [
-    "Pantofi", "Stiletto", "Adidași", "Loaferi", "Sandale", "Șlapi"
+    t("pantofi"), t("stiletto"), t("adidasi"), t("loaferi"), t("sandale"), t("slapi")
   ];
   const menFallWinterCategories = [
-    "Cizme", "Botine"
+    t("cizme"), t("botine")
   ];
 
   const handleCategoryClick = (category) => {
@@ -61,17 +62,17 @@ const NavbarSections = () => {
     <Box className={`navbar-sections ${visible ? 'visible' : ''}`} style={{ zIndex: 900 }}>
       <div className="navbar-container">
         <div className="dropdown">
-          <button className="dropdown-button" onClick={toggleWomenCategories}>Femei</button>
+          <button className="dropdown-button" onClick={toggleWomenCategories}>{t("women")}</button>
         </div>
         <div className="dropdown">
-          <button className="dropdown-button" onClick={toggleMenCategories}>Barbati</button>
+          <button className="dropdown-button" onClick={toggleMenCategories}>{t("men")}</button>
         </div>
         <div className="dropdown">
           <Link to="/about-us" className="dropdown-button" style={{ textDecoration: 'none' }}>
-            About Us
+            {t("aboutUs")}
           </Link>
           <Link to="/gift-card" className="dropdown-button" style={{ textDecoration: 'none' }}>
-            Gift Card
+            {t("giftCard")}
           </Link>
         </div>
       </div>
@@ -81,7 +82,7 @@ const NavbarSections = () => {
         <Box className="dropdown-box">
           <Box className="categories-with-image">
             <div className="category-list">
-              <span className="category-title">PRIMAVARA-VARA</span>
+              <span className="category-title">{t("springSummer")}</span>
               <ul>
                 {womenSpringSummerCategories.map((item) => (
                   <li key={item}>
@@ -92,7 +93,7 @@ const NavbarSections = () => {
             </div>
 
             <div className="category-list">
-              <span className="category-title">TOAMNA-IARNA</span>
+              <span className="category-title">{t("fallWinter")}</span>
               <ul>
                 {womenFallWinterCategories.map((item) => (
                   <li key={item}>
@@ -112,7 +113,7 @@ const NavbarSections = () => {
         <Box className="dropdown-box">
           <Box className="categories-with-image">
             <div className="category-list">
-              <span className="category-title">PRIMAVARA-VARA</span>
+              <span className="category-title">{t("springSummer")}</span>
               <ul>
                 {menSpringSummerCategories.map((item) => (
                   <li key={item}>
@@ -123,7 +124,7 @@ const NavbarSections = () => {
             </div>
 
             <div className="category-list">
-              <span className="category-title">TOAMNA-IARNA</span>
+              <span className="category-title">{t("fallWinter")}</span>
               <ul>
                 {menFallWinterCategories.map((item) => (
                   <li key={item}>

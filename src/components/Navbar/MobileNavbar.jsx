@@ -8,7 +8,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import LanguageIcon from '@mui/icons-material/Language';
 import { Link, useNavigate } from 'react-router-dom';
 import Flag from 'react-world-flags';
-
+import { useTranslation } from 'react-i18next'; 
 import './MobileNavbar.css';
 
 const MobileNavbar = ({ onCartClick }) => {
@@ -17,14 +17,14 @@ const MobileNavbar = ({ onCartClick }) => {
   const [showMenCategories, setShowMenCategories] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation(); 
 
   const languages = [
-    { code: 'EN', name: 'English', flag: 'GB' },
-    { code: 'IT', name: 'Italian', flag: 'IT' },
-    { code: 'RU', name: 'Russian', flag: 'RU' },
-    { code: 'RO', name: 'Romanian', flag: 'RO' },
+    { code: 'en', name: 'English', flag: 'GB' },
+    { code: 'it', name: 'Italian', flag: 'IT' },
+    { code: 'ru', name: 'Russian', flag: 'RU' },
+    { code: 'ro', name: 'Romanian', flag: 'RO' }
   ];
-
   const toggleDrawer = (open) => () => {
     setDrawerOpen(open);
     if (!open) {
@@ -64,6 +64,12 @@ const MobileNavbar = ({ onCartClick }) => {
     navigate('/signin');
   };
 
+  const handleLanguageChange = (languageCode) => {
+   
+    i18n.changeLanguage(languageCode); // Меняем язык
+    setAnchorEl(null); // Закрываем меню
+  };
+  
   const categoriesList = (anchor) => (
     <Box
       sx={{ width: anchor === 'top' || anchor === 'bottom' ? 'auto' : 250 }}
@@ -75,7 +81,7 @@ const MobileNavbar = ({ onCartClick }) => {
         {/* Кнопка Femei с иконкой стрелки */}
         <ListItem button onClick={toggleWomenCategories}>
           <ListItemText 
-            primary="Femei" 
+            primary={t("women" )}
             style={{ 
               fontFamily: 'Georgia, serif', 
               color: 'white', 
@@ -87,8 +93,7 @@ const MobileNavbar = ({ onCartClick }) => {
         </ListItem>
         {showWomenCategories && (
           <Box>
-            {["Pantofi eleganti", "Pantofi casual", "Ghete", "Botine", "Cizme", 
-            "Pantofi sport", "Sandale cu toc", "Sandale", "Saboti", "Balerini"].map((item) => (
+            {[t("pantofi"), t("stiletto"), t("adidasi"), t("loaferi"), t("sandale"), t("slapi"),("cizme"), t("botine")].map((item) => (
               <ListItem button key={item} onClick={() => handleCategoryClick(item)}>
                 <ListItemText 
                   primary={item} 
@@ -107,7 +112,7 @@ const MobileNavbar = ({ onCartClick }) => {
         {/* Кнопка Barbati с иконкой стрелки */}
         <ListItem button onClick={toggleMenCategories}>
           <ListItemText 
-            primary="Barbati" 
+            primary={t("men" )}
             style={{ 
               fontFamily: 'Georgia, serif', 
               color: 'white', 
@@ -119,8 +124,7 @@ const MobileNavbar = ({ onCartClick }) => {
         </ListItem>
         {showMenCategories && (
           <Box>
-            {["Pantofi eleganti", "Pantofi casual", "Ghete", "Botine", "Cizme", 
-            "Pantofi sport", "Sandale cu toc", "Sandale", "Saboti", "Balerini"].map((item) => (
+            {[t("pantofi"), t("stiletto"), t("adidasi"), t("loaferi"), t("sandale"), t("slapi"),("cizme"), t("botine")].map((item) => (
               <ListItem button key={item} onClick={() => handleCategoryClick(item)}>
                 <ListItemText 
                   primary={item} 
@@ -139,7 +143,7 @@ const MobileNavbar = ({ onCartClick }) => {
         {/* Кнопка About Us */}
         <ListItem button component={Link} to="/about-us">
           <ListItemText 
-            primary="About Us" 
+            primary={t("aboutUs")}
             style={{ 
               fontFamily: '"Georgia", serif', 
               color: 'white', 
@@ -150,7 +154,7 @@ const MobileNavbar = ({ onCartClick }) => {
         </ListItem>
         <ListItem button component={Link} to="/about-us">
           <ListItemText 
-            primary="Gift card" 
+            primary={t("giftCard")}
             style={{ 
               fontFamily: '"Georgia", serif', 
               color: 'white', 
@@ -189,19 +193,22 @@ const MobileNavbar = ({ onCartClick }) => {
           >
             Erox
           </MuiLink>
-          <div className="navbar-links-icons">
-            <LanguageIcon className="language-icon" onClick={handleLanguageClick} />
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleLanguageClose}
-            >
-              {languages.map((language) => (
-                <MenuItem key={language.code} onClick={handleLanguageClose}>
-                  <Flag code={language.flag} height="16" /> {language.name}
-                </MenuItem>
-              ))}
-            </Menu>
+          <div className="left-section">
+          <LanguageIcon className="language-icon" onClick={handleLanguageClick} />
+          <Menu
+            anchorEl={anchorEl}
+            open={Boolean(anchorEl)}
+            onClose={handleLanguageClose}
+          >
+            {languages.map((language) => (
+              <MenuItem 
+                key={language.code} 
+                onClick={() => handleLanguageChange(language.code)} // Изменение языка при нажатии
+              >
+                <Flag code={language.flag} height="16" /> {language.name}
+              </MenuItem>
+            ))}
+          </Menu>
             <MuiLink href="#" color="inherit" underline="none" onClick={handleSignInOrAccountClick}>
               <PersonIcon />
             </MuiLink>

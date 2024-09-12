@@ -1,6 +1,6 @@
 
 .login-container {
-  margin-top: -1600px;
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9,13 +9,14 @@
   transition: 0.5s;
 }
 
+
 .login-container.sign-up-mode .login-left {
   order: 2; /* Flip the panel */
 }
 
 .login-box {
-  width: 1600px;
-  height: 800px;
+  width: 1900px;
+  height: 1000px;
   display: flex;
   position: relative;
   border-radius: 10px;
@@ -33,6 +34,7 @@
   width: 50%;
   text-align: center;
   transition: transform 1s ease-in-out;
+
 }
 
 .login-right {
@@ -43,6 +45,7 @@
   justify-content: center;
   width: 50%;
   transition: transform 1s ease-in-out;
+  
 }
 
 .welcome-title, .welcome-text {
@@ -113,4 +116,72 @@
 
 .login-container.sign-up-mode .login-right {
   order: 1; /* Flip form */
+}
+
+/* Медиа-запрос для экранов шириной до 768px (планшеты) */
+@media (max-width: 768px) {
+  .login-box {
+    flex-direction: column; /* Колонки становятся вертикальными */
+    max-width: 100%;
+    height: auto; /* Убираем фиксированную высоту */
+    margin: 0 20px; /* Добавляем отступы по бокам */
+  }
+
+  .login-left, .login-right {
+    width: 100%; /* Панели занимают всю ширину */
+    height: auto; /* Делаем высоту автоматической */
+    padding: 20px;
+  }
+
+  .login-left {
+    text-align: center;
+    padding: 40px 20px; /* Увеличиваем внутренний отступ */
+  }
+
+  .welcome-title, .welcome-text {
+    font-size: 18px; /* Уменьшаем шрифт для текстов */
+  }
+
+  .input-group input {
+    width: 90%; /* Поля ввода занимают всю ширину */
+    padding: 10px 15px; /* Уменьшаем отступы */
+    font-size: 14px; /* Уменьшаем шрифт */
+  }
+
+  .login-btn {
+    padding: 12px;
+    font-size: 16px; /* Слегка уменьшаем шрифт */
+    margin-top: 20px; /* Добавляем отступ сверху для кнопки */
+  }
+}
+
+
+/* Медиа-запрос для экранов шириной до 480px (мобильные устройства) */
+@media (max-width: 480px) {
+  .login-box {
+    max-width: 100%;
+    flex-direction: column;
+  }
+
+  .login-left, .login-right {
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    
+  }
+
+  .input-group input {
+    width: 90%; /* Поля ввода занимают всю ширину */
+    padding: 10px;
+    font-size: 12px; /* Еще меньший шрифт */
+  }
+
+  .login-btn {
+    padding: 10px;
+    font-size: 12px; /* Меньший шрифт для кнопки */
+  }
+
+  .form-title {
+    font-size: 18px; /* Более компактный заголовок */
+  }
 }
