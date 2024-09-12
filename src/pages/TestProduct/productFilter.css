@@ -1,83 +1,129 @@
+/* Общие стили для контейнера фильтров */
 .product-filter-container {
     display: flex;
-    align-items: center;
-    padding: 20px 0;
-    font-family: Arial, sans-serif;
-}
-
-.product-filter {
-    display: flex;
-    gap: 20px; /* Увеличен промежуток между фильтрами */
-    font-size: 16px; /* Увеличен размер шрифта */
-    color: #333;
-}
-
-.filter-group {
-    position: relative;
-}
-
-.filter-button {
-    background: none;
-    border: none;
-    color: #000;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 16px; /* Увеличен размер шрифта */
+    justify-content: space-between;
     padding: 10px;
+    background-color: #f7f7f7;
+  }
+  
+  .product-filter {
     display: flex;
-    align-items: center;
-    transition: color 0.3s ease;
-}
-
-.filter-button::after {
-    content: '▼'; /* Добавление стрелочки */
-    margin-left: 8px;
-    font-size: 12px; /* Увеличение размера стрелочки */
-    transition: transform 0.3s ease;
-}
-
-.filter-button.active::after {
-    transform: rotate(-180deg); /* Поворот стрелочки при активации */
-}
-
-.filter-button:hover {
-    color: #007bff; /* Цвет текста при наведении */
-}
-
-.dropdown-content {
-    display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .filter-group {
+    position: relative;
+  }
+  
+  .filter-button {
+    padding: 10px 20px;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .filter-button.active {
+    background-color: #eaeaea;
+  }
+  
+  .dropdown-content {
     position: absolute;
     top: 100%;
     left: 0;
-    background-color: #fff;
-    border: 1px solid #ccc;
+    background-color: #ffffff;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    border-radius: 5px;
     z-index: 1000;
-    width: max-content;
-    min-width: 160px;
-    padding: 10px 0;
-}
-
-.dropdown-content a {
-    padding: 10px 16px;
-    text-decoration: none;
-    color: #333;
+  }
+  
+  .dropdown-content a {
     display: block;
-    transition: background-color 0.3s ease, color 0.3s ease;
-    font-size: 16px; /* Увеличен размер шрифта в выпадающем меню */
-}
-
-.dropdown-content a:hover {
-    background-color: #007bff;
-    color: #fff;
-}
-
-.dropdown-content h4 {
-    padding: 8px 16px;
-    margin: 0;
-    color: #007bff;
+    padding: 10px;
+    color: #070707;
+    text-decoration: none;
     font-size: 14px;
-    font-weight: bold;
-    text-transform: uppercase;
-}
+  }
+  
+  .dropdown-content a:hover {
+    background-color: #af1919;
+  }
+  
+  /* Стили для категории "Размер" */
+  .filter-size-button {
+    padding: 10px;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .filter-size-button:hover {
+    background-color: #eaeaea;
+  }
+  
+  /* Стили для цветов */
+  .filter-colour-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 5px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+  }
+  
+  .filter-colour-circle.red {
+    background-color: red;
+  }
+  
+  .filter-colour-circle.blue {
+    background-color: blue;
+  }
+  
+  .filter-colour-circle.green {
+    background-color: green;
+  }
+  
+  .filter-colour-circle:hover {
+    opacity: 0.8;
+  }
+
+  .product-filter-container {
+    display: flex;
+    align-items: center;
+  }
+  
+  .product-filter-container .MuiButton-root {
+    font-size: 16px;
+    text-transform: none;
+    padding: 8px 16px;
+  }
+  
+  .MuiGrid-item > div {
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+  }
+  
+  .MuiGrid-item > button {
+    text-transform: none;
+  }
+  
+  
+  /* Мобильные стили */
+  @media (max-width: 768px) {
+    .product-filter {
+      flex-direction: column;
+    }
+  
+    .dropdown-content {
+      width: 100%;
+    }
+  }
+  

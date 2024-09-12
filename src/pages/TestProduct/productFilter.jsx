@@ -1,111 +1,152 @@
 import React, { useState } from 'react';
-import './productFilter.css'; // Подключаем обновленный файл CSS
+import { Drawer, Box, Typography, Button, Grid, List, ListItem, ListItemText } from '@mui/material';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import './productFilter.css';
 
 const ProductFilter = ({ onFilterChange }) => {
-    const [dropdown, setDropdown] = useState(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
-    const toggleDropdown = (name) => {
-        setDropdown(dropdown === name ? null : name);
-    };
+  const toggleDrawer = (open) => (event) => {
+    if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
+      return;
+    }
+    setDrawerOpen(open);
+  };
 
-    const handleFilterChange = (filterType, value) => {
-        onFilterChange(filterType, value);
-        setDropdown(null);
-    };
+  const handleFilterChange = (filterType, value) => {
+    onFilterChange(filterType, value);
+  };
 
-    return (
-        <div className="product-filter-container">
-            <div className="product-filter">
-                {/* Фильтр по категориям */}
-                <div className="filter-group">
-                    <button 
-                        className={`filter-button ${dropdown === 'category' ? 'active' : ''}`} 
-                        onClick={() => toggleDropdown('category')}
-                    >
-                        Категория
-                    </button>
-                    {dropdown === 'category' && (
-                        <div className="dropdown-content">
-                            <a href="#" onClick={() => handleFilterChange('category', 'sneakers')}>Кроссовки</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'Slides & Sandals')}>Сандалии и шлепанцы</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'Ballerinas')}>Балетки</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'Loafers & Flat shoes')}>Лоферы и плоская обувь</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'Pumps')}>Туфли</a>
-                            <a href="#" onClick={() => handleFilterChange('category', 'Boots')}>Ботинки</a>
-                        </div>
-                    )}
-                </div>
+  const filterContent = (
+    <Box
+      sx={{ width: 300, padding: '16px', backgroundColor: '#ffffff', height: '100%' }}
+      role="presentation"
+      onClick={toggleDrawer(false)}
+      onKeyDown={toggleDrawer(false)}
+    >
+      <Typography variant="h6" gutterBottom>
+        Фильтры
+      </Typography>
+      
+      {/* Фильтр для женщин */}
+      <Typography variant="subtitle1" gutterBottom>
+        Женщины
+      </Typography>
+      <Typography variant="body1">Категории</Typography>
+      <List>
+        <ListItem button onClick={() => handleFilterChange('category', 'Boots')}>
+          <ListItemText primary="Ботинки (Boots)" />
+        </ListItem>
+        <ListItem button onClick={() => handleFilterChange('category', 'Cizme')}>
+          <ListItemText primary="Сапоги (Cizme)" />
+        </ListItem>
+      </List>
 
-                {/* Фильтр по сезону */}
-                <div className="filter-group">
-                    <button 
-                        className={`filter-button ${dropdown === 'season' ? 'active' : ''}`} 
-                        onClick={() => toggleDropdown('season')}
-                    >
-                        Сезон
-                    </button>
-                    {dropdown === 'season' && (
-                        <div className="dropdown-content">
-                            {['Лето', 'Зима', 'Весна', 'Осень'].map(season => (
-                                <a href="#" key={season} onClick={() => handleFilterChange('season', season)}>{season}</a>
-                            ))}
-                        </div>
-                    )}
-                </div>
+      <Typography variant="body1">Размеры</Typography>
+      <Grid container spacing={1}>
+        {[35, 36, 37, 38, 39, 40, 41].map((size) => (
+          <Grid item key={size}>
+            <Button
+              variant="outlined"
+              onClick={() => handleFilterChange('size', size)}
+              sx={{ minWidth: '40px', padding: '5px' }}
+            >
+              {size}
+            </Button>
+          </Grid>
+        ))}
+      </Grid>
 
-                {/* Фильтр по цене */}
-                <div className="filter-group">
-                    <button 
-                        className={`filter-button ${dropdown === 'price' ? 'active' : ''}`} 
-                        onClick={() => toggleDropdown('price')}
-                    >
-                        Цена
-                    </button>
-                    {dropdown === 'price' && (
-                        <div className="dropdown-content">
-                            <a href="#" onClick={() => handleFilterChange('price', '0-50')}>₽0 - ₽50</a>
-                            <a href="#" onClick={() => handleFilterChange('price', '51-100')}>₽51 - ₽100</a>
-                            <a href="#" onClick={() => handleFilterChange('price', '101-150')}>₽101 - ₽150</a>
-                            <a href="#" onClick={() => handleFilterChange('price', '151-200')}>₽151 - ₽200</a>
-                        </div>
-                    )}
-                </div>
+      <Box sx={{ my: 2 }} />
 
-                {/* Прочие фильтры, такие как размер и цвет */}
-                <div className="filter-group">
-                    <button 
-                        className={`filter-button ${dropdown === 'size' ? 'active' : ''}`} 
-                        onClick={() => toggleDropdown('size')}
-                    >
-                        Размер
-                    </button>
-                    {dropdown === 'size' && (
-                        <div className="dropdown-content">
-                            {['36', '37', '38', '39', '40', '41'].map(size => (
-                                <a href="#" key={size} onClick={() => handleFilterChange('size', size)}>{size}</a>
-                            ))}
-                        </div>
-                    )}
-                </div>
+      {/* Фильтр для мужчин */}
+      <Typography variant="subtitle1" gutterBottom>
+        Мужчины
+      </Typography>
+      <Typography variant="body1">Категории</Typography>
+      <List>
+        <ListItem button onClick={() => handleFilterChange('category', 'Ghete')}>
+          <ListItemText primary="Ботинки (Ghete)" />
+        </ListItem>
+        <ListItem button onClick={() => handleFilterChange('category', 'Pantofi')}>
+          <ListItemText primary="Туфли (Pantofi)" />
+        </ListItem>
+      </List>
 
-                <div className="filter-group">
-                    <button 
-                        className={`filter-button ${dropdown === 'colour' ? 'active' : ''}`} 
-                        onClick={() => toggleDropdown('colour')}
-                    >
-                        Цвет
-                    </button>
-                    {dropdown === 'colour' && (
-                        <div className="dropdown-content">
-                            {['Красный', 'Синий', 'Зеленый'].map(color => (
-                                <a href="#" key={color} onClick={() => handleFilterChange('colour', color)}>{color}</a>
-                            ))}
-                        </div>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
+      <Typography variant="body1">Размеры</Typography>
+      <Grid container spacing={1}>
+        {[40, 41, 42, 43, 44, 45, 46].map((size) => (
+          <Grid item key={size}>
+            <Button
+              variant="outlined"
+              onClick={() => handleFilterChange('size', size)}
+              sx={{ minWidth: '40px', padding: '5px' }}
+            >
+              {size}
+            </Button>
+          </Grid>
+        ))}
+      </Grid>
+
+      <Box sx={{ my: 2 }} />
+
+      {/* Общий фильтр по цене */}
+      <Typography variant="subtitle1" gutterBottom>
+        Цена
+      </Typography>
+      <List>
+        <ListItem button onClick={() => handleFilterChange('price', '0-50')}>
+          <ListItemText primary="₽0 - ₽50" />
+        </ListItem>
+        <ListItem button onClick={() => handleFilterChange('price', '51-100')}>
+          <ListItemText primary="₽51 - ₽100" />
+        </ListItem>
+        <ListItem button onClick={() => handleFilterChange('price', '101-150')}>
+          <ListItemText primary="₽101 - ₽150" />
+        </ListItem>
+        <ListItem button onClick={() => handleFilterChange('price', '151-200')}>
+          <ListItemText primary="₽151 - ₽200" />
+        </ListItem>
+      </List>
+
+      <Button
+        variant="contained"
+        color="primary"
+        onClick={toggleDrawer(false)}
+        sx={{ marginTop: '16px', width: '100%' }}
+      >
+        Done
+      </Button>
+    </Box>
+  );
+
+  return (
+    <div className="product-filter-container">
+      <Button
+        onClick={toggleDrawer(true)}
+        startIcon={<FilterListIcon sx={{ color: '#000' }} />}
+        sx={{
+          color: '#000',
+          borderColor: '#000',
+          backgroundColor: 'transparent',
+          '&:hover': {
+            backgroundColor: '#f0f0f0',
+          },
+        }}
+      >
+        Фильтры
+      </Button>
+
+      <Drawer
+        anchor="left"
+        open={drawerOpen}
+        onClose={toggleDrawer(false)}
+        sx={{ '& .MuiDrawer-paper': { backgroundColor: '#ffffff' } }}
+      >
+        {filterContent}
+      </Drawer>
+    </div>
+  );
 };
 
 export default ProductFilter;

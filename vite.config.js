@@ -10,7 +10,7 @@ export default defineConfig({
   },
   assetsInclude: ['**/*.JPEG'],
  
-  assetsInclude: ['**/*.mp4', '**/*.MP4']
+  
 
 
 })
