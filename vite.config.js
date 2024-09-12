@@ -9,6 +9,10 @@ export default defineConfig({
     port: 888,       // или укажите другой порт
   },
   assetsInclude: ['**/*.JPEG'],
+ 
+  assetsInclude: ['**/*.mp4', '**/*.MP4']
+
+
 })
 
 
