@@ -79,7 +79,7 @@ const BillingHistory = () => {
                         <Typography variant="body2"><strong>Товар:</strong> {item.names[0]?.title || 'Без названия'}</Typography>
                         <Typography variant="body2"><strong>Код товара:</strong> {item.code}</Typography>
                         <Typography variant="body2"><strong>Цена:</strong> {item.price} MDL.</Typography>
-                        <Typography variant="body2"><strong>Размер:</strong> {item.size.size}</Typography>
+                        <Typography variant="body2"><strong>Размер:</strong> {item.size}</Typography>
                         <Typography variant="body2"><strong>Количество:</strong> {item.quantity}</Typography>
                        
                         <Box sx={{ display: 'flex', gap: 2 }}>

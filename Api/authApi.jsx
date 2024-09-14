@@ -29,3 +29,17 @@ export const getCurrentUser = () => {
 export const UpdateCurrentUser = (userData) => {
   return apiClient.patch(`/UpdateUserProfile`, userData);
 };
+
+
+export const сhangePassword = (data) => {
+  return apiClient.post(`/ChangePassword`, data);
+};
+
+export const deleteAccount = () => {
+  return apiClient.delete(`/DeleteAccount`);
+};
+
+
+export const Logout = () => {
+  return apiClient.post(`/Logout`);
+};

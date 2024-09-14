@@ -11,6 +11,10 @@ import SecurityIcon from '@mui/icons-material/Security';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import './userProfile.css';
 import { getCurrentUser } from '../../Api/authApi';
+import { Logout } from '../../Api/authApi';
+import { useNavigate } from 'react-router-dom';
+import Cookies from 'js-cookie';
+
 
 const customTheme = createTheme({
   palette: {
@@ -41,6 +45,8 @@ const customTheme = createTheme({
 const UserProfile = () => {
   const [value, setValue] = React.useState(0);
   const [userName, setUserName] = useState('');
+  const navigate = useNavigate();
+
   
   useEffect(() => {
     const fetchUserData = async () => {
@@ -60,10 +66,20 @@ const UserProfile = () => {
     setValue(newValue);
   };
 
-  const handleLogout = () => {
-    alert('Logged out!');
+  const handleLogout = async () => {
+    try {
+      // Отправляем запрос на сервер для удаления куки
+      await Logout();
+  
+      // Удаление токена с клиентской стороны, если токен был установлен на клиенте
+      Cookies.remove('AuthToken'); // Убедитесь, что имя куки совпадает с тем, которое вы используете
+      alert('Вы успешно вышли из аккаунта');
+      // Перенаправляем пользователя на страницу входа
+      navigate('/signin');
+    } catch (error) {
+      console.error('Error during logout', error);
+    }
   };
-
   return (
     <ThemeProvider theme={customTheme}>
       <Box sx={{ display: 'flex', width: '100%' }} className="user-profile-container">
