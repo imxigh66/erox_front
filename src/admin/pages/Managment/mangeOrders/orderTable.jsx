@@ -34,7 +34,7 @@ const OrdersTable = () => {
     const fetchOrders = async () => {
       try {
         const response = await GetAllOrders();
-        const orders = response.data;
+        const orders = response.data || [];
         console.log(orders);
 
         // Сортируем заказы по дате создания, от самого нового
@@ -78,7 +78,7 @@ const OrdersTable = () => {
         })),
         status: parseInt(currentOrder.status, 10),
         sum: parseFloat(currentOrder.sum),
-        paymentMethod: currentOrder.paymentMethod, // Убедитесь, что это правильное поле
+        paymentMethod: currentOrder.paymenentMethod, // Убедитесь, что это правильное поле
         shippingMethod: currentOrder.shippingMethod,
         address: currentOrder.address
       };
@@ -91,7 +91,7 @@ const OrdersTable = () => {
       alert('Order updated successfully!');
       handleCloseDrawer();
       const response = await GetAllOrders();
-      setOrders(response.data);
+      setOrders(response.data || []);
     } catch (error) {
       console.error('Ошибка при обновлении заказа:', error);
       alert('Не удалось обновить заказ.');
@@ -132,19 +132,15 @@ const OrdersTable = () => {
                 </TableCell>
                 <TableCell>
                   <div>
-                  <p>{order.paymenentMethod !== undefined ? paymentMethodMap[order.paymenentMethod] : 'Unknown'}</p>
+                    <p>{order.paymenentMethod !== undefined ? paymentMethodMap[order.paymenentMethod] : 'Unknown'}</p>
                   </div>
                 </TableCell>
                 <TableCell>
                   <div>
-                    <img
-                      src={order.user.avatar || 'https://via.placeholder.com/50'} // Placeholder для аватара
-                      alt={order.user.firstName}
-                      style={{ width: '50px', height: '50px', borderRadius: '50%' }}
-                    />
-                    <p>{order.user.firstName} {order.user.lastName}</p>
-                    <p>{order.user.email}</p>
-                    <p>{order.user.phoneNumber}</p> {/* Отображаем номер телефона */}
+                   
+                    <p>{order.user?.firstName} {order.user?.lastName}</p>
+                    <p>{order.user?.email}</p>
+                    <p>{order.user?.phoneNumber}</p> {/* Отображаем номер телефона */}
                   </div>
                 </TableCell>
                 <TableCell>
@@ -189,9 +185,9 @@ const OrdersTable = () => {
                     <p><b>Address:</b> {currentOrder.address}</p>
                     <p><b>Payment Method:</b> {paymentMethodMap[currentOrder.paymenentMethod]}</p>
                     <p><b>Shipping Method:</b> {shippingMethodMap[currentOrder.shippingMethod]}</p>
-                    <p><b>Customer Name:</b> {currentOrder.user.firstName} {currentOrder.user.lastName}</p>
-                    <p><b>Email:</b> {currentOrder.user.email}</p>
-                    <p><b>Phone:</b> {currentOrder.user.phoneNumber}</p>
+                    <p><b>Customer Name:</b> {currentOrder.user?.firstName} {currentOrder.user?.lastName}</p>
+                    <p><b>Email:</b> {currentOrder.user?.email}</p>
+                    <p><b>Phone:</b> {currentOrder.user?.phoneNumber}</p>
                   </Grid>
                   <Grid item xs={12}>
                     <h4>Items</h4>

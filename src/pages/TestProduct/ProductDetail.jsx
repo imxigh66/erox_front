@@ -12,12 +12,14 @@ import { addProductToCard } from '../../../Api/cartApi';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import CloseIcon from '@mui/icons-material/Close'; // Иконка крестика
 import SearchIcon from '@mui/icons-material/Search'; // Иконка лупы
+import { useTranslation } from 'react-i18next'; 
 
 import Reviews from '../TestProduct/Reviews/Reviews';
 import './ProductDetail.css';
 
 const ProductDetails = () => {
     const { id } = useParams();
+     const { i18n } = useTranslation();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -28,6 +30,13 @@ const ProductDetails = () => {
     const [transformOrigin, setTransformOrigin] = useState("center");
     const [isZoomed, setIsZoomed] = useState(false); 
     const [expanded, setExpanded] = useState(false);
+
+    const languageMapping = {
+        en: 2,
+        it: 3,
+        ru: 1,
+        ro: 0,
+    };
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -130,7 +139,9 @@ const ProductDetails = () => {
     const toggleZoom = () => {
         setIsZoomed(!isZoomed); // Переключаем состояние увеличения
     };
-
+    const currentLanguageCode = languageMapping[i18n.language];
+    const productName = product?.names?.find(name => name.languageCode === currentLanguageCode)?.title || 'Название не указано';
+    const productDescription = product?.descriptions?.find(description => description.languageCode === currentLanguageCode)?.title || 'Описание не указано';
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -176,8 +187,8 @@ const ProductDetails = () => {
                 </Grid>
                 <Grid item xs={12} md={4}>
                     <div className="product-info">
-                        <Typography variant="h4" component="h1">
-                            {product.names && product.names.length > 0 ? product.names[0].title : 'Название не указано'}
+                    <Typography variant="h4" component="h1">
+                            {productName}
                         </Typography>
                         {product.discountPrice && product.discountPrice > 0 ? (
                             <>
@@ -256,10 +267,8 @@ const ProductDetails = () => {
                                 <Typography>Product Details</Typography>
                             </AccordionSummary>
                             <AccordionDetails>
-                                <Typography variant="body2">
-                                    {product.descriptions && product.descriptions.length > 0 
-                                        ? product.descriptions[0].title 
-                                        : 'No description available'}
+                            <Typography variant="body2">
+                                    {productDescription}
                                 </Typography>
                                 <Typography variant="body2">
                                     Articul: {product.code || 'Not specified'}

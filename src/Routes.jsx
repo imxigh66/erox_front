@@ -5,7 +5,7 @@ import Footer from './components/Footer';
 import SignIn from './pages/SignIn/SignIn';
 import ShoppingListing from './pages/TestProduct/ShopListing';
 import ProductDetails from './pages/TestProduct/ProductDetail.jsx';
-import SignUp from './pages/SignUp/signUp.jsx';
+
 import SavedItems from './pages/Wishlist/wishlist.jsx'; // Убедитесь, что путь правильный
 
 import UserAccount from './User/userProfile.jsx';
@@ -16,6 +16,8 @@ import Checkout from './pages/Checkout/checkot.jsx';
 import Shop from './pages/AboutUs/Company/shop.jsx';
 import Delivery from './pages/AboutUs/Asist/delivery.jsx';
 import Garanty from './pages/AboutUs/Asist/garanty.jsx';
+import OrderSuccess from './pages/Checkout/OrderSuccess.jsx';
+
 
 const MainContent = () => (
   <div >
@@ -27,12 +29,11 @@ const MainContent = () => (
 const RoutesConfig = () => (
   <Routes>
     <Route path="/signin" element={<SignIn />} />
-    <Route path="/signup" element={<SignUp />} />
     <Route path="/shopping-listing" element={<ShoppingListing />} />
     <Route path="/product/:id" element={<ProductDetails />} />
     <Route path="/saved-items" element={<SavedItems />} />
     <Route path="/checkout" element={<Checkout/>} />
-    
+    <Route path="/ordersuccess" element={<OrderSuccess/>} />
     <Route path="/about-us" element={<AboutUsPage />} />
     <Route path="/shop" element={<Shop />} />
     <Route path="/delivery" element={<Delivery />} />

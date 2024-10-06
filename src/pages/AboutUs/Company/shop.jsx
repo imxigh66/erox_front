@@ -1,20 +1,22 @@
 import React from 'react';
 import { Box, Typography, Button } from '@mui/material';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import './shop.css';
+import { useTranslation } from 'react-i18next'; // Импортируем хук для переводов
 import googleImage from '../../../assets/google_erox.jpg';
+import './shop.css';
 
-// Создаем тему
 const theme = createTheme({
   palette: {
-    mode: 'light', // Или 'dark', в зависимости от того, что вам нужно
+    mode: 'light',
     primary: {
-      main: '#000', // Черная кнопка
+      main: '#000',
     },
   },
 });
 
 const Shop = () => {
+  const { t } = useTranslation(); // Используем хук для переводов
+
   return (
     <ThemeProvider theme={theme}>
       <Box className="shop-container">
@@ -31,6 +33,7 @@ const Shop = () => {
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
+        
         {/* Основной контейнер для изображения и текста */}
         <Box className="shop-content">
           {/* Фотография магазина */}
@@ -41,7 +44,7 @@ const Shop = () => {
           {/* Адрес, рейтинг и расписание */}
           <Box className="shop-details">
             <Typography variant="h6" className="shop-subtitle">
-              Адрес магазина:
+              {t('address')}
             </Typography>
             <Typography variant="body1" className="shop-address-text">
               Bulevardul Ștefan cel Mare și Sfînt 182, <br />
@@ -49,10 +52,10 @@ const Shop = () => {
             </Typography>
 
             <Typography variant="body1" className="shop-schedule">
-              График работы : Понедельник-Суббота: 10:00-19:00 Воскресенье: 10:00-16:00
+              {t('mondaySaturday')}, {t('sunday')}
             </Typography>
             <Typography variant="body1" className="shop-phone">
-              Телефон: 0690 06 000
+              {t('phone')}: 0690 06 000
             </Typography>
 
             {/* Кнопка для открытия карты */}
@@ -71,7 +74,7 @@ const Shop = () => {
                 textTransform: 'none',
               }}
             >
-              Показать на карте
+              {t('showMap')}
             </Button>
           </Box>
         </Box>

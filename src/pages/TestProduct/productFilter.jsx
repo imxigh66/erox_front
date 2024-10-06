@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Drawer, Box, Typography, Button, Grid, List, ListItem, ListItemText } from '@mui/material';
+import { Drawer, Box, Typography, Button, List, ListItem, ListItemText } from '@mui/material';
 import FilterListIcon from '@mui/icons-material/FilterList';
+import { useTranslation } from 'react-i18next'; // Import useTranslation hook
 import './productFilter.css';
 
 const ProductFilter = ({ onFilterChange }) => {
+  const { t } = useTranslation(); // Use the translation hook
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const toggleDrawer = (open) => (event) => {
@@ -25,87 +27,34 @@ const ProductFilter = ({ onFilterChange }) => {
       onKeyDown={toggleDrawer(false)}
     >
       <Typography variant="h6" gutterBottom>
-        Фильтры
+        {t('filters')}
       </Typography>
-      
-      {/* Фильтр для женщин */}
+
+      {/* Filter for women (sex=0) */}
       <Typography variant="subtitle1" gutterBottom>
-        Женщины
+        {t('womenf')}
       </Typography>
-      <Typography variant="body1">Категории</Typography>
       <List>
-        <ListItem button onClick={() => handleFilterChange('category', 'Boots')}>
-          <ListItemText primary="Ботинки (Boots)" />
+        <ListItem button onClick={() => { handleFilterChange('categoryName', 'Boots'); handleFilterChange('sex', 0); }}>
+          <ListItemText primary={t('boots_women')} />
         </ListItem>
-        <ListItem button onClick={() => handleFilterChange('category', 'Cizme')}>
-          <ListItemText primary="Сапоги (Cizme)" />
+        <ListItem button onClick={() => { handleFilterChange('categoryName', 'Cizme'); handleFilterChange('sex', 0); }}>
+          <ListItemText primary={t('cizme_women')} />
         </ListItem>
       </List>
 
-      <Typography variant="body1">Размеры</Typography>
-      <Grid container spacing={1}>
-        {[35, 36, 37, 38, 39, 40, 41].map((size) => (
-          <Grid item key={size}>
-            <Button
-              variant="outlined"
-              onClick={() => handleFilterChange('size', size)}
-              sx={{ minWidth: '40px', padding: '5px' }}
-            >
-              {size}
-            </Button>
-          </Grid>
-        ))}
-      </Grid>
-
       <Box sx={{ my: 2 }} />
 
-      {/* Фильтр для мужчин */}
+      {/* Filter for men (sex=1) */}
       <Typography variant="subtitle1" gutterBottom>
-        Мужчины
-      </Typography>
-      <Typography variant="body1">Категории</Typography>
-      <List>
-        <ListItem button onClick={() => handleFilterChange('category', 'Ghete')}>
-          <ListItemText primary="Ботинки (Ghete)" />
-        </ListItem>
-        <ListItem button onClick={() => handleFilterChange('category', 'Pantofi')}>
-          <ListItemText primary="Туфли (Pantofi)" />
-        </ListItem>
-      </List>
-
-      <Typography variant="body1">Размеры</Typography>
-      <Grid container spacing={1}>
-        {[40, 41, 42, 43, 44, 45, 46].map((size) => (
-          <Grid item key={size}>
-            <Button
-              variant="outlined"
-              onClick={() => handleFilterChange('size', size)}
-              sx={{ minWidth: '40px', padding: '5px' }}
-            >
-              {size}
-            </Button>
-          </Grid>
-        ))}
-      </Grid>
-
-      <Box sx={{ my: 2 }} />
-
-      {/* Общий фильтр по цене */}
-      <Typography variant="subtitle1" gutterBottom>
-        Цена
+        {t('menf')}
       </Typography>
       <List>
-        <ListItem button onClick={() => handleFilterChange('price', '0-50')}>
-          <ListItemText primary="₽0 - ₽50" />
+        <ListItem button onClick={() => { handleFilterChange('categoryName', 'Ghete'); handleFilterChange('sex', 1); }}>
+          <ListItemText primary={t('ghete_men')} />
         </ListItem>
-        <ListItem button onClick={() => handleFilterChange('price', '51-100')}>
-          <ListItemText primary="₽51 - ₽100" />
-        </ListItem>
-        <ListItem button onClick={() => handleFilterChange('price', '101-150')}>
-          <ListItemText primary="₽101 - ₽150" />
-        </ListItem>
-        <ListItem button onClick={() => handleFilterChange('price', '151-200')}>
-          <ListItemText primary="₽151 - ₽200" />
+        <ListItem button onClick={() => { handleFilterChange('categoryName', 'Pantofi'); handleFilterChange('sex', 1); }}>
+          <ListItemText primary={t('pantofi_men')} />
         </ListItem>
       </List>
 
@@ -115,7 +64,7 @@ const ProductFilter = ({ onFilterChange }) => {
         onClick={toggleDrawer(false)}
         sx={{ marginTop: '16px', width: '100%' }}
       >
-        Done
+        {t('done')}
       </Button>
     </Box>
   );
@@ -134,7 +83,7 @@ const ProductFilter = ({ onFilterChange }) => {
           },
         }}
       >
-        Фильтры
+        {t('filters')}
       </Button>
 
       <Drawer

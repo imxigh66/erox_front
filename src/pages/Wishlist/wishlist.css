@@ -1,27 +1,28 @@
 .saved-items-container {
-    background-color: #3f3d3d7b; /* Замените на нужный цвет фона */
-    padding: 20px;
-    border-radius: 8px;
-    margin-top: -400px;
-  }
-  
-  .saved-items-icon {
-    font-size: 48px; /* Замените на нужный размер иконки */
-    color: #000; /* Замените на нужный цвет иконки */
-    margin-bottom: 20px;
-  }
-  
-  .saved-items-text {
-    font-weight: bold;
-    color: #000; /* Замените на нужный цвет текста */
-    margin-bottom: 10px;
-  }
-  
-  .saved-items-button {
-    background-color: #000; /* Замените на нужный цвет кнопки */
-    color: #fff;
-    padding: 10px 20px;
-    font-weight: bold;
-    border-radius: 4px;
-  }
-  
+  background-color: none; /* Цвет фона остается прежним */
+  padding: 100px; /* Увеличиваем отступы в 3 раза */
+  border-radius: 24px; /* Увеличиваем закругление углов */
+  margin-top: -600px; /* Увеличиваем отрицательный отступ */
+}
+
+.saved-items-icon {
+  font-size: 144px; /* Увеличиваем размер иконки в 3 раза */
+  color: #000; /* Цвет иконки остается прежним */
+  margin-bottom: 60px; /* Увеличиваем отступ в 3 раза */
+}
+
+.saved-items-text {
+  font-weight: bold;
+  font-size: 3rem; /* Увеличиваем размер текста в 3 раза */
+  color: #000; /* Цвет текста остается прежним */
+  margin-bottom: 30px; /* Увеличиваем отступ в 3 раза */
+}
+
+.saved-items-button {
+  background-color: #000; /* Цвет кнопки остается прежним */
+  color: #fff; /* Цвет текста на кнопке остается прежним */
+  padding: 30px 60px; /* Увеличиваем отступы кнопки в 3 раза */
+  font-size: 3rem; /* Увеличиваем размер текста кнопки в 3 раза */
+  font-weight: bold;
+  border-radius: 12px; /* Увеличиваем закругление углов */
+}

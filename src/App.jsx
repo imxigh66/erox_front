@@ -33,6 +33,14 @@ const App = () => {
         return 'content-and-footer-account';
       case '/signin':
         return 'content-and-footer-signin';
+      case '/shop':
+        return 'content-and-footer-shop';
+      case '/saved-items':
+        return 'content-and-footer-saved-items';
+      case '/garanty':
+        return 'content-and-footer-garanty';
+      case '/ordersuccess':
+        return 'content-and-footer-ordersuccess';
       default:
         return 'content-and-footer';
     }

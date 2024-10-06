@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Grid, Typography, TextField, Button } from '@mui/material';
+import { Grid, TextField, Button } from '@mui/material';
 import { getCurrentUser, UpdateCurrentUser } from '../../Api/authApi';
-import './editAccountDetails.css'; // Импортируем стили для полей
+import { useTranslation } from 'react-i18next'; // Импортируем хук для переводов
+import './editAccountDetails.css'; // Импортируем стили
 
 const EditAccountDetails = () => {
+  const { t } = useTranslation(); // Используем хук для переводов
   const [userData, setUserData] = useState({
     firstName: '',
     lastName: '',
@@ -13,7 +15,6 @@ const EditAccountDetails = () => {
     birthday: ''
   });
 
-  // Загрузка данных пользователя при монтировании компонента
   useEffect(() => {
     const fetchUserData = async () => {
       try {
@@ -50,94 +51,91 @@ const EditAccountDetails = () => {
         dateOfBirth: userData.birthday,
         currentCity: userData.city
       });
-      alert('User details updated successfully');
+      alert(t('editAccount.updateDetailsSuccess')); // Сообщение об успешном обновлении
     } catch (error) {
       console.error("Error updating user details", error);
     }
   };
 
   return (
-    <>
-    
-      <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            label="Prenume"
-            name="firstName"
-            value={userData.firstName}
-            onChange={handleChange}
-            fullWidth
-            variant="outlined"
-            className="custom-input"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            label="Nume"
-            name="lastName"
-            value={userData.lastName}
-            onChange={handleChange}
-            fullWidth
-            variant="outlined"
-            className="custom-input"
-          />
-        </Grid>
-        
-        <Grid item xs={12}>
-          <TextField
-            label="Adresă email"
-            name="email"
-            value={userData.email}
-            onChange={handleChange}
-            fullWidth
-            variant="outlined"
-            className="custom-input"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            label="Număr de telefon"
-            name="phoneNumber"
-            value={userData.phoneNumber}
-            onChange={handleChange}
-            fullWidth
-            variant="outlined"
-            className="custom-input"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            label="Oraș"
-            name="city"
-            value={userData.city}
-            onChange={handleChange}
-            fullWidth
-            variant="outlined"
-            className="custom-input"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            label="Data nașterii"
-            name="birthday"
-            type="date"
-            value={userData.birthday}
-            onChange={handleChange}
-            fullWidth
-            variant="outlined"
-            InputLabelProps={{
-              shrink: true,
-            }}
-            className="custom-input"
-          />
-        </Grid>
-        <Grid item xs={12}>
-          <Button variant="contained" color="primary" onClick={handleSubmit}>
-            Modifică detaliile
-          </Button>
-        </Grid>
+    <Grid container spacing={2}>
+      <Grid item xs={12} sm={6}>
+        <TextField
+          label={t('editAccount.firstName')} // Перевод метки
+          name="firstName"
+          value={userData.firstName}
+          onChange={handleChange}
+          fullWidth
+          variant="outlined"
+          className="custom-input"
+        />
       </Grid>
-    </>
+      <Grid item xs={12} sm={6}>
+        <TextField
+          label={t('editAccount.lastName')} // Перевод метки
+          name="lastName"
+          value={userData.lastName}
+          onChange={handleChange}
+          fullWidth
+          variant="outlined"
+          className="custom-input"
+        />
+      </Grid>
+
+      <Grid item xs={12}>
+        <TextField
+          label={t('editAccount.email')} // Перевод метки
+          name="email"
+          value={userData.email}
+          onChange={handleChange}
+          fullWidth
+          variant="outlined"
+          className="custom-input"
+        />
+      </Grid>
+      <Grid item xs={12} sm={6}>
+        <TextField
+          label={t('editAccount.phoneNumber')} // Перевод метки
+          name="phoneNumber"
+          value={userData.phoneNumber}
+          onChange={handleChange}
+          fullWidth
+          variant="outlined"
+          className="custom-input"
+        />
+      </Grid>
+      <Grid item xs={12} sm={6}>
+        <TextField
+          label={t('editAccount.city')} // Перевод метки
+          name="city"
+          value={userData.city}
+          onChange={handleChange}
+          fullWidth
+          variant="outlined"
+          className="custom-input"
+        />
+      </Grid>
+      <Grid item xs={12} sm={6}>
+        <TextField
+          label={t('editAccount.birthday')} // Перевод метки
+          name="birthday"
+          type="date"
+          value={userData.birthday}
+          onChange={handleChange}
+          fullWidth
+          variant="outlined"
+          InputLabelProps={{
+            shrink: true,
+          }}
+          className="custom-input"
+        />
+      </Grid>
+      <Grid item xs={12}>
+        <Button variant="contained" color="primary" onClick={handleSubmit}>
+          {t('editAccount.updateDetails')} {/* Перевод кнопки */}
+        </Button>
+      </Grid>
+    </Grid>
   );
 };
 

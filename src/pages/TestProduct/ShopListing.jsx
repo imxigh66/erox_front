@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import ProductFilter from './productFilter';
 import ProductCard from './ProductCard';
@@ -11,36 +11,66 @@ const ShoppingListing = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [errorMessage, setErrorMessage] = useState(null);
-    const productsPerPage = 20; // Количество продуктов на одной странице
-
+    const productsPerPage = 20;
     const location = useLocation();
+    
+    const firstRender = useRef(true); // Добавляем флаг для первого рендера
 
-    useEffect(() => {
+    const updateFiltersFromURL = () => {
         const queryParams = new URLSearchParams(location.search);
         const category = queryParams.get('category');
+        const sex = queryParams.get('sex'); // Извлекаем пол (sex) из URL
 
+        const newFilters = {};
         if (category) {
-            handleFilterChange('category', category);
-        } else {
-            fetchFilteredProducts(); // Загружаем все продукты, если категория не указана
+            newFilters.category = category;
         }
+        
+        if (sex) {
+            newFilters.sex = parseInt(sex, 10); // Преобразуем пол в число
+        }
+
+        setFilters(newFilters); // Устанавливаем фильтры
+        setCurrentPage(1); // Сброс страницы после изменения фильтров
+    };
+
+    useEffect(() => {
+        updateFiltersFromURL(); // Обновляем фильтры при изменении URL
     }, [location.search]);
 
     useEffect(() => {
-        fetchFilteredProducts();
+        // Предотвращаем двойной запрос при первом рендере
+        if (firstRender.current) {
+            firstRender.current = false;
+        } else {
+            fetchFilteredProducts(); // Загружаем продукты при изменении фильтров или страницы
+        }
     }, [filters, currentPage]);
 
     const fetchFilteredProducts = async () => {
         try {
-            const queryParams = new URLSearchParams(filters).toString();
-            const response = await getProductbyFilter(queryParams ? `?${queryParams}` : '');
+            // Проверяем, есть ли какие-то фильтры
+            const hasFilters = Object.keys(filters).length > 0;
 
-            if (response.data.length === 0) {
-                setErrorMessage("Таких продуктов нет.");
+            // Формируем параметры для запроса
+            const queryParams = new URLSearchParams({
+                page: currentPage,
+                pageSize: productsPerPage,
+                ...(hasFilters ? filters : {}) // Добавляем фильтры только если они есть
+            }).toString();
+
+            console.log("Запрос отправлен на сервер с фильтрами:", queryParams);
+
+            const response = await getProductbyFilter(`?${queryParams}`);
+
+            // Проверка наличия продуктов и правильного ответа
+            if (response.data && Array.isArray(response.data) && response.data.length > 0) {
+                setErrorMessage(null);
+                setProducts(response.data); // В ответе уже должен быть массив продуктов
+                setTotalPages(Math.ceil(response.totalItems / productsPerPage)); // Устанавливаем общее количество страниц
             } else {
-                setErrorMessage(null); // Сбрасываем ошибку, если есть продукты
-                setProducts(response.data);
-                setTotalPages(Math.ceil(response.data.length / productsPerPage)); // Рассчитываем общее количество страниц
+                setErrorMessage("Таких продуктов нет.");
+                setProducts([]); // Очищаем продукты, если ничего не найдено
             }
         } catch (error) {
             console.error("Ошибка при загрузке продуктов", error);
@@ -49,11 +79,13 @@ const ShoppingListing = () => {
     };
 
     const handleFilterChange = (filterType, value) => {
+        console.log("Фильтр изменён:", filterType, value); // Лог для проверки
+        
         setFilters({
             ...filters,
             [filterType]: value,
         });
-        setCurrentPage(1); // Сброс на первую страницу при выборе фильтра
+        setCurrentPage(1); // Сброс страницы после фильтра
     };
 
     const handlePageChange = (pageNumber) => {

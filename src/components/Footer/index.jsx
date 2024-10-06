@@ -53,13 +53,17 @@ const Contact_="Contact";
 
         {/* Social Media Icons */}
         <div className="footer-section">
-          <h6>{t(FollowUs_)}</h6>
-          <div className="social-icons">
-            <FacebookIcon style={{ marginRight: '8px' }} />
-            <TwitterIcon style={{ marginRight: '8px' }} />
-            <InstagramIcon />
-          </div>
-        </div>
+        <h6>{t(FollowUs_)}</h6>
+  <div className="social-icons">
+    <a href="https://www.facebook.com/p/Erox-100063522935248/" target="_blank" rel="noopener noreferrer">
+      <FacebookIcon style={{ marginRight: '8px', color: '#4267B2' }} />
+    </a>
+    <a href="https://www.instagram.com/erox.md/" target="_blank" rel="noopener noreferrer">
+      <InstagramIcon style={{ color: '#E1306C' }} />
+    </a>
+  </div>
+</div>
+
       </div>
     </footer>
   );

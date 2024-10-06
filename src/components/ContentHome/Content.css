@@ -51,7 +51,7 @@ html, body {
 
 .shop-now-button {
   margin-top: 1.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.95rem 1.9rem;
   margin-bottom: 2rem;
   font-size: 1.25rem;
   color: #fff;
@@ -154,4 +154,99 @@ html, body {
 .special-text-container p {
   font-size: 1.2em;
   line-height: 1.5;
+}
+
+.new-arrivals-section {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.new-arrivals-products {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.new-arrivals-products .product-card {
+  flex: 1 1 calc(20% - 20px); /* 5 карточек одинакового размера */
+  max-width: 100%; /* Ограничиваем максимальную ширину каждой карточки */
+}
+.content-wrapper h1 {
+  font-family: 'Georgia', serif;
+  font-size: 36px; /* Увеличиваем размер для h1 */
+}
+
+.content-wrapper h2 {
+  font-family: 'Georgia', serif;
+  font-size: 28px; /* Увеличиваем размер для h2 */
+}
+
+.content-wrapper p {
+  font-family: 'Georgia', serif;
+  font-size: 18px; /* Увеличиваем размер текста в абзацах */
+}
+.shop-now-button {
+  font-family: 'Georgia', serif;
+}
+
+
+/* Мобильные стили */
+@media (max-width: 768px) {
+  .content-container {
+    padding-top: 90rem; /* Уменьшить отступ сверху */
+    margin-left:50px;
+  }
+
+  .special-section {
+    flex-direction: column; /* Переключаем на вертикальное расположение */
+    text-align: center;
+  }
+
+  .special-image {
+    max-width: 100%; /* Изображение занимает всю ширину */
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+
+  .special-text-container {
+    max-width: 100%; /* Текст занимает всю ширину */
+  }
+
+  .special-text-container h1 {
+    font-size: 2rem; /* Уменьшаем размер текста */
+  }
+
+  .special-text-container h2 {
+    font-size: 1.25rem; /* Уменьшаем размер текста */
+  }
+
+  .special-text-container p {
+    font-size: 1rem; /* Уменьшаем размер текста */
+  }
+
+  .new-arrivals-products {
+    flex-direction: column; /* Продукты располагаются в колонку */
+    gap: 10px; /* Меньший отступ между карточками */
+  }
+
+  .new-arrivals-products .product-card {
+    flex: 1 1 100%; /* Каждая карточка занимает всю ширину */
+  }
+
+  .clickable-image {
+    width: 100%; /* Изображения занимают всю ширину на мобильных устройствах */
+  }
+
+  .image-link {
+    width: 100%; /* Ссылки на изображения занимают всю ширину */
+    margin-bottom: 20px; /* Отступ между изображениями */
+  }
+
+  .shop-now-button, .load-more-button {
+    font-size: 1rem; /* Уменьшаем размер кнопок */  
+    padding: 0.5rem 1rem; /* Уменьшаем отступы внутри кнопок */
+  }
+
+ 
 }

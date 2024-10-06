@@ -163,7 +163,7 @@
 .navbar-sections .dropdown-box {
   display: flex;
   justify-content: space-around;
-  background-color: #f9f9f9;
+  background-color: #ffffff;
   padding: 20px;
   position: absolute;
   top: 74px;
@@ -201,7 +201,7 @@
   justify-content: space-between;
 }
 .category-image {
-  margin-left: 20px;
+  margin-right: 50px;
   width: 200px;
   height: auto;
 }
@@ -218,3 +218,5 @@
   margin-bottom: 10px;
   font-size: 1.4rem;
 }
+
+

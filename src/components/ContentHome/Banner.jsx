@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import './Banner.css'; // Стили для баннера
-import bannerImage2 from './image/video_bannner.mp4';
+
 import bannerImage3 from './image/white_banner.png';
-import bannerImage4 from './image/green_banner.png';
 import bannerImage5 from './image/video_erox.mp4';
 
 const Banner = () => {
   const [currentImage, setCurrentImage] = useState(0);
-  const media = [bannerImage2, bannerImage3,bannerImage4,bannerImage5]; // Включает как видео, так и изображения
+  const media = [ bannerImage3,bannerImage5]; // Включает как видео, так и изображения
 
   // Меняем медиа каждые 5 секунд
   useEffect(() => {

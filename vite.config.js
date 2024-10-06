@@ -1,18 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { imagetools } from 'vite-imagetools';
-// https://vitejs.dev/config/
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), imagetools()],
   server: {
-    host: 'localhost',  // или укажите IP-адрес
-    port: 888,       // или укажите другой порт
+    host: '198.12.234.106',
+    port: 888,
   },
   assetsInclude: ['**/*.JPEG'],
- 
-  
-
-
-})
-
-
+  base: '/', // Изменено для хостинга
+});

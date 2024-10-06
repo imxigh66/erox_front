@@ -1,72 +1,104 @@
 .collection-container {
-    padding: 2rem;
+  padding: 2rem;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+.collection-section {
+  max-width: 1700px; /* Ограничим ширину на больших экранах */
+  margin: 0 auto;
+}
+
+.collection-image-section {
+  display: flex;
+  justify-content: space-around;
+  gap: 2rem; /* Добавлен промежуток между изображениями */
+  margin-top: 2rem;
+}
+
+.collection-item {
+  position: relative;
+  width: 48%; /* Устанавливаем ширину для отображения двух блоков на больших экранах */
+}
+
+.collection-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.collection-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.collection-item:hover .collection-overlay {
+  opacity: 1;
+}
+
+.collection-overlay-text {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.discover-link {
+  margin-top: 1rem;
+  display: inline-block;
+  background-color: #fff;
+  color: #000;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.discover-link:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* Мобильные стили */
+@media (max-width: 768px) {
+  .collection-container {
     text-align: center;
-    background-color: #f9f9f9;
-    margin-right: 150px;
+    background-color: #fefefe;
+    padding: 1rem;
+    margin-right: 80px;
   }
-  
+
   .collection-section {
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: 100%; /* На мобильных экранах секция занимает всю ширину */
+    margin-right: 0; /* Убираем сдвиг вправо */
   }
-  
+
   .collection-image-section {
-    display: flex;
-    justify-content: space-around;
-    gap: 2rem; /* Добавлен промежуток между изображениями */
-    margin-top: 2rem;
-  }
-  
-  .collection-item {
-    position: relative;
-    width: 100%; /* Уменьшена ширина изображения для того, чтобы оба блока поместились */
-  }
-  
-  .collection-image {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  
-  .collection-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .collection-item:hover .collection-overlay {
-    opacity: 1;
-  }
-  
-  .collection-overlay-text {
-    color: #fff;
-    font-size: 2rem;
-    font-weight: bold;
-  }
-  
-  .discover-link {
+    flex-direction: column; /* Переключаем на вертикальную раскладку */
+    gap: 1rem;
     margin-top: 1rem;
-    display: inline-block;
-    background-color: #fff;
-    color: #000;
-    padding: 0.75rem 1.5rem;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 0.5rem;
-    transition: background-color 0.3s ease;
   }
-  
-  .discover-link:hover {
-    background-color: #333;
-    color: #fff;
+
+  .collection-item {
+    width: 100%; /* Каждая коллекция будет занимать всю ширину на мобильных устройствах */
   }
-  
+
+  .collection-overlay-text {
+    font-size: 1.5rem; /* Уменьшаем размер текста в оверлее */
+  }
+
+  .discover-link {
+    font-size: 1rem; /* Уменьшаем размер кнопки на мобильных устройствах */
+    padding: 0.5rem 1rem;
+  }
+}

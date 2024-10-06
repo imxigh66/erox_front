@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
 import { Box, Button, Grid, Paper, TextField, Typography, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
-import './securitySettings.css'; // Импортируем CSS для кастомных стилей
-import { сhangePassword, deleteAccount } from '../../../Api/authApi'; // Импортируем функцию для смены пароля и удаления аккаунта
-import { useNavigate } from 'react-router-dom'; // Для перенаправления
+import './securitySettings.css';
+import { сhangePassword, deleteAccount } from '../../../Api/authApi';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next'; // Импортируем хук для перевода
 
 const SecuritySettings = () => {
+  const { t } = useTranslation(); // Используем хук для перевода
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
-  const [openDialog, setOpenDialog] = useState(false); // Состояние для модального окна подтверждения
-  const navigate = useNavigate(); // Для навигации
+  const [openDialog, setOpenDialog] = useState(false);
+  const navigate = useNavigate();
 
-  // Обработчик смены пароля
   const handleChangePassword = async () => {
     if (newPassword !== confirmNewPassword) {
-      alert("New password and confirmation do not match!");
+      alert(t('passwordMismatch')); // Перевод для несоответствия паролей
       return;
     }
 
@@ -26,38 +27,36 @@ const SecuritySettings = () => {
       });
 
       if (response.status === 204) {
-        alert("Password changed successfully!");
+        alert(t('passwordChangeSuccess')); // Перевод для успешной смены пароля
       } else {
-        alert("Failed to change password.");
+        alert(t('passwordChangeError')); // Перевод для ошибки смены пароля
       }
     } catch (error) {
       console.error("Error changing password:", error);
-      alert("An error occurred while changing password.");
+      alert(t('passwordChangeError'));
     }
   };
 
   const handleDeleteAccount = async () => {
     try {
       const response = await deleteAccount();
-      if (response.status === 204) { // Обработка успешного ответа с кодом 204
-        alert("Account deleted successfully!");
-        navigate('/signin'); // Перенаправление на страницу входа после удаления
+      if (response.status === 204) {
+        alert(t('accountDeleteSuccess')); // Перевод для успешного удаления аккаунта
+        navigate('/signin');
       } else {
-        alert("Failed to delete account.");
-        console.error("Delete account response:", response); // Логируем ответ для диагностики
+        alert(t('accountDeleteError')); // Перевод для ошибки удаления аккаунта
+        console.error("Delete account response:", response);
       }
     } catch (error) {
       console.error("Error deleting account:", error);
-      alert("An error occurred while deleting account.");
+      alert(t('accountDeleteError'));
     }
   };
-  
-  // Открытие модального окна
+
   const handleOpenDialog = () => {
     setOpenDialog(true);
   };
 
-  // Закрытие модального окна
   const handleCloseDialog = () => {
     setOpenDialog(false);
   };
@@ -66,39 +65,39 @@ const SecuritySettings = () => {
     <Grid container spacing={3} className="security-settings-container">
       <Grid item xs={12} md={8}>
         <Paper className="security-settings-paper">
-          <Typography variant="h6" gutterBottom>Change Password</Typography>
+          <Typography variant="h6" gutterBottom>{t('changePassword')}</Typography>
           <Grid container spacing={2}>
             <Grid item xs={12}>
               <TextField
                 fullWidth
-                label="Current password"
+                label={t('currentPassword')}
                 type="password"
                 variant="outlined"
                 className="custom-input"
                 value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)} // Обновляем состояние
+                onChange={(e) => setCurrentPassword(e.target.value)}
               />
             </Grid>
             <Grid item xs={6}>
               <TextField
                 fullWidth
-                label="New Password"
+                label={t('newPassword')}
                 type="password"
                 variant="outlined"
                 className="custom-input"
                 value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)} // Обновляем состояние
+                onChange={(e) => setNewPassword(e.target.value)}
               />
             </Grid>
             <Grid item xs={6}>
               <TextField
                 fullWidth
-                label="Re-enter New Password"
+                label={t('reenterNewPassword')}
                 type="password"
                 variant="outlined"
                 className="custom-input"
                 value={confirmNewPassword}
-                onChange={(e) => setConfirmNewPassword(e.target.value)} // Обновляем состояние
+                onChange={(e) => setConfirmNewPassword(e.target.value)}
               />
             </Grid>
             <Grid item xs={12}>
@@ -106,9 +105,9 @@ const SecuritySettings = () => {
                 variant="contained"
                 color="primary"
                 className="custom-button"
-                onClick={handleChangePassword} // Вызываем обработчик смены пароля
+                onClick={handleChangePassword}
               >
-                Change Password
+                {t('changePasswordButton')}
               </Button>
             </Grid>
           </Grid>
@@ -116,38 +115,34 @@ const SecuritySettings = () => {
       </Grid>
       <Grid item xs={12} md={4}>
         <Paper className="security-settings-paper">
-          <Typography variant="h6" gutterBottom>Delete Account</Typography>
+          <Typography variant="h6" gutterBottom>{t('deleteAccount')}</Typography>
           <Typography variant="body2" gutterBottom>
-            To deactivate your account, first delete its resources. If you are the only owner of any teams, either assign another owner or deactivate the team.
+            {t('deleteAccountDescription')}
           </Typography>
           <Button
             variant="contained"
             color="error"
             className="custom-button"
-            onClick={handleOpenDialog} // Открываем модальное окно для подтверждения удаления
+            onClick={handleOpenDialog}
           >
-            Deactivate Account
+            {t('deactivateAccount')}
           </Button>
         </Paper>
       </Grid>
 
-      {/* Модальное окно подтверждения удаления аккаунта */}
-      <Dialog
-        open={openDialog}
-        onClose={handleCloseDialog}
-      >
-        <DialogTitle>Confirm Account Deletion</DialogTitle>
+      <Dialog open={openDialog} onClose={handleCloseDialog}>
+        <DialogTitle>{t('confirmDeletion')}</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Are you sure you want to delete your account? This action cannot be undone.
+            {t('deletionWarning')}
           </DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCloseDialog} color="primary">
-            Cancel
+            {t('cancel')}
           </Button>
           <Button onClick={handleDeleteAccount} color="error">
-            Delete
+            {t('delete')}
           </Button>
         </DialogActions>
       </Dialog>

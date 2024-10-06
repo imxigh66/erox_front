@@ -44,3 +44,30 @@
 .pagination-button:hover {
     background-color: #f0f0f0;
 }
+
+/* Мобильные стили */
+@media (max-width: 768px) {
+    .shopping-listing {
+        grid-template-columns: repeat(2, 1fr); /* Две колонки для карточек продуктов */
+        gap: 15px; /* Уменьшенное расстояние между карточками */
+      
+    }
+
+    .pagination-button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .shopping-listing {
+        grid-template-columns: repeat(1, 1fr); /* Одна колонка для карточек продуктов */
+        gap: 10px; /* Уменьшенное расстояние между карточками */
+        padding-right: 60px; /* Сдвиг карточек немного правее */
+    }
+
+    .pagination-button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}

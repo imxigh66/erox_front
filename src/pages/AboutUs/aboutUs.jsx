@@ -1,12 +1,9 @@
 import React from 'react';
 import DespreNoi from './Company/about_company';
-import Magazine from './Company/shop';
-import Livrare from './Asist/delivery';
-import Garantie from './Asist/garanty';
+
 
 import { Container, Box, Typography, Button } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { Link } from 'react-router-dom';
+
 import './aboutus.css';
 import { useTranslation } from 'react-i18next';
 const AboutUs = () => {

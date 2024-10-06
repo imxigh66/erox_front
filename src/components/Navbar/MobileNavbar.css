@@ -12,7 +12,7 @@
 
 
 .MuiDrawer-paper {
-    background-color: rgba(0, 0, 0, 0.8) !important; /* Добавляем полупрозрачный фон */
+    background-color: rgb(9, 9, 9) !important; /* Добавляем полупрозрачный фон */
     color: #fff; /* Убедитесь, что текст белый и контрастирует с фоном */
   }
   

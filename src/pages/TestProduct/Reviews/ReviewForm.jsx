@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, Typography, RadioGroup, FormControlLabel, Radio, Box } from '@mui/material';
+import { Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next'; // Import the useTranslation hook
 import './ReviewForm.css';
 
 const ReviewForm = ({ productId, onSubmit }) => {
+    const { t } = useTranslation(); // Use the translation hook
     const [open, setOpen] = useState(false);
     const [newReview, setNewReview] = useState({
         title: '',
         text: '',
-        rating: '5', // Рейтинг по умолчанию
+        rating: '5', // Default rating
         isApproved: true,
     });
 
@@ -24,28 +26,32 @@ const ReviewForm = ({ productId, onSubmit }) => {
             productId: productId,
         };
 
-        console.log("Отправляемый отзыв:", reviewToSubmit);
+        console.log('Review being submitted:', reviewToSubmit);
         onSubmit(reviewToSubmit);
         setOpen(false);
-        setNewReview({ title: '', text: '', rating: '5', isApproved: true }); // Сброс формы после отправки
+        setNewReview({ title: '', text: '', rating: '5', isApproved: true }); // Reset form after submission
     };
 
     return (
         <>
-            <Button variant="contained" color="primary" onClick={() => setOpen(true)} style={{ backgroundColor: 'black', color: 'white', marginTop: '20px' }}>
-            Adauga o recenzie
+            <Button
+                variant="contained"
+                color="primary"
+                onClick={() => setOpen(true)}
+                style={{ backgroundColor: 'black', color: 'white', marginTop: '20px' }}
+            >
+                {t('addReview')}
             </Button>
             <Dialog open={open} onClose={() => setOpen(false)} className="review-dialog">
-                <DialogTitle>Adauga o recenzie</DialogTitle>
+                <DialogTitle>{t('addReview')}</DialogTitle>
                 <DialogContent>
                     <Typography variant="body1" color="textSecondary">
-                        Numai clienții înregistrați pot scrie recenzii
+                        {t('onlyRegisteredCustomers')}
                     </Typography>
-                   
                     <TextField
                         margin="dense"
                         name="text"
-                        label="Text recenzie"
+                        label={t('reviewText')}
                         type="text"
                         fullWidth
                         multiline
@@ -55,14 +61,13 @@ const ReviewForm = ({ productId, onSubmit }) => {
                         onChange={handleChange}
                         style={{ marginBottom: '20px' }}
                     />
-                   
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={() => setOpen(false)} style={{ backgroundColor: 'black', color: 'white' }}>
-                        Отмена
+                        {t('cancels')}
                     </Button>
                     <Button onClick={handleSubmit} style={{ backgroundColor: 'black', color: 'white' }}>
-                        Отправить
+                        {t('submit')}
                     </Button>
                 </DialogActions>
             </Dialog>

@@ -1,23 +1,34 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next'; // Импортируем хук useTranslation
 import './ProductCard.css';
 import Button from '@mui/material/Button';
 
 const ProductCard = ({ product }) => {
-    console.log("Product Data:", product);
+    const { i18n } = useTranslation(); // Получаем объект i18n для текущего языка
+
     if (!product) {
         console.error('ProductCard received undefined product:', product);
         return null;
     }
+
+    // Сопоставление кодов языков i18n с кодами языков в базе данных
+    const languageMapping = {
+        en: 2,
+        it: 3,
+        ru: 1,
+        ro: 0,
+    };
 
     // Форматирование цены
     const formatPrice = (price) => {
         return price > 0 ? `${price} L` : 'Цена не указана';
     };
 
-    // Получаем название продукта на первом доступном языке
+    // Получаем название продукта на текущем языке
+    const currentLanguageCode = languageMapping[i18n.language];
     const productName = product.names && product.names.length > 0 
-        ? product.names[0].title 
+        ? product.names.find(name => name.languageCode === currentLanguageCode)?.title || 'Название не указано'
         : 'Название не указано';
 
     // Первое и второе изображение

@@ -6,6 +6,7 @@ import './homePageAdmin.css';
 import RevenueStats from './RevenueStats';
 import CntUsers from './CntUsers.jsx';
 import TopClients from './TopClientsComponent.jsx';
+import ErrorBoundary from '../../../ErrorBoundary.jsx'
 
 function HomePageAdmin() {
   return (
@@ -15,7 +16,10 @@ function HomePageAdmin() {
       <TopSelling/>
       <RevenueStats />
       <CntUsers/>
-      <TopClients/>
+      <ErrorBoundary>
+  <TopClients />
+</ErrorBoundary>
+
     </Grid>
   );
 }

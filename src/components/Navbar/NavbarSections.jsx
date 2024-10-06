@@ -3,8 +3,8 @@ import { Box } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next'; // Импортируем хук для переводов
 import './Navbar.css';
-import MenShose from '../ContentHome/image/men.jpg';
-import WShose from '../ContentHome/image/adidasi.jpg';
+import MenShose from '../../assets/new1.png';
+import WShose from '../../assets/new2.png';
 
 const NavbarSections = () => {
   const { t } = useTranslation(); // Используем хук для работы с переводами
@@ -13,34 +13,24 @@ const NavbarSections = () => {
   const [showMenCategories, setShowMenCategories] = useState(false);
   const navigate = useNavigate();
 
-  // Категории
-  const womenSpringSummerCategories = [
-    t("pantofi"), t("stiletto"), t("adidasi"), t("loaferi"), t("sandale"), t("slapi")
-  ];
-  const womenFallWinterCategories = [
-    t("cizme"), t("botine")
-  ];
-
-  const menSpringSummerCategories = [
-    t("pantofi"), t("stiletto"), t("adidasi"), t("loaferi"), t("sandale"), t("slapi")
-  ];
-  const menFallWinterCategories = [
-    t("cizme"), t("botine")
-  ];
-
-  const handleCategoryClick = (category) => {
+  const handleCategoryClick = (category, sex) => {
     const formattedCategory = category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
-    navigate(`/shopping-listing?category=${formattedCategory}`);
+    navigate(`/shopping-listing?category=${formattedCategory}&sex=${sex}`);
   };
 
-  const toggleWomenCategories = () => {
-    setShowWomenCategories(!showWomenCategories);
-    setShowMenCategories(false); // Скрываем мужские категории при открытии женских
+  const handleMouseEnterWomen = () => {
+    setShowWomenCategories(true);
+    setShowMenCategories(false); // Скрываем мужские категории при наведении на женские
   };
 
-  const toggleMenCategories = () => {
-    setShowMenCategories(!showMenCategories);
-    setShowWomenCategories(false); // Скрываем женские категории при открытии мужских
+  const handleMouseEnterMen = () => {
+    setShowMenCategories(true);
+    setShowWomenCategories(false); // Скрываем женские категории при наведении на мужские
+  };
+
+  const handleMouseLeave = () => {
+    setShowWomenCategories(false);
+    setShowMenCategories(false); // Скрываем все категории при уходе мыши
   };
 
   useEffect(() => {
@@ -51,29 +41,57 @@ const NavbarSections = () => {
         setVisible(true); // Изменено на true, чтобы всегда было видно
       }
     };
-  
+
     window.addEventListener('scroll', handleScroll);
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
+  // Стили для категорий
+  const categoryItemStyle = {
+    position: 'relative',
+    padding: '5px 0',
+    cursor: 'pointer',
+    transition: 'color 0.3s ease',
+    fontSize: '30px',
+  };
+
+  const categoryItemHoverStyle = {
+    color: '#555',
+    borderBottom: '2px solid black',
+  };
+
   return (
-    <Box className={`navbar-sections ${visible ? 'visible' : ''}`} style={{ zIndex: 900 }}>
+    <Box
+      className={`navbar-sections ${visible ? 'visible' : ''}`}
+      style={{ zIndex: 900 }}
+      onMouseLeave={handleMouseLeave} // Закрываем категории при уходе курсора с секции
+    >
       <div className="navbar-container">
-        <div className="dropdown">
-          <button className="dropdown-button" onClick={toggleWomenCategories}>{t("women")}</button>
+        <div
+          className="dropdown"
+          onMouseEnter={handleMouseEnterWomen} // Открываем категории для женщин при наведении
+        >
+          <button className="dropdown-button">{t('women')}</button>
         </div>
-        <div className="dropdown">
-          <button className="dropdown-button" onClick={toggleMenCategories}>{t("men")}</button>
+        <div
+          className="dropdown"
+          onMouseEnter={handleMouseEnterMen} // Открываем категории для мужчин при наведении
+        >
+          <button className="dropdown-button">{t('men')}</button>
         </div>
         <div className="dropdown">
           <Link to="/about-us" className="dropdown-button" style={{ textDecoration: 'none' }}>
-            {t("aboutUs")}
+            {t('aboutUs')}
           </Link>
-          <Link to="/gift-card" className="dropdown-button" style={{ textDecoration: 'none' }}>
-            {t("giftCard")}
-          </Link>
+          <button
+            className="dropdown-button"
+            onClick={() => handleCategoryClick('GiftVaucher', 2)} // Обработчик для GiftCard
+            style={{ textDecoration: 'none' }}
+          >
+            {t('giftCard')}
+          </button>
         </div>
       </div>
 
@@ -81,29 +99,39 @@ const NavbarSections = () => {
       {showWomenCategories && (
         <Box className="dropdown-box">
           <Box className="categories-with-image">
-            <div className="category-list">
-              <span className="category-title">{t("springSummer")}</span>
-              <ul>
-                {womenSpringSummerCategories.map((item) => (
-                  <li key={item}>
-                    <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="category-list">
-              <span className="category-title">{t("fallWinter")}</span>
-              <ul>
-                {womenFallWinterCategories.map((item) => (
-                  <li key={item}>
-                    <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             <img src={WShose} alt="Women Category" className="category-image" />
+            <div className="category-list">
+              <ul>
+                <li
+                  style={categoryItemStyle}
+                  onClick={() => handleCategoryClick('Boots', 0)}
+                  onMouseEnter={(e) => {
+                    e.target.style.color = categoryItemHoverStyle.color;
+                    e.target.style.borderBottom = categoryItemHoverStyle.borderBottom;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.color = '#000';
+                    e.target.style.borderBottom = 'none';
+                  }}
+                >
+                  {t('botine')}
+                </li>
+                <li
+                  style={categoryItemStyle}
+                  onClick={() => handleCategoryClick('Cizme', 0)}
+                  onMouseEnter={(e) => {
+                    e.target.style.color = categoryItemHoverStyle.color;
+                    e.target.style.borderBottom = categoryItemHoverStyle.borderBottom;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.color = '#000';
+                    e.target.style.borderBottom = 'none';
+                  }}
+                >
+                  {t('cizme')}
+                </li>
+              </ul>
+            </div>
           </Box>
         </Box>
       )}
@@ -113,24 +141,35 @@ const NavbarSections = () => {
         <Box className="dropdown-box">
           <Box className="categories-with-image">
             <div className="category-list">
-              <span className="category-title">{t("springSummer")}</span>
               <ul>
-                {menSpringSummerCategories.map((item) => (
-                  <li key={item}>
-                    <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="category-list">
-              <span className="category-title">{t("fallWinter")}</span>
-              <ul>
-                {menFallWinterCategories.map((item) => (
-                  <li key={item}>
-                    <Link to={`/shopping-listing?category=${item.toLowerCase().replace(/ /g, '-')}`}>{item}</Link>
-                  </li>
-                ))}
+                <li
+                  style={categoryItemStyle}
+                  onClick={() => handleCategoryClick('Ghete', 1)}
+                  onMouseEnter={(e) => {
+                    e.target.style.color = categoryItemHoverStyle.color;
+                    e.target.style.borderBottom = categoryItemHoverStyle.borderBottom;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.color = '#000';
+                    e.target.style.borderBottom = 'none';
+                  }}
+                >
+                  {t('botine')}
+                </li>
+                <li
+                  style={categoryItemStyle}
+                  onClick={() => handleCategoryClick('Pantofi', 1)}
+                  onMouseEnter={(e) => {
+                    e.target.style.color = categoryItemHoverStyle.color;
+                    e.target.style.borderBottom = categoryItemHoverStyle.borderBottom;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.color = '#000';
+                    e.target.style.borderBottom = 'none';
+                  }}
+                >
+                  {t('pantofi')}
+                </li>
               </ul>
             </div>
 
