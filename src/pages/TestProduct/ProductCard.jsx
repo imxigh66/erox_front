@@ -33,11 +33,11 @@ const ProductCard = ({ product }) => {
 
     // Первое и второе изображение
     const productImage = product.images && product.images.length > 0 
-        ? `http://localhost:999${product.images[0]}` 
+        ? `http://51.222.86.61${product.images[0]}` 
         : 'path/to/default-image.jpg';
         
     const productImageHover = product.images && product.images.length > 1 
-        ? `http://localhost:999${product.images[1]}` 
+        ? `http://51.222.86.61${product.images[1]}` 
         : productImage; // Если нет второго изображения, показываем первое
 
     return (

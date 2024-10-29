@@ -200,7 +200,7 @@ const OrdersTable = () => {
                         <p><b>Quantity:</b> {item.quantity}</p>
                         <p><b>Size:</b> {item.size.size}</p>
                         <img 
-                          src={`http://localhost:999/${item.images[0]}`} 
+                          src={`http://51.222.86.61/${item.images[0]}`} 
                           alt="Product" 
                           style={{ width: '100px', height: '100px' }} 
                         />

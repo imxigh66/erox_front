@@ -110,7 +110,7 @@ const Cart = ({ isOpen, onClose }) => {
                 <ListItem key={index} data-sizeid={sizeId} alignItems="flex-start" sx={{ color: '#fff' }}>
                   <RouterLink to={`/product/${item.productId}`} onClick={onClose}>
                     <img
-                      src={`http://localhost:999/${item.images[0]}`}
+                      src={`http://51.222.86.61/${item.images[0]}`}
                       alt={productName}
                       style={{ width: '60px', height: '60px', objectFit: 'cover', marginRight: '16px', borderRadius: '8px' }}
                     />

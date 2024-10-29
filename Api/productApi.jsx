@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const BASE_URL = 'http://eroxshoes.com:5000/api/v1/Product'; // URL для API
+
+const BASE_URL = 'http://51.222.86.61/api/v1/Product'; // URL для API
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
@@ -12,7 +13,7 @@ export const addProduct = (productData) => {
 };
 
 export const getProduct = () => {
-    return apiClient.get('/GetAllProducts'); // Предполагается, что этот путь возвращает все продукты
+    return apiClient.get('/GetAllProducts'); // Предполагается, что этот путь возвращает все продуктыpm run dev
   };
 
   export const updateProduct = (id, updatedData) => {

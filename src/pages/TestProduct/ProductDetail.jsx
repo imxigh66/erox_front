@@ -162,7 +162,7 @@ const ProductDetails = () => {
                         {product.images.map((image, index) => (
                             <img 
                                 key={index} 
-                                src={`http://localhost:999/${image}`}
+                                src={`http://51.222.86.61/${image}`}
                                 alt={`Thumbnail ${index + 1}`}
                                 className={`thumbnail ${currentImageIndex === index ? 'active' : ''}`}
                                 onClick={() => handleThumbnailClick(index)}
@@ -173,7 +173,7 @@ const ProductDetails = () => {
                 <Grid item xs={12} md={6}>
                     <div className="product-image-container" onMouseMove={handleMouseMove} onClick={toggleZoom}>
                         <img 
-                            src={`http://localhost:999/${product.images[currentImageIndex]}`}
+                            src={`http://51.222.86.61/${product.images[currentImageIndex]}`}
                             alt={product.names && product.names.length > 0 
                                 ? `${product.names[0].title} - ${currentImageIndex + 1}` 
                                 : `Product Image ${currentImageIndex + 1}`} 
