@@ -5,8 +5,9 @@ import { imagetools } from 'vite-imagetools';
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: 'eroxshoes.com',
-    port: 443,  // HTTPS порт по умолчанию
-    https: true,  // Включение HTTPS с самоподписанным сертификатом
+      host: '51.222.86.61',
+      port: 8080,
+      https: false, // Отключите HTTPS, если ваш сервер работает на HTTP
   },
 });
+

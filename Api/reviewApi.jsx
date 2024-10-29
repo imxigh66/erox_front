@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = 'http://51.222.86.61/api/v1/Product'; // URL для API
+const BASE_URL = 'https://api.eroxshoes.com/api/v1/Product'; // URL для API
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,

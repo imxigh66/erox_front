@@ -156,7 +156,7 @@ const ProductTable = ({ search }) => {
                       ? row.category?.names?.[0]?.title || 'Категория не указана'
                       : column.id === 'images'
                       ? row.images?.map((image, idx) => (
-                          <img key={idx} src={`http://51.222.86.61/${image}`} alt="product" style={{ width: '50px', marginRight: '8px' }} />
+                          <img key={idx} src={`https://api.eroxshoes.com/${image}`} alt="product" style={{ width: '50px', marginRight: '8px' }} />
                         )) || 'Изображения отсутствуют'
                       : row[column.id]}
                   </TableCell>

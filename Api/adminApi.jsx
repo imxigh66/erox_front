@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Используем базовый URL для всех запросов
 const apiClient = axios.create({
-    baseURL: 'http://51.222.86.61/api/v1/Admin',
+    baseURL: 'https://api.eroxshoes.com/api/v1/Admin',
     headers: {
         'Content-Type': 'application/json'
     },

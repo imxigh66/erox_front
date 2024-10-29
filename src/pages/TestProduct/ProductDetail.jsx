@@ -173,7 +173,7 @@ const ProductDetails = () => {
                 <Grid item xs={12} md={6}>
                     <div className="product-image-container" onMouseMove={handleMouseMove} onClick={toggleZoom}>
                         <img 
-                            src={`http://51.222.86.61/${product.images[currentImageIndex]}`}
+                            src={`https://api.eroxshoes.com/${product.images[currentImageIndex]}`}
                             alt={product.names && product.names.length > 0 
                                 ? `${product.names[0].title} - ${currentImageIndex + 1}` 
                                 : `Product Image ${currentImageIndex + 1}`} 
