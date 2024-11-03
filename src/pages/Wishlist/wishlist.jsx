@@ -104,7 +104,7 @@ const SavedItems = () => {
           {wishlist.map((item) => {
             // Находим название продукта на текущем языке
             const productName = item.names?.find(name => name.languageCode === currentLanguageCode)?.title || t('productNotFound');
-            const imageUrl = item.images && item.images.length > 0 ? `https://api.eroxshoes.com/${item.images[0]}` : 'path/to/default-image.jpg';
+            const imageUrl = item.images && item.images.length > 0 ? item.images[0] : 'path/to/default-image.jpg';
             const finalPrice = item.discountPrice || item.price;
 
             return (

@@ -302,7 +302,7 @@ const Checkout = () => {
             const product = products[item.productId];
             const productName = item.names && item.names.length > 0 ? item.names[0].title : t('checkout.unknownProduct');
             const sizeText = item.sizes && item.sizes.length > 0 ? item.sizes[0].size : 'N/A';
-            const imageUrl = item.images && item.images.length > 0 ? `https://api.eroxshoes.com/${item.images[0]}` : 'path/to/default-image.jpg';
+            const imageUrl = item.images && item.images.length > 0 ? item.images[0] : 'path/to/default-image.jpg';
             const finalPrice = item.discountPrice > 0 ? item.discountPrice : item.price;
             const hasDiscount = item.discountPrice > 0;
             return (

@@ -162,7 +162,7 @@ const ProductDetails = () => {
                         {product.images.map((image, index) => (
                             <img 
                                 key={index} 
-                                src={`http://51.222.86.61/${image}`}
+                                src={image}
                                 alt={`Thumbnail ${index + 1}`}
                                 className={`thumbnail ${currentImageIndex === index ? 'active' : ''}`}
                                 onClick={() => handleThumbnailClick(index)}
@@ -173,7 +173,7 @@ const ProductDetails = () => {
                 <Grid item xs={12} md={6}>
                     <div className="product-image-container" onMouseMove={handleMouseMove} onClick={toggleZoom}>
                         <img 
-                            src={`https://api.eroxshoes.com/${product.images[currentImageIndex]}`}
+                            src={product.images[currentImageIndex]}
                             alt={product.names && product.names.length > 0 
                                 ? `${product.names[0].title} - ${currentImageIndex + 1}` 
                                 : `Product Image ${currentImageIndex + 1}`} 

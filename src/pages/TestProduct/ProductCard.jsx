@@ -33,11 +33,11 @@ const ProductCard = ({ product }) => {
 
     // Первое и второе изображение
     const productImage = product.images && product.images.length > 0 
-        ? `https://api.eroxshoes.com/${product.images[0]}` 
+        ? product.images[0] 
         : 'path/to/default-image.jpg';
         
     const productImageHover = product.images && product.images.length > 1 
-        ? `https://api.eroxshoes.com/${product.images[1]}` 
+        ? product.images[1]
         : productImage; // Если нет второго изображения, показываем первое
 
     return (
