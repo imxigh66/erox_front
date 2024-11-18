@@ -28,7 +28,7 @@ const TopSellingProducts = () => {
                         <div className="product-image">
                             {/* Проверяем, есть ли изображение. Если нет, используем заглушку */}
                             <img 
-                                src={product.images ? `https://api.eroxshoes.com/${product.images}` : 'https://via.placeholder.com/50'} 
+                                src={product.images ? product.images : 'https://via.placeholder.com/50'} 
                                 alt={product.productName} 
                             />
                         </div>

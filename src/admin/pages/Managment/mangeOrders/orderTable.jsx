@@ -200,7 +200,7 @@ const OrdersTable = () => {
                         <p><b>Quantity:</b> {item.quantity}</p>
                         <p><b>Size:</b> {item.size.size}</p>
                         <img 
-                          src={`https://api.eroxshoes.com/${item.images[0]}`} 
+                          src={item.images[0]}
                           alt="Product" 
                           style={{ width: '100px', height: '100px' }} 
                         />

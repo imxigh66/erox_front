@@ -3,23 +3,24 @@ import { Grid, Typography, Box, IconButton, Button, Accordion, AccordionSummary,
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useParams } from 'react-router-dom';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import AddIcon from '@mui/icons-material/Add'; // Иконка плюс
-import RemoveIcon from '@mui/icons-material/Remove'; // Иконка минус
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
+
 import { getProductbyFilter } from '../../../Api/productApi';
 import { getCurrentUser } from '../../../Api/authApi';
 import { addProductToWishlist } from '../../../Api/wishlistApi';
 import { addProductToCard } from '../../../Api/cartApi';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
-import CloseIcon from '@mui/icons-material/Close'; // Иконка крестика
-import SearchIcon from '@mui/icons-material/Search'; // Иконка лупы
-import { useTranslation } from 'react-i18next'; 
+import CloseIcon from '@mui/icons-material/Close';
+import SearchIcon from '@mui/icons-material/Search';
+import { useTranslation } from 'react-i18next';
 
 import Reviews from '../TestProduct/Reviews/Reviews';
 import './ProductDetail.css';
 
 const ProductDetails = () => {
     const { id } = useParams();
-     const { i18n } = useTranslation();
+    const { i18n } = useTranslation();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -28,9 +29,9 @@ const ProductDetails = () => {
     const [quantity, setQuantity] = useState(1);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [transformOrigin, setTransformOrigin] = useState("center");
-    const [isZoomed, setIsZoomed] = useState(false); 
+    const [isZoomed, setIsZoomed] = useState(false);
     const [expanded, setExpanded] = useState(false);
-
+    
     const languageMapping = {
         en: 2,
         it: 3,
@@ -52,7 +53,10 @@ const ProductDetails = () => {
             try {
                 const response = await getProductbyFilter(`?id=${id}`);
                 if (response.data && response.data.length > 0) {
-                    setProduct(response.data[0]);
+                    setProduct({
+                        ...response.data[0],
+                        images: response.data[0].images || [] // Убедитесь, что images существует
+                    });
                 } else {
                     setError('Product not found');
                 }
@@ -76,8 +80,9 @@ const ProductDetails = () => {
     };
 
     const handleAccordionToggle = () => {
-        setExpanded(!expanded); // Переключаем состояние аккордеона
+        setExpanded(!expanded);
     };
+
     const handleAddToWishlist = async () => {
         if (userId && product) {
             const productData = {
@@ -85,7 +90,6 @@ const ProductDetails = () => {
                 productId: product.productId,
                 quantity: 1,
             };
-    
             try {
                 await addProductToWishlist(productData);
                 alert('Product added to wishlist!');
@@ -94,12 +98,10 @@ const ProductDetails = () => {
                 alert('Failed to add product to wishlist.');
             }
         } else {
-            console.error('User ID or product data is missing.');
             alert('User is not logged in or product data is missing.');
         }
     };
 
-    
     const handleAddToCart = async () => {
         if (userId && product) {
             const productData = {
@@ -108,19 +110,14 @@ const ProductDetails = () => {
                 quantity: quantity,
                 productSizeId: selectedSize || null
             };
-    
             try {
                 await addProductToCard(productData);
                 alert('Product added to cart!');
             } catch (error) {
                 console.error('Error adding product to cart:', error);
-                if (error.response) {
-                    console.error('Response data:', error.response.data);
-                }
                 alert('Failed to add product to cart.');
             }
         } else {
-            console.error('User ID or product data is missing.');
             alert('User is not logged in or product data is missing.');
         }
     };
@@ -136,12 +133,15 @@ const ProductDetails = () => {
     const handleThumbnailClick = (index) => {
         setCurrentImageIndex(index);
     };
+
     const toggleZoom = () => {
-        setIsZoomed(!isZoomed); // Переключаем состояние увеличения
+        setIsZoomed(!isZoomed);
     };
+
     const currentLanguageCode = languageMapping[i18n.language];
     const productName = product?.names?.find(name => name.languageCode === currentLanguageCode)?.title || 'Название не указано';
     const productDescription = product?.descriptions?.find(description => description.languageCode === currentLanguageCode)?.title || 'Описание не указано';
+
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -161,8 +161,8 @@ const ProductDetails = () => {
                     <div className="thumbnail-container">
                         {product.images.map((image, index) => (
                             <img 
-                                key={index} 
-                                src={image}
+                                key={index}
+                                src={image.startsWith("http://") ? image.replace("http://", "https://") : image}
                                 alt={`Thumbnail ${index + 1}`}
                                 className={`thumbnail ${currentImageIndex === index ? 'active' : ''}`}
                                 onClick={() => handleThumbnailClick(index)}
@@ -172,14 +172,16 @@ const ProductDetails = () => {
                 </Grid>
                 <Grid item xs={12} md={6}>
                     <div className="product-image-container" onMouseMove={handleMouseMove} onClick={toggleZoom}>
-                        <img 
-                            src={product.images[currentImageIndex]}
-                            alt={product.names && product.names.length > 0 
-                                ? `${product.names[0].title} - ${currentImageIndex + 1}` 
-                                : `Product Image ${currentImageIndex + 1}`} 
-                            className={`product-image main-image ${isZoomed ? 'zoomed' : ''}`} 
-                            style={{ transformOrigin }}
-                        />
+                        {product.images.length > 0 && (
+                            <img 
+                                src={product.images[currentImageIndex]}
+                                alt={product.names && product.names.length > 0 
+                                    ? `${product.names[0].title} - ${currentImageIndex + 1}` 
+                                    : `Product Image ${currentImageIndex + 1}`}
+                                className={`product-image main-image ${isZoomed ? 'zoomed' : ''}`}
+                                style={{ transformOrigin }}
+                            />
+                        )}
                         <IconButton className="zoom-button" onClick={toggleZoom}>
                             {isZoomed ? <CloseIcon fontSize="large" /> : <SearchIcon fontSize="large" />}
                         </IconButton>
@@ -187,7 +189,7 @@ const ProductDetails = () => {
                 </Grid>
                 <Grid item xs={12} md={4}>
                     <div className="product-info">
-                    <Typography variant="h4" component="h1">
+                        <Typography variant="h4" component="h1">
                             {productName}
                         </Typography>
                         {product.discountPrice && product.discountPrice > 0 ? (
@@ -204,18 +206,14 @@ const ProductDetails = () => {
                                 Pret: {product.price} MDL
                             </Typography>
                         )}
-                       
                         <div className="product-category">
                             <Typography variant="body1">
-                                Category: {product.category && product.category.names && product.category.names.length > 0 ? product.category.names[0].title : 'Not specified'}
+                                Category: {product.category?.names?.[0]?.title || 'Not specified'}
                             </Typography>
                         </div>
                         <div className="product-season">
                             <Typography variant="body1">Season: {product.season || 'Not specified'}</Typography>
                         </div>
-                       
-                        
-                       
                         <div className="product-size">
                             <Typography variant="body1" component="label">
                                 Mărime *
@@ -253,21 +251,19 @@ const ProductDetails = () => {
                             </Box>
                         </div>
                         <Box mt={2}>
-                        <IconButton className="add-to-cart" aria-label="add to favorites" onClick={handleAddToCart}>
-    <AddShoppingCartIcon fontSize="large" style={{ color: 'black' }}/>
-</IconButton>
-
-<IconButton className="wishlist-button" aria-label="add to favorites" onClick={handleAddToWishlist}>
-    <FavoriteIcon fontSize="large" style={{ color: 'black' }} />
-</IconButton>
-
+                            <IconButton className="add-to-cart" aria-label="add to favorites" onClick={handleAddToCart}>
+                                <AddShoppingCartIcon fontSize="large" style={{ color: 'black' }}/>
+                            </IconButton>
+                            <IconButton className="wishlist-button" aria-label="add to favorites" onClick={handleAddToWishlist}>
+                                <FavoriteIcon fontSize="large" style={{ color: 'black' }} />
+                            </IconButton>
                         </Box>
                         <Accordion expanded={expanded} onChange={handleAccordionToggle}>
                             <AccordionSummary expandIcon={expanded ? <RemoveIcon style={{ color: 'black' }}/> : <AddIcon style={{ color: 'black' }}/>}>
                                 <Typography>Product Details</Typography>
                             </AccordionSummary>
                             <AccordionDetails>
-                            <Typography variant="body2">
+                                <Typography variant="body2">
                                     {productDescription}
                                 </Typography>
                                 <Typography variant="body2">

@@ -6,6 +6,8 @@ import Footer from './components/Footer'; // Импортируем Footer
 import './App.css';
 import Cart from './pages/Cart/cart'; // ваш компонент Cart
 
+
+
 const App = () => {
   const location = useLocation();
   const [cartOpen, setCartOpen] = useState(false);
