@@ -20,6 +20,7 @@ const Content = () => {
   const traditionTitle = "tradision_title";
   const traditionText = "tradision_text";
   const traditionFooter = "tradition_footer";
+  const newArrivals = "new_Arrivals";
 
   // Получение новых продуктов
   useEffect(() => {
@@ -66,7 +67,7 @@ const Content = () => {
 
         {/* Секция "New Arrivals" */}
         <div className="content new-arrivals-section">
-          <h2>New Arrivals</h2>
+          <h2>{t(newArrivals)}</h2>
           <div className="new-arrivals-products">
             {newProducts.map((product) => (
               <ProductCard key={product.productId} product={product} />
