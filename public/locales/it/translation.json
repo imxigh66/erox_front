@@ -255,6 +255,15 @@
   "onlyRegisteredCustomers": "Solo i clienti registrati possono scrivere recensioni",
   "reviewText": "Testo della recensione",
   "cancels": "Annulla",
-  "submit": "Invia"
+  "submit": "Invia",
+
+  "price_p":"Prezzo",
+  
+  "old_price_p":"Prezzo vecchio",
+  "category_p":"Categoria",
+  "size_p":"Taglia",
+  "quantity_p":"Quantità",
+  "details_p":"Dettagli del prodotto",
+  "article_p":"Articolo"
     
 }

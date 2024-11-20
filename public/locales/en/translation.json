@@ -260,6 +260,16 @@
   "onlyRegisteredCustomers": "Only registered customers can write reviews",
   "reviewText": "Review text",
   "cancels": "Cancel",
-  "submit": "Submit"
+  "submit": "Submit",
+
+
+  "price_p":"Price",
+  
+  "old_price_p":"Old Price",
+  "category_p":"Category",
+  "size_p":"Size",
+  "quantity_p":"Quantity",
+  "details_p":"Product Details",
+  "article_p":"Article"
 
   }

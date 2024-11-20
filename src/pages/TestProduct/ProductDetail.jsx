@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 
 import Reviews from '../TestProduct/Reviews/Reviews';
 import './ProductDetail.css';
+import { t } from 'i18next';
 
 const ProductDetails = () => {
     const { id } = useParams();
@@ -138,6 +139,15 @@ const ProductDetails = () => {
         setIsZoomed(!isZoomed);
     };
 
+    const price = "price_p";
+    const old_price = "old_price_p";
+    const category="category_p";
+    const size = "size_p";
+    const quantity_p = "quantity_p";
+    const details = "details_p";
+    const article="article_p";
+
+
     const currentLanguageCode = languageMapping[i18n.language];
     const productName = product?.names?.find(name => name.languageCode === currentLanguageCode)?.title || 'Название не указано';
     const productDescription = product?.descriptions?.find(description => description.languageCode === currentLanguageCode)?.title || 'Описание не указано';
@@ -195,20 +205,20 @@ const ProductDetails = () => {
                         {product.discountPrice && product.discountPrice > 0 ? (
                             <>
                                 <Typography variant="body1" className="old-price">
-                                    Pret vechi: <span>{product.price} MDL</span>
+                                    {t(old_price)}: <span>{product.price} MDL</span>
                                 </Typography>
                                 <Typography variant="h6" component="p" className="product-price discount">
-                                    Pret: {product.discountPrice} MDL
+                                    {t(price)}: {product.discountPrice} MDL
                                 </Typography>
                             </>
                         ) : (
                             <Typography variant="h6" component="p" className="product-price">
-                                Pret: {product.price} MDL
+                                {t(price)}: {product.price} MDL
                             </Typography>
                         )}
                         <div className="product-category">
                             <Typography variant="body1">
-                                Category: {product.category?.names?.[0]?.title || 'Not specified'}
+                                {t(category)}: {product.category?.names?.[0]?.title || 'Not specified'}
                             </Typography>
                         </div>
                         <div className="product-season">
@@ -216,7 +226,7 @@ const ProductDetails = () => {
                         </div>
                         <div className="product-size">
                             <Typography variant="body1" component="label">
-                                Mărime *
+                                {t(size)} *
                             </Typography>
                             <Box className="size-container">
                                 {product.sizes && product.sizes.map((size, index) => (
@@ -232,7 +242,7 @@ const ProductDetails = () => {
                         </div>
                         <div className="product-quantity">
                             <Typography variant="body1" component="label">
-                                Quantity
+                                {t(quantity)}
                             </Typography>
                             <Box className="quantity-selector">
                                 <IconButton
@@ -260,14 +270,14 @@ const ProductDetails = () => {
                         </Box>
                         <Accordion expanded={expanded} onChange={handleAccordionToggle}>
                             <AccordionSummary expandIcon={expanded ? <RemoveIcon style={{ color: 'black' }}/> : <AddIcon style={{ color: 'black' }}/>}>
-                                <Typography>Product Details</Typography>
+                                <Typography>{t(details)}</Typography>
                             </AccordionSummary>
                             <AccordionDetails>
                                 <Typography variant="body2">
                                     {productDescription}
                                 </Typography>
                                 <Typography variant="body2">
-                                    Articul: {product.code || 'Not specified'}
+                                    {t(article)}: {product.code || 'Not specified'}
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>

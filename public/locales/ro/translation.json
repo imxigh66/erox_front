@@ -257,6 +257,15 @@
   "onlyRegisteredCustomers": "Numai clienții înregistrați pot scrie recenzii",
   "reviewText": "Text recenzie",
   "cancels": "Anulare",
-  "submit": "Trimite"
+  "submit": "Trimite",
+
+  "price_p":"Preț",
+  
+  "old_price_p":"Preț vechi",
+  "category_p":"Categorie",
+  "size_p":"Mărime",
+  "quantity_p":"Cantitate",
+  "details_p":"Detalii produs",
+  "article_p":"Articol"
     
 }
