@@ -72,7 +72,7 @@ const BillingHistory = () => {
                 
                 {openOrderId === order.orderId && (
                   <Box className="order-details" sx={{ marginTop: 2 }}>
-                    <Typography variant="body2"><strong>{t('totalAmount')}:</strong> ${order.sum}</Typography>
+                    <Typography variant="body2"><strong>{t('totalAmount')}:</strong> MDL{order.sum}</Typography>
                     <Typography variant="body2"><strong>{t('status')}:</strong> {statusEnum[order.status]}</Typography>
                     <Typography variant="body2"><strong>{t('paymentMethod')}:</strong> {paymentMethodEnum[order.paymenentMethod]}</Typography>
                     <Typography variant="body2"><strong>{t('shippingMethod')}:</strong> {shippingMethodEnum[order.shippingMethod]}</Typography>
@@ -91,7 +91,7 @@ const BillingHistory = () => {
                             {item.images && item.images.length > 0 ? (
                               <Box sx={{ display: 'flex', gap: 2 }}>
                                 <img 
-                                  src={`http://localhost:999/${item.images[0]}`} 
+                                  src={item.images[0]}
                                   alt="Product" 
                                   width="80" 
                                 />
