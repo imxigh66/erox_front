@@ -22,7 +22,7 @@ const ProductCard = ({ product }) => {
 
     // Форматирование цены
     const formatPrice = (price) => {
-        return price > 0 ? `${price} L` : 'Цена не указана';
+        return price > 0 ? `${price} MDL` : 'Цена не указана';
     };
 
     // Получаем название продукта на текущем языке

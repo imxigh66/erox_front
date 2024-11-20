@@ -5,7 +5,7 @@ import { imagetools } from 'vite-imagetools';
 export default defineConfig({
   plugins: [react()],
   server: {
-      host: '51.222.86.61',
+      host: 'localhost',
       port: 8080,
       https: false, // Отключите HTTPS, если ваш сервер работает на HTTP
   },
