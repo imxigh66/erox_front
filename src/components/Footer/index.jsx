@@ -46,7 +46,7 @@ const Contact_="Contact";
         <div className="footer-section" id="contact">
           <h6>{t(Contact_)}</h6>
           <p>📞 (+373) 69060503</p>
-          <p>✉️ erox.moldova@mail.ru</p>
+          <p>✉️ contact@eroxshoes.com</p>
           <p>{t(Luni_Simbata)}: 10:00 - 19:00</p>
           <p>{t(Duminica_)}: 10:00 - 16:00</p>
         </div>
