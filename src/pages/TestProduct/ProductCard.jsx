@@ -40,6 +40,9 @@ const ProductCard = ({ product }) => {
         ? product.images[1]
         : productImage; // Если нет второго изображения, показываем первое
 
+    const hasDiscount = product.discountPrice && product.discountPrice > 0;
+    const displayedPrice = hasDiscount ? product.discountPrice : product.price;
+
     return (
         <Link to={`/product/${product.productId}`} className="product-card-link">
             <div className="product-card">
@@ -57,7 +60,13 @@ const ProductCard = ({ product }) => {
                 </div>
                 <div className="product-details">
                     <p className="product-name">{productName}</p>
-                    <p className="product-price">{formatPrice(product.price)}</p>
+                    <p
+                        className="product-price"
+                        style={{ color: hasDiscount ? 'red' : 'inherit' }}
+                    >
+                        {formatPrice(displayedPrice)}
+                    </p>
+                    
                 </div>
             </div>
         </Link>

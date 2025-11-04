@@ -1,10 +1,10 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://api.eroxshoes.com/api/v1/Identity'; // Временно жестко закодируйте URL для тестирования
+const BASE_URL = 'http://localhost:5000/api/v1/Identity'; 
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
-  withCredentials: true, // Этот параметр позволяет сохранять куки
+  withCredentials: true, 
 });
 
 

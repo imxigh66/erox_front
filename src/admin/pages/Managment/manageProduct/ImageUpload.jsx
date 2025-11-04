@@ -1,41 +1,47 @@
 import React, { useState } from 'react';
-import {
-  Drawer,
-  Box,
-  Typography,
-  Button,
-} from '@mui/material';
-import { UploadProductImages } from '../../../../../Api/productApi'; // Убедитесь, что путь правильный
+import { Drawer, Box, Typography, Button } from '@mui/material';
+import axios from 'axios'; // Убедитесь, что axios установлен
 
 const ImageUploadDrawer = ({ open, onClose, productId }) => {
-  const [selectedFiles, setSelectedFiles] = useState([]); // Состояние для нескольких файлов
-  const [uploading, setUploading] = useState(false);
+  const [selectedFiles, setSelectedFiles] = useState([]); // Состояние для файлов
+  const [uploading, setUploading] = useState(false); // Состояние загрузки
 
+  // Обработчик выбора файлов
   const handleFileChange = (event) => {
     const newFiles = Array.from(event.target.files);
-    setSelectedFiles((prevFiles) => prevFiles.concat(newFiles)); // Объединяем старые и новые файлы
+    setSelectedFiles((prevFiles) => prevFiles.concat(newFiles)); // Добавляем новые файлы к существующим
   };
 
+  // Обработчик загрузки файлов
   const handleUpload = async () => {
-    if (selectedFiles.length === 0) return;
+    if (!productId) {
+      alert('Ошибка: отсутствует идентификатор продукта!');
+      return;
+    }
 
-    setUploading(true);
+    setUploading(true); // Включаем состояние загрузки
 
     const formData = new FormData();
     selectedFiles.forEach((file) => {
-      formData.append('files', file); // Добавляем все файлы в formData
+      formData.append('files', file);
     });
+    formData.append('productId', productId); // Добавляем productId в запрос
 
     try {
-      await UploadProductImages(productId, formData);
+      const response = await axios.post('/api/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+
+      const fileUrls = response.data.urls; // Получаем массив URL
+      console.log('Загруженные файлы:', fileUrls);
+
       alert('Изображения успешно загружены!');
+      setSelectedFiles([]); // Очищаем файлы после загрузки
     } catch (error) {
-      console.error('Ошибка при загрузке изображений:', error);
-      alert('Ошибка при загрузке изображений.');
+      console.error('Ошибка при загрузке:', error);
+      alert('Произошла ошибка при загрузке файлов.');
     } finally {
-      setUploading(false);
-      setSelectedFiles([]); // Очищаем выбранные файлы после успешной загрузки
-      onClose(); // Закрываем Drawer после загрузки
+      setUploading(false); // Выключаем состояние загрузки
     }
   };
 

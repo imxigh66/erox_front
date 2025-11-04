@@ -169,15 +169,16 @@ const ProductDetails = () => {
             <Grid container>
                 <Grid item xs={12} md={2}>
                     <div className="thumbnail-container">
-                        {product.images.map((image, index) => (
-                            <img 
-                                key={index}
-                                src={image.startsWith("http://") ? image.replace("http://", "https://") : image}
-                                alt={`Thumbnail ${index + 1}`}
-                                className={`thumbnail ${currentImageIndex === index ? 'active' : ''}`}
-                                onClick={() => handleThumbnailClick(index)}
-                            />
-                        ))}
+                       {product.images.map((image, index) => (
+    <img 
+        key={index}
+        src={image.startsWith("http://") ? image.replace("http://", "https://") : image}
+        alt={`Thumbnail ${index + 1}`}
+        className={`thumbnail ${currentImageIndex === index ? 'active' : ''}`}
+        onClick={() => handleThumbnailClick(index)}
+    />
+))}
+
                     </div>
                 </Grid>
                 <Grid item xs={12} md={6}>
@@ -221,9 +222,7 @@ const ProductDetails = () => {
                                 {t(category)}: {product.category?.names?.[0]?.title || 'Not specified'}
                             </Typography>
                         </div>
-                        <div className="product-season">
-                            <Typography variant="body1">Season: {product.season || 'Not specified'}</Typography>
-                        </div>
+                        
                         <div className="product-size">
                             <Typography variant="body1" component="label">
                                 {t(size)} *
@@ -242,7 +241,7 @@ const ProductDetails = () => {
                         </div>
                         <div className="product-quantity">
                             <Typography variant="body1" component="label">
-                                {t(quantity)}
+                              
                             </Typography>
                             <Box className="quantity-selector">
                                 <IconButton

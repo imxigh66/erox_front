@@ -6,7 +6,7 @@ import SignIn from './pages/SignIn/SignIn';
 import ShoppingListing from './pages/TestProduct/ShopListing';
 import ProductDetails from './pages/TestProduct/ProductDetail.jsx';
 
-import SavedItems from './pages/Wishlist/wishlist.jsx'; // Убедитесь, что путь правильный
+import SavedItems from './pages/Wishlist/wishlist.jsx'; 
 
 import UserAccount from './User/userProfile.jsx';
 import DashboardPage from './admin/pages/Dashboard/dashboard.jsx';

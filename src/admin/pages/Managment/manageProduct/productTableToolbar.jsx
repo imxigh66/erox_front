@@ -17,7 +17,7 @@ const ActionButton = styled(IconButton)({
 const ProductTableToolbar = ({ onAddProduct }) => {
   return (
     <Actions>
-      <Box>
+      {/* <Box>
         <ActionButton>
           <FileCopy />
         </ActionButton>
@@ -27,7 +27,7 @@ const ProductTableToolbar = ({ onAddProduct }) => {
         <ActionButton>
           <FilterList />
         </ActionButton>
-      </Box>
+      </Box> */}
       <ActionButton color="primary" onClick={onAddProduct} sx={{ color: 'black' }}>
         <Add />
       </ActionButton>

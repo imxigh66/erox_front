@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 
-const BASE_URL = 'https://api.eroxshoes.com/api/v1/Product'; // URL для API
+const BASE_URL = 'http://localhost:5000/api/v1/Product'; 
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
@@ -9,11 +9,11 @@ export const apiClient = axios.create({
 });
 
 export const addProduct = (productData) => {
-  return apiClient.post('/CreateProduct', productData); // Отправляем данные продукта на сервер
+  return apiClient.post('/CreateProduct', productData); 
 };
 
 export const getProduct = () => {
-    return apiClient.get('/GetAllProducts'); // Предполагается, что этот путь возвращает все продуктыpm run dev
+    return apiClient.get('/GetAllProducts'); 
   };
 
   export const updateProduct = (id, updatedData) => {
@@ -27,8 +27,8 @@ export const getProduct = () => {
   export const deleteProduct = (id) => {
     return apiClient.delete(`/${id}`, {
       headers: {
-        'Content-Type': 'application/json', // Убедитесь, что это действительно нужно
-        // Добавьте токен авторизации, если это необходимо
+        'Content-Type': 'application/json', 
+        
       },
     });
   };

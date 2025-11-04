@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import ProductFilter from './ProductFilter'; // Компонент фильтрации
+import ProductFilter from './productFilter'; // Компонент фильтрации
 import ProductCard from './ProductCard'; // Компонент карточки продукта
 import { getProductbyFilter } from '../../../Api/productApi'; // Запрос к API
 import './ShopListing.css'; // Стили

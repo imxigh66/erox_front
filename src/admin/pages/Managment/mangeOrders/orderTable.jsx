@@ -122,7 +122,13 @@ const OrdersTable = () => {
           </TableHead>
           <TableBody>
             {currentOrders.map((order) => (
-              <TableRow key={order.orderId}>
+              <TableRow key={order.orderId}
+              sx={{
+                '&:hover': {
+                  backgroundColor: 'rgba(255, 255, 255, 0.04)', // Задаём более прозрачный цвет при наведении
+                },
+              }}
+            >
                 <TableCell>
                   <div>
                     <p><b>ORD-{order.orderId.slice(0, 5)}</b></p>

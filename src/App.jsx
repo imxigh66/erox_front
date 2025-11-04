@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import NavbarDark from './components/Navbar';
 import RoutesConfig from './Routes';
-import Footer from './components/Footer'; // Импортируем Footer
+import Footer from './components/Footer'; 
 import './App.css';
-import Cart from './pages/Cart/cart'; // ваш компонент Cart
+import Cart from './pages/Cart/cart'; 
 
 
 

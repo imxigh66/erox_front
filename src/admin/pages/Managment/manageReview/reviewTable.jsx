@@ -156,7 +156,13 @@ const ReviewTable = ({ search }) => {
           </TableHead>
           <TableBody>
             {filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => (
-              <TableRow key={row.reviewId}>
+              <TableRow key={row.reviewId}
+                 sx={{
+    '&:hover': {
+      backgroundColor: 'rgba(255, 255, 255, 0.04)', // Задаём более прозрачный цвет при наведении
+    },
+  }}
+>
                 <TableCell>{row.product.name}</TableCell>
                 <TableCell>{row.product.code}</TableCell>
                 <TableCell>

@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://api.eroxshoes.com/api/v1/ProductSize';
+const BASE_URL = 'http://localhost:5000/api/v1/ProductSize';
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
@@ -9,9 +9,9 @@ export const apiClient = axios.create({
 
 
 export const GetSizes = (id) => {
-    return apiClient.get(`/${id}`); // Отправляем данные продукта на сервер
+    return apiClient.get(`/${id}`); 
   };
-// Отправка размеров
+
 export const PostSizes = (id, sizes) => {
   return apiClient.post(`/${id}/sizes`, sizes, {
     headers: {

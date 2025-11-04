@@ -1,7 +1,7 @@
 // cartApi.jsx
 import axios from 'axios';
 
-const BASE_URL = 'https://api.eroxshoes.com/api/v1/Card';
+const BASE_URL = 'http://localhost:5000/api/v1/Card';
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
@@ -14,9 +14,9 @@ export const GetProductsToCard = () => {
 
 
 export const addProductToCard = (productData) => {
-    return apiClient.post('/', productData); // Отправляем данные продукта на сервер
+    return apiClient.post('/', productData); 
   };
 
   export const DeleteProductToCard = (id) => {
-    return apiClient.delete(`/${id}`); // Отправляем данные продукта на сервер
+    return apiClient.delete(`/${id}`); 
   };

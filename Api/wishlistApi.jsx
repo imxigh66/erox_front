@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://api.eroxshoes.com/api/v1/Wishlist'; // URL для API
+const BASE_URL = 'http://localhost:5000/api/v1/Wishlist'; 
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
@@ -8,13 +8,13 @@ export const apiClient = axios.create({
 });
 
 export const addProductToWishlist = (productData) => {
-    return apiClient.post('/', productData); // Отправляем данные продукта на сервер
+    return apiClient.post('/', productData); 
   };
 
   export const GetProductsToWishlist = () => {
-    return apiClient.get('/'); // Отправляем данные продукта на сервер
+    return apiClient.get('/'); 
   };
 
   export const RemoveProductFromWishlist = (id) => {
-    return apiClient.delete(`/${id}`); // Удаляем продукт из вишлиста по его ID
+    return apiClient.delete(`/${id}`); 
   };
